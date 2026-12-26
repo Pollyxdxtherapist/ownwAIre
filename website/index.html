@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI business software</title>
+<meta name="claude:search" content="Marketing website, or landing page, for AI business software sold to owner-run B2B companies in India. Visitors try a working sample of the product with chat beside orders, payments and activity, then read how the two-day demo works and common questions, and leave a phone number to request a call back. Ink blue, pink and yellow, drawn from carbon-copy bill books.">
+<meta name="description" content="Put orders, payments and follow-up in one place, with AI built in. See your own workflow running in 2 days, before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Devanagari:wght@700&family=Anek+Gujarati:wght@700&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1230);--ink:light-dark(#151a4a,#eef0ff);--soft:light-dark(#4a4f7c,#b9bee6);
+--line:light-dark(#d5d8ee,#343a70);--blue:#2233b0;--deep:#18237f;
+--pink:light-dark(#ffc6d5,#4d1c36);--pale:light-dark(#ffe9ef,#2a1833);--yellow:light-dark(#ffe07a,#2a3280);
+--sun:#ffe07a;--act:light-dark(#2233b0,#ffe07a);--onact:light-dark(#fff,#151a4a);
+--late:light-dark(#b3123f,#ff9db8);--card:light-dark(#fff,#181c44);--zone:light-dark(#f2f3fc,#12163a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Anek Latin","Anek Devanagari","Anek Gujarati",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(32px,4.2vw,48px);max-width:19ch}
+h3{font-size:23px;line-height:1.2;font-weight:700}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:56ch;margin-top:16px}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 24px 4px;border:0;border-radius:8px;background:var(--act);color:var(--onact);font-weight:700;text-decoration:none;font-size:18px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.on{background:var(--blue);color:#fff;--act:var(--sun);--onact:#151a4a}
+
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;--act:var(--sun);--onact:#151a4a;padding:10px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:28px}
+.brand{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:24px}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;font-size:17px;padding-inline:18px}
+@media(max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0;background:linear-gradient(var(--blue) 0 calc(100% - 130px),var(--bg) calc(100% - 130px));overflow:clip}
+.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.say p{font-size:clamp(18px,1.7vw,21px);line-height:1.45}
+.say .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}.say .go span{font-size:16px}
+@media(max-width:860px){.say{grid-template-columns:minmax(0,1fr)}}
+.book3{position:relative;padding-bottom:44px}
+.slip{position:absolute;inset:0 0 44px;border-radius:6px;box-shadow:0 10px 30px #0b104a40}
+.slip.a{background:#ffc6d5;transform:rotate(-1.7deg) translate(-6px,2px)}
+.slip.b{background:#ffe07a;transform:rotate(1.3deg) translate(8px,6px)}
+
+/* product window */
+.app{position:relative;background:var(--card);color:var(--ink);--act:light-dark(#2233b0,#ffe07a);--onact:light-dark(#fff,#151a4a);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0b104a55;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:580px;font-size:16px;line-height:1.4}
+.chat{display:flex;flex-direction:column;background:var(--zone);border-right:1px solid var(--line)}
+.log{flex:0 1 auto;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.log p,.ok{padding:10px 14px 8px;border-radius:12px;max-width:92%}
+.log .me{align-self:flex-end;background:var(--act);color:var(--onact);border-bottom-right-radius:3px}
+.log .ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:3px}
+.log .wait{color:var(--soft);padding-block:2px}
+.ok{background:var(--card);border:2px solid var(--act);max-width:100%}
+.ok b{display:block}.ok q{display:block;quotes:none;margin:6px 0 10px;padding:8px 10px;background:var(--zone);border-radius:6px;font-size:15px}
+.asks{padding:12px 18px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.asks>span{font-size:14px;color:var(--soft)}
+.asks button{min-height:44px;text-align:left;padding:8px 14px 6px;border:1px solid var(--act);border-radius:8px;background:var(--card);font-weight:600;line-height:1.25}
+.asks button:hover{background:var(--act);color:var(--onact)}.asks button:disabled{opacity:.55;cursor:default}
+.work{display:flex;flex-direction:column}
+.tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.tabs button{flex:none;min-height:50px;padding:6px 12px 2px;background:none;border:0;border-bottom:4px solid transparent;font-weight:600;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--act)}
+.tabs button:focus-visible{outline-offset:-4px}
+.page{flex:1;overflow:auto;padding:20px 24px}
+.page h3{font-size:24px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top b{font-size:28px;line-height:1;font-weight:800}
+.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+.due strong{font-weight:600}.due .amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.due i{display:block;height:8px;border-radius:4px;background:var(--pink);align-self:center;font-style:normal}
+.due i[data-l]{background:light-dark(#e0597f,#e0597f)}
+.due small{font-size:15px;color:var(--late)}.due small.n{color:var(--soft)}
+.due .lk{grid-column:1/-1;justify-self:start}
+.lk{background:none;border:0;padding:6px 0 4px;min-height:36px;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--act)}
+.sm{min-height:44px;font-size:16px;padding-inline:16px}.gh{background:none;color:var(--act);border:1px solid var(--act)}
+.app table{width:100%;border-collapse:collapse}.app th{font-weight:500;font-size:14px;color:var(--soft);text-align:left}
+.app th,.app td{padding:10px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.app .r{text-align:right;font-variant-numeric:tabular-nums}
+.app .r+th,.app .r+td{padding-left:14px}.app .new{background:light-dark(#fff1bf,#4a3c0c);padding-left:8px}
+.st{display:inline-block;padding:3px 9px 1px;border-radius:5px;background:var(--zone);font-size:14px;font-weight:600;white-space:nowrap}
+.st.w{background:var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.note{background:light-dark(#fff1bf,#4a3c0c);border-radius:8px;padding:12px 14px 10px;margin-bottom:12px}
+.app input{width:84px;min-height:44px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);padding:6px 8px 4px;text-align:right}
+.act li{padding:11px 0 9px;border-top:1px solid var(--line)}.act small{display:block;color:var(--soft);font-size:14px}
+.sample{position:relative;text-align:center;font-size:15px;color:var(--soft);padding-bottom:8px}
+@media(max-width:860px){.app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.chat{border:0}.log{min-height:150px;max-height:330px}.page{padding:16px;min-height:430px}.tabs{border-top:1px solid var(--line)}}
+@media(max-width:600px){.app th,.app td{font-size:14px;padding-right:5px}.app .new{padding-left:5px}.app th{font-size:13px}.app .r+th,.app .r+td{padding-left:4px}.tabs{padding:0 6px;gap:0;justify-content:space-between}.tabs button{padding-inline:7px;font-size:15px}.bill{padding-inline:14px}.bill table{font-size:15px}.app input{width:66px}.st{padding-inline:5px;font-size:13px}.slip.a{transform:rotate(-1deg) translate(-8px)}.slip.b{transform:rotate(1deg) translate(8px)}}
+
+/* today */
+.pk{background:var(--pink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:44px}
+.trio .paper{height:230px;border-radius:4px;background:#fff;color:#151a4a;box-shadow:0 8px 22px #4d0f2a2e;overflow:hidden;font-size:15px;line-height:1.3;margin-bottom:24px}
+.trio li:nth-child(1) .paper{transform:rotate(-1.2deg)}.trio li:nth-child(2) .paper{transform:rotate(.9deg)}.trio li:nth-child(3) .paper{transform:rotate(-.6deg)}
+.trio h3{margin-bottom:8px}.trio p+p{margin-top:8px;font-weight:600}
+.xl header,.xl div{display:grid}.xl .f{display:block;background:#e4e6f3;padding:9px 12px 6px;font-weight:600;overflow-wrap:anywhere}
+.xl .g{grid-template-columns:28px 1.5fr .7fr .8fr;grid-auto-rows:32px}
+.xl .g span{border-right:1px solid #d5d8ee;border-bottom:1px solid #d5d8ee;padding:7px 6px 0;white-space:nowrap;overflow:hidden}
+.xl .g span:nth-child(4n+1){background:#f2f3fc;color:#4a4f7c;text-align:center}.xl .g .bad{outline:2px solid #b3123f;outline-offset:-2px;color:#b3123f}
+.reg{background:linear-gradient(90deg,transparent 44px,#e0597f 44px 46px,transparent 46px),repeating-linear-gradient(#fffdf0 0 34px,#b8c3ea 34px 35px)!important;font:400 20px/35px Kalam,cursive!important;color:#2233b0!important;padding:4px 10px 0 56px}
+.reg s{text-decoration-thickness:2px}
+.wa{background:#eceefb!important;padding:18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.wa span{background:#fff;border-radius:10px;padding:8px 12px 5px;align-self:flex-start;box-shadow:0 1px 2px #0002}.wa span.o{align-self:flex-end;background:#d3d9ff}.wa small{color:#4a4f7c;font-size:13px;margin-left:8px}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}.trio li{max-width:520px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px}
+.steps>li{padding:18px 20px 22px 0;border-top:6px solid var(--act)}
+.steps>li.after{border-color:var(--line)}
+.steps small{display:block;font-size:16px;color:var(--soft);font-weight:500}.steps b{display:block;font-size:clamp(28px,2.9vw,38px);line-height:1.1;font-weight:800;margin:2px 0 12px;white-space:nowrap}
+.steps p{font-size:17px}
+.steps>li.hi{background:var(--yellow);padding-left:18px;margin-right:18px;border-radius:0 0 8px 8px}
+.two{margin-top:28px;font-weight:600;max-width:60ch}
+@media(max-width:940px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-top:0;border-left:6px solid var(--act);padding:4px 0 24px 18px}.steps>li.hi{margin:0 0 20px;padding:14px 18px;border-radius:0 8px 8px 0}}
+
+/* language */
+.lang{padding-block:clamp(44px,5vw,72px)}
+.lang ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.lang li{font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.2}
+.lang p{margin-top:24px;max-width:64ch}
+@media(max-width:760px){.lang ul{grid-template-columns:minmax(0,1fr)}}
+
+/* control */
+.ctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.ctl dl{margin-top:28px;display:grid;gap:20px}.ctl dt{font-weight:700;font-size:21px;line-height:1.25}.ctl dd{color:var(--soft);max-width:50ch}
+.who{background:var(--pale);padding:clamp(20px,3vw,36px);border-radius:10px}
+.seg{display:flex;gap:6px;margin:12px 0 20px}.seg button{flex:1;min-height:46px;border:1px solid var(--act);background:none;border-radius:8px;font-weight:600;padding-top:4px}.seg button[aria-pressed=true]{background:var(--act);color:var(--onact)}
+.bill{background:var(--card);border-radius:4px;padding:20px 20px 16px;box-shadow:0 6px 18px #4d0f2a22}
+.bill table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}.bill th{text-align:left;font-weight:500;font-size:14px;color:var(--soft)}.bill th,.bill td{border-bottom:1px solid var(--line);padding:9px 6px 7px 0}.bill .r{text-align:right;padding:9px 0 7px 10px}
+.bill .no{color:var(--soft);font-size:14px}
+.who>p{margin-top:16px;min-height:3em}
+@media(max-width:900px){.ctl{grid-template-columns:minmax(0,1fr)}}
+
+/* call back */
+.yl{background:var(--yellow)}
+.back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;align-items:center}
+#q{background:none;padding:0;gap:8px}.row{display:flex;gap:10px}.row input{flex:1}
+#q #qdone:empty{display:none}#q #qdone{font-weight:600}
+@media(max-width:860px){.back{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{flex-direction:column}header .in{gap:12px}header .btn{font-size:16px;padding-inline:12px}.brand{font-size:20px}}
+
+/* fit + questions */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.fit h2{font-size:clamp(28px,3vw,36px);margin-bottom:16px}.fit li{padding:13px 0 10px;border-top:1px solid var(--line)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin-top:40px}.qs dt{font-weight:700;font-size:21px;line-height:1.25;margin-bottom:6px}.qs dd{color:var(--soft);max-width:56ch}
+#questions{background:var(--zone)}
+@media(max-width:760px){.fit,.qs{grid-template-columns:minmax(0,1fr)}}
+
+/* call */
+.call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.call ul{margin-top:28px;display:grid;gap:14px}.call ul li{border-top:1px solid #ffffff55;padding-top:12px;max-width:46ch}
+form{background:var(--card);color:var(--ink);--act:light-dark(#2233b0,#ffe07a);--onact:light-dark(#fff,#151a4a);border-radius:10px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+form label,legend{font-weight:600;display:block;margin-bottom:4px;padding:0}
+form input[type=text],form input[type=tel],textarea{width:100%;min-height:50px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);padding:10px 14px 8px}
+textarea{resize:vertical;min-height:96px;display:block}
+fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick button,.pick label{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 4px;border:1px solid var(--line);border-radius:8px;background:var(--zone);font-weight:500;font-size:16px;margin:0;cursor:pointer}
+.pick input{accent-color:var(--act);width:18px;height:18px;margin:0 0 2px}
+.err{color:var(--late);font-size:16px;font-weight:600}.err:empty{display:none}
+#done:not(:empty){background:var(--zone);padding:14px;border-radius:8px;font-weight:600}#done:empty{display:none}
+@media(max-width:860px){.call{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer a:not(.brand){padding:10px 0}footer p{flex-basis:100%;font-size:16px;color:#d3d9ff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="#top" data-name>Product name</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#control">Control</a><a href="#questions">Questions</a></nav>
+  <a class="btn" href="#call">Request a call back</a>
+</div></header>
+
+<main id="top">
+<section class="band on hero"><div class="in">
+  <div class="say">
+    <h1>Put AI to work in your business. See it running in 2 days.</h1>
+    <div><p>Your orders and payments sit in Excel, WhatsApp and people’s heads. We put them in one place with AI built in. You ask, and it does the work.</p>
+    <div class="go"><a class="btn" href="#call">Request a call back</a><span>30 minutes. The demo is free.</span></div></div>
+  </div>
+  <div class="book3"><div class="slip a"></div><div class="slip b"></div>
+    <div class="app" role="group" aria-label="Try the product with sample data">
+      <div class="chat"><div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
+        <div class="asks" id="asks"></div></div>
+      <div class="work"><div class="tabs" id="tabs" role="tablist" aria-label="Pages"></div>
+        <div class="page" id="page" role="tabpanel" tabindex="0" aria-label="Page"></div></div>
+    </div>
+  </div>
+  <p class="sample">Try it. This is a sample with made-up companies and set answers.</p>
+</div></section>
+
+<section class="band pk"><div class="in">
+  <h2>One order should not live in three places</h2>
+  <p class="lead">Most B2B companies share this path: a quotation, then an order, then chasing the payment. We usually start there.</p>
+  <ul class="trio">
+    <li><div class="paper xl" aria-hidden="true"><span class="f">Quotation_Mehta_final_NEW(2).xlsx</span><div class="g"><span>1</span><span>Item</span><span>Qty</span><span>Rate</span><span>2</span><span>Carton box</span><span>500</span><span>42</span><span>3</span><span>Packing tape</span><span>120</span><span class="bad">56</span><span>4</span><span></span><span></span><span></span><span>5</span><span>old rate?</span><span></span><span class="bad">65</span><span>6</span><span></span><span></span><span></span></div></div>
+      <h3>Quotation</h3><p>Today: an old Excel file, copied and typed over.</p><p>With us: the quotation starts from your price list, ready for you to check.</p></li>
+    <li><div class="paper reg" aria-hidden="true">Mehta, box 500<br>tape <s>100</s> 120<br>send by Monday?<br>ask Ramesh rate<br>Kiran, pending…</div>
+      <h3>Order</h3><p>Today: written again in a register, from a WhatsApp message.</p><p>With us: a won quotation becomes the order. Nothing is typed twice.</p></li>
+    <li><div class="paper wa" aria-hidden="true"><span class="o">Payment kab milega? <small>2 Dec</small></span><span>Monday pakka <small>2 Dec</small></span><span class="o">Bhai, payment? <small>14 Dec</small></span><span>Monday pakka <small>15 Dec</small></span></div>
+      <h3>Payment</h3><p>Today: it is chased when somebody remembers.</p><p>With us: you see who is late and by how much, with a reminder drafted for you to approve.</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <h2>See your own problem solved, then decide</h2>
+  <ol class="steps">
+    <li><small>First call</small><b>30 minutes</b><p>Walk us through your last order. We find the step that hurts most.</p></li>
+    <li><small>We build</small><b>1 day</b><p>That one workflow, with your logo, your own words for things and made-up data.</p></li>
+    <li class="hi"><small>You see it running</small><b>Day 2</b><p>Ask it a question. Ask for one change. You get a written offer the same day.</p></li>
+    <li class="after"><small>If you say yes, setup</small><b>3–4 weeks</b><p>Your real data moves in. Three to five people start with one workflow, then the rest join.</p></li>
+    <li class="after"><small>Review together</small><b>30 days</b><p>After your staff start, we look at what changed. Then we plan what comes next.</p></li>
+  </ol>
+  <p class="two">The 2 days are for the demo. Setting it up with your real data takes about three to four weeks.</p>
+</div></section>
+
+<section class="band on lang"><div class="in">
+  <ul><li>Who has not paid?</li><li lang="hi">किसका पैसा बाकी है?</li><li lang="gu">કોના પૈસા બાકી છે?</li></ul>
+  <p class="lead">Your team can work in English, Hindi or Gujarati, on a laptop or a phone. If you say “party” and “challan”, so does the software.</p>
+</div></section>
+
+<section class="band" id="control"><div class="in ctl">
+  <div><h2>It asks before it saves or sends</h2>
+    <dl>
+      <div><dt>You approve what the AI prepares</dt><dd>You see the exact message and who it goes to. It waits until a person says yes.</dd></div>
+      <div><dt>Each person sees only their part</dt><dd>Prices and dues stay hidden from anyone who should not see them, in the pages and in the chat.</dd></div>
+      <div><dt>Every change has a name on it</dt><dd>Who changed it, when, the old value and the new one, and whether the AI did it for them.</dd></div>
+      <div><dt>Your own changes can be undone</dt><dd>Add a field or a step by asking. See a preview, apply it, and go back if you do not like it.</dd></div>
+    </dl></div>
+  <div class="who"><h3 id="wh">The same order, seen by two people</h3>
+    <div class="seg" role="group" aria-labelledby="wh"><button id="rO" aria-pressed="true">Owner</button><button id="rS" aria-pressed="false">Supervisor</button></div>
+    <div class="bill" id="bill" aria-live="polite"></div><p id="billn"></p></div>
+</div></section>
+
+<section class="band yl" id="callback"><div class="in back">
+  <div><h2>Leave your number and we will call you back</h2>
+  <p class="lead">One 30-minute call about your last order, from enquiry to payment. The demo that follows is free.</p></div>
+  <form id="q" novalidate>
+    <label for="quick-tel">Phone number</label>
+    <div class="row"><input type="tel" id="quick-tel" autocomplete="tel" inputmode="tel" aria-describedby="e3"><button class="btn" type="submit">Request a call back</button></div>
+    <p class="err" id="e3"></p><p id="qdone" role="status"></p>
+    <p style="font-size:16px">We use your number only to arrange this call.</p>
+  </form>
+</div></section>
+
+<section class="band"><div class="in fit">
+  <div><h2>A good fit</h2><ul><li>You run the company and decide yourself</li><li>You sell to other businesses, often on credit</li><li>Accounts are in Tally, the rest in Excel and WhatsApp</li><li>5 to 20 people would use it</li><li>One problem costs you money every month</li></ul></div>
+  <div><h2>When we will say no</h2><ul><li>You want to replace Tally</li><li>You need the full system in 2 days</li><li>Nobody on your side can lead it</li><li>You need machine control or heavy design software</li><li>It must work fully offline</li></ul></div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <h2>Questions owners ask</h2>
+  <dl class="qs">
+    <div><dt>I already have Tally.</dt><dd>Keep it. Tally does your books. This handles what happens before the books.</dd></div>
+    <div><dt>You are new. What if you close down?</dt><dd>You hold the licence, and you can export all your data at any time.</dd></div>
+    <div><dt>My staff will not use it.</dt><dd>We start with one job and a few people. They can type a question, send a photo, or just use the pages.</dd></div>
+    <div><dt>What if the AI makes a mistake?</dt><dd>It asks before it saves or sends anything, and a log shows who changed what.</dd></div>
+    <div><dt>My nephew can build this with AI.</dt><dd>They can build a first version. We also handle correct numbers, access, backups and support.</dd></div>
+    <div><dt>Is this a monthly subscription?</dt><dd>No. You pay once for a lifetime licence. Yearly support is optional, and AI use is billed monthly, up to a limit you set. We go through the price on the first call.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band on" id="call"><div class="in call">
+  <div><h2>Tell us your biggest headache today</h2>
+    <p class="lead">In 30 minutes we find the one step worth fixing first. Two days later you see it running.</p>
+    <ul><li>Keep your last order in mind, from enquiry to payment</li><li>You will know the price range before the call ends</li><li>Please do not send us real customer data before the demo</li></ul></div>
+  <form id="f" novalidate>
+    <div><label for="who-name">Your name</label><input type="text" id="who-name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1"></p></div>
+    <div><label for="who-tel">Phone number</label><input type="tel" id="who-tel" autocomplete="tel" inputmode="tel" aria-describedby="e2"><p class="err" id="e2"></p></div>
+    <div><label for="who-pain">What wastes your team’s time?</label><textarea id="who-pain" rows="3"></textarea>
+      <div class="pick" id="pains"></div></div>
+    <fieldset><legend>Best time to call</legend><div class="pick">
+      <label for="t1"><input type="radio" name="t" id="t1" value="Morning" checked>Morning</label><label for="t2"><input type="radio" name="t" id="t2" value="Afternoon">Afternoon</label><label for="t3"><input type="radio" name="t" id="t3" value="Evening">Evening</label></div></fieldset>
+    <button class="btn" type="submit">Request a call back</button>
+    <p class="soft" style="font-size:16px">We use your number only to arrange this call.</p>
+    <p id="done" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><a class="brand" href="#top" data-name>Product name</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#call">Request a call back</a><p>AI business software for owner-run B2B companies in India.</p></div></footer>
+
+<script>
+{
+/* ---- Change these two lines before going live ---- */
+const SITE={name:'Product name',      // the visible product name, used everywhere on the page
+  callbackEndpoint:''};               // web address that receives call back requests as JSON
+
+const $=s=>document.getElementById(s), rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=SITE.name);
+
+/* ---- Product sample ---- */
+const quote={no:52,who:'Mehta Traders',lines:[['Carton box',500,42],['Packing tape',120,65]]};
+const S={tab:'Payments',msgs:[],used:{},busy:false,form:false,saved:0,field:'',sent:{},
+ dues:[['Shree Ambika Stores',184500,42],['Patel Hardware',96000,31],['Kiran Agencies',62300,18],['Nova Packaging',38750,9]],
+ orders:[[121,'Kiran Agencies',46200,'Confirmed'],[120,'Nova Packaging',38000,'Packed'],[119,'Patel Hardware',71500,'Sent'],[118,'Shree Ambika Stores',54000,'Sent']],
+ log:[['Ramesh changed quantity from 40 to 60 on order 118','Yesterday, 4:12 pm, on the Orders page'],['Assistant drafted quotation 52 for Ramesh','Yesterday, 11:05 am, saved by Ramesh'],['Suresh marked order 119 as Sent','Yesterday, 10:20 am, on a phone']]};
+const total=()=>quote.lines.reduce((s,l)=>s+l[1]*l[2],0);
+const asks=[['pay','Who has not paid me?'],['order','Mehta Traders said yes. Make the order.'],['field','Add transport name to orders'],['who','Who changed order 118?']];
+const say=(k,t)=>S.msgs.push([k,t]);
+const note=(t,d)=>S.log.unshift([t,d]);
+const answers={
+ pay(){S.tab='Payments';const t=S.dues.reduce((s,d)=>s+d[1],0);say('ai',`${S.dues.length} customers are late. Together they owe ${rs(t)}. The oldest is first, on the page.`)},
+ order(){S.tab='Orders';if(S.saved)return say('ai','That order is already saved. It is number 122, at the top.');S.form=true;say('ai',`I filled the order from quotation ${quote.no}. Check the quantities and press Save. Nothing is saved yet.`)},
+ field(){S.tab='Orders';S.form=false;if(S.field==='on')return say('ai','Transport is already on your orders. You can undo it on the page.');S.field='preview';say('ai','Here is how orders will look with Transport added. Press Apply if it is right.')},
+ who(){S.tab='Activity';S.form=false;say('ai','Ramesh changed the quantity from 40 to 60, yesterday at 4:12 pm. The full history is on the page.')}
+};
+const waits={pay:'Checking payments',order:'Opening quotation 52',field:'Preparing a preview',who:'Reading the activity log'};
+const quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ask(id){if(S.busy)return;S.used[id]=1;S.busy=true;say('me',asks.find(a=>a[0]===id)[1]);say('wait',waits[id]+'…');draw();
+ setTimeout(()=>{S.msgs.pop();S.busy=false;answers[id]();draw()},quick?0:650)}
+const btn=(a,t,c='btn sm')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+const pages={
+ Quotations:()=>`<div class="top"><h3>Quotations</h3></div><table><tr><th>No.</th><th>Customer</th><th class="r">Amount</th><th>Step</th></tr>${[[53,'Patel Hardware',67400,'Sent'],[52,'Mehta Traders',28800,S.saved?'Won':'Sent'],[51,'Kiran Agencies',46200,'Won']].map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td class="r">${rs(q[2])}</td><td><span class="st ${q[3]==='Won'?'w':''}">${q[3]}</span></td></tr>`).join('')}</table>${S.saved?'':`<div class="bar">${btn('ask:order','Turn 52 into an order')}</div>`}`,
+ Orders(){
+  if(S.form)return `<div class="top"><h3>New order, ${quote.who}</h3><span class="st w">Not saved</span></div><table><tr><th>Item</th><th class="r">Quantity</th><th class="r">Rate</th><th class="r">Amount</th></tr>${quote.lines.map((l,i)=>`<tr><td>${l[0]}</td><td class="r"><input type="number" min="1" max="99999" id="q${i}" value="${l[1]}" aria-label="Quantity of ${l[0]}"></td><td class="r">${rs(l[2])}</td><td class="r" id="a${i}">${rs(l[1]*l[2])}</td></tr>`).join('')}</table><div class="top" style="margin-top:16px"><span>Total before GST</span><b id="tot">${rs(total())}</b></div><div class="bar">${btn('save','Save order')}${btn('cancel','Cancel','btn sm gh')}</div>`;
+  const f=S.field;
+  return (f==='preview'?`<div class="note"><b>Preview: Transport added to orders.</b> Everyone who sees orders will see it.<div class="bar">${btn('apply','Apply')}${btn('undo','Cancel','btn sm gh')}</div></div>`:'')+
+  `<div class="top"><h3>Orders</h3>${f==='on'?btn('undo','Undo: remove Transport','lk'):''}</div><table><tr><th>No.</th><th>Customer</th>${f?'<th class="new">Transport</th>':''}<th class="r">Amount</th><th>Step</th></tr>${S.orders.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td>${f?`<td class="new">${f==='on'?'<span class="soft">Not set</span>':'&nbsp;'}</td>`:''}<td class="r">${rs(o[2])}</td><td><span class="st ${o[3]==='New'?'w':''}">${o[3]}</span></td></tr>`).join('')}</table>`},
+ Payments(){const t=S.dues.reduce((s,d)=>s+d[1],0);
+  return `<div class="top"><h3>Late payments</h3><b>${rs(t)}</b></div>${S.dues.map((d,i)=>`<div class="due"><strong>${d[0]}</strong><span class="amt">${rs(d[1])}</span><i data-l style="width:${d[1]/S.dues[0][1]*100}%"></i><small>${d[2]} days late</small>${S.sent[i]?'<small class="n lk" style="text-decoration:none">Reminder approved</small>':btn('draft:'+i,'Draft a reminder','lk')}</div>`).join('')}${S.saved?`<div class="due"><strong>${quote.who}, order 122</strong><span class="amt">${rs(S.saved)}</span><i style="width:${Math.min(100,S.saved/S.dues[0][1]*100)}%"></i><small class="n">Not due yet</small></div>`:''}`},
+ Activity:()=>`<div class="top"><h3>Activity</h3></div><ul class="act">${S.log.map(l=>`<li>${l[0]}<small>${l[1]}</small></li>`).join('')}</ul>`
+};
+function draw(){
+ $('tabs').innerHTML=Object.keys(pages).map(t=>`<button role="tab" id="tab-${t}" aria-selected="${t===S.tab}" data-a="tab:${t}">${t}</button>`).join('');
+ $('page').innerHTML=pages[S.tab]();$('page').scrollTop=0;$('page').setAttribute('aria-label',S.tab);
+ $('log').innerHTML=S.msgs.map(m=>m[0]==='card'?`<div class="ok"><b>Send this to ${S.dues[m[1]][0]}?</b><q>Namaste, a gentle reminder that ${rs(S.dues[m[1]][1])} is pending for ${S.dues[m[1]][2]} days. Please let us know when we can expect it. Thank you.</q><div class="bar" style="margin:0 0 4px">${btn('send:'+m[1],'Approve')}${btn('drop','Not now','btn sm gh')}</div></div>`:`<p class="${m[0]}">${m[1]}</p>`).join('');
+ $('log').scrollTop=1e6;
+ $('asks').innerHTML='<span>Tap to ask</span>'+asks.filter(a=>!S.used[a[0]]).concat(asks.filter(a=>S.used[a[0]])).slice(0,3).map(a=>`<button data-a="ask:${a[0]}" ${S.busy?'disabled':''}>${a[1]}</button>`).join('');
+}
+const dropCard=()=>S.msgs=S.msgs.filter(m=>m[0]!=='card');
+const acts={
+ tab(t){S.tab=t},ask,
+ save(){S.saved=total();S.form=false;S.orders.unshift([122,quote.who,S.saved,'New']);say('ai',`Saved as order 122 for ${rs(S.saved)}. I added it to payment follow-up too.`);note('Assistant created order 122 from quotation 52 for you','Just now, saved by you')},
+ cancel(){S.form=false;say('ai','Cancelled. Nothing was saved.')},
+ apply(){S.field='on';say('ai','Done. Transport is now on every order, for everyone, ready to fill in. You can undo it any time.');note('You added the field Transport to orders','Just now, asked in chat')},
+ undo(){const was=S.field;S.field='';say('ai',was==='on'?'Removed. Orders look the way they did before.':'Cancelled. Nothing changed.');if(was==='on')note('You removed the field Transport from orders','Just now, on the Orders page')},
+ draft(i){dropCard();say('ai','Here is a draft. It goes only if you approve it.');S.msgs.push(['card',+i])},
+ send(i){dropCard();S.sent[i]=1;say('ai','Approved. In this sample, nothing is really sent.');note(`Assistant drafted a reminder to ${S.dues[i][0]} for you`,'Just now, approved by you')},
+ drop(){dropCard();say('ai','Okay, I have not sent it.')}
+};
+document.querySelector('.app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [a,v]=b.dataset.a.split(':');acts[a](v);if(a!=='ask')draw();
+ const again=document.querySelector(`.app [data-a="${b.dataset.a}"]:not(:disabled)`);(again||$('page')).focus({preventScroll:true})});
+$('page').addEventListener('input',e=>{const m=/^q(\d)$/.exec(e.target.id);if(!m)return;const l=quote.lines[m[1]];l[1]=Math.min(99999,Math.max(0,Math.floor(+e.target.value||0)));$('a'+m[1]).textContent=rs(l[1]*l[2]);$('tot').textContent=rs(total())});
+say('me',asks[0][1]);S.used.pay=1;answers.pay();draw();
+
+/* ---- Owner and supervisor ---- */
+function role(o){$('rO').setAttribute('aria-pressed',o);$('rS').setAttribute('aria-pressed',!o);
+ $('bill').innerHTML=`<b>Order 118, Shree Ambika Stores</b><table><tr><th>Item</th><th class="r">Quantity</th>${o?'<th class="r">Rate</th><th class="r">Amount</th>':''}</tr><tr><td>Storage bin</td><td class="r">60</td>${o?`<td class="r">${rs(650)}</td><td class="r">${rs(39000)}</td>`:''}</tr><tr><td>Hand trolley</td><td class="r">5</td>${o?`<td class="r">${rs(3000)}</td><td class="r">${rs(15000)}</td>`:''}</tr>${o?`<tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>${rs(54000)}</b></td></tr>`:''}</table>`;
+ $('billn').textContent=o?'You see quantity, rate and total.':'Your supervisor sees what to pack. If they ask the chat for the rate, it says they do not have access.'}
+$('rO').onclick=()=>role(true);$('rS').onclick=()=>role(false);role(true);
+
+/* ---- Call back requests ---- */
+const okTel=t=>t.replace(/\D/g,'').length>=10, telErr='Please enter a phone number with at least 10 digits.';
+async function send(form,out,data){
+ if(!SITE.callbackEndpoint){out.textContent='This is a preview of the site, so your details were not sent to anyone.';return}
+ const go=form.querySelector('[type=submit]');go.disabled=true;
+ try{const r=await fetch(SITE.callbackEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0;form.reset();out.textContent='Thank you. We will call you back.'}
+ catch{out.textContent='That did not go through. Please check your connection and try again.'}
+ go.disabled=false}
+$('q').addEventListener('submit',e=>{e.preventDefault();const t=$('quick-tel'),ok=okTel(t.value);$('qdone').textContent='';$('e3').textContent=ok?'':telErr;t.setAttribute('aria-invalid',!ok);ok?send($('q'),$('qdone'),{phone:t.value.trim()}):t.focus()});
+$('pains').innerHTML=['Late payments','Missed orders','Stock does not match','Typing things twice'].map(t=>`<button type="button">${t}</button>`).join('');
+$('pains').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('who-pain');if(!t.value.includes(b.textContent))t.value=(t.value.trim()?t.value.trim()+', ':'')+b.textContent;t.dispatchEvent(new Event('input',{bubbles:true}))};
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('who-name'),t=$('who-tel'),d=$('done');d.textContent='';
+ const bad=[[n,'e1',n.value.trim()?'':'Please enter your name.'],[t,'e2',okTel(t.value)?'':telErr]].filter(x=>{$(x[1]).textContent=x[2];x[0].setAttribute('aria-invalid',!!x[2]);return x[2]});
+ if(bad.length)return bad[0][0].focus();
+ send($('f'),d,{name:n.value.trim(),phone:t.value.trim(),problem:$('who-pain').value.trim(),time:document.querySelector('[name=t]:checked').value})});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
