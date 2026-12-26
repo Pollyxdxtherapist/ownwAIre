@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ownwAIre</title>
-<meta name="claude:search" content="Marketing website, or landing page, for ownwAIre, AI business software sold to owner-run B2B companies in India. Visitors try a working sample of the product with chat beside orders, payments and activity, then read how the two-day demo works and common questions, and leave a phone number to request a call back. Ink blue, pink and yellow, drawn from carbon-copy bill books.">
-<meta name="description" content="ownwAIre: put orders, payments and follow-up in one place, with AI built in. See your own workflow running in 2 days, before you pay.">
+<meta name="claude:search" content="Marketing website, or landing page, for ownwAIre, AI business software. It says why the software is 10x better than most: seen running before paying, customised in 30 seconds by asking, with AI agents that remember. Ten stacked paper slips against one speech bubble open the page, and visitors can try a small sample and leave a number to request a call back. Ink blue, pink and yellow.">
+<meta name="description" content="ownwAIre is business software that is 10x better: just ask for what you need, customise it in 30 seconds, and see it running before you pay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Devanagari:wght@700&family=Anek+Gujarati:wght@700&family=Kalam:wght@400;700&display=swap">
@@ -42,18 +42,52 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 @media(max-width:760px){nav{display:none}}
 
 /* hero */
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0;background:linear-gradient(var(--blue) 0 calc(100% - 130px),var(--bg) calc(100% - 130px));overflow:clip}
-.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
-.say p{font-size:clamp(18px,1.7vw,21px);line-height:1.45}
-.say .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}.say .go span{font-size:16px}
-@media(max-width:860px){.say{grid-template-columns:minmax(0,1fr)}}
-.book3{position:relative;padding-bottom:44px}
-.slip{position:absolute;inset:0 0 44px;border-radius:6px;box-shadow:0 10px 30px #0b104a40}
-.slip.a{background:#ffc6d5;transform:rotate(-1.7deg) translate(-6px,2px)}
-.slip.b{background:#ffe07a;transform:rotate(1.3deg) translate(8px,6px)}
+.hero{overflow:clip;padding-block:clamp(32px,4vw,56px) clamp(48px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}.go span{font-size:16px}
+.ten{padding-inline:10px}.ten p{font-weight:600;margin-bottom:12px}
+.ten ol{counter-reset:n}
+.ten li{counter-increment:n;background:#fff;color:#151a4a;font-weight:600;padding:9px 16px 6px;border-radius:4px;box-shadow:0 3px 10px #0b104a55;transform:rotate(var(--r)) translateX(var(--x));width:88%}
+.ten li:nth-child(odd){background:#ffc6d5}
+.ten li::before{content:counter(n);display:inline-block;width:30px;font-weight:800}
+.one{position:relative;background:var(--sun);color:#151a4a;border-radius:18px 18px 4px 18px;padding:18px 28px 12px;margin:-4px 0 0 auto;width:min(100%,330px);box-shadow:0 12px 30px #0b104a66}
+.one b{display:block;font-size:clamp(44px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.ten{max-width:520px}}
+.book3{position:relative;padding-bottom:24px;max-width:980px;margin:48px auto 0}
+.slip{position:absolute;inset:0 0 24px;border-radius:6px;box-shadow:0 6px 18px #0b104a26}
+.slip.a{background:#ffc6d5;transform:rotate(-1.2deg) translate(-5px,2px)}
+.slip.b{background:#ffe07a;transform:rotate(1deg) translate(6px,5px)}
+#sample{overflow:clip}
+
+/* why */
+.vs{width:100%;border-collapse:collapse;margin-top:40px}
+.vs th,.vs td{text-align:left;vertical-align:baseline;padding:22px 28px 18px 0;border-top:1px solid var(--line)}
+.vs thead td{border:0}.vs thead th{border:0;padding-bottom:10px;font-weight:600;font-size:17px;color:var(--soft)}
+.vs tbody th{font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:800;width:24%}
+.vs td{width:34%;color:var(--soft)}.vs td:last-child{width:42%;background:var(--yellow);color:var(--ink);font-weight:600;font-size:21px;line-height:1.3;padding-left:24px}
+.vs thead th:last-child{background:var(--yellow);color:var(--ink);padding:16px 24px 8px;border-radius:8px 8px 0 0}
+@media(max-width:760px){.vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto!important}.vs thead{display:none}.vs tr{padding-block:22px;border-top:1px solid var(--line)}.vs tbody th,.vs td{border:0;padding:0 0 8px}.vs td:last-child{padding:12px 16px 9px;border-radius:8px;margin-top:4px}.vs td::before{content:attr(data-l);display:block;font-size:15px;font-weight:500}}
+
+/* ask */
+.pk{background:var(--pink)}
+.need{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.need li{font-size:clamp(25px,3vw,38px);line-height:1.15;font-weight:500;padding:18px 0 14px;border-top:2px solid var(--ink)}.need li b{font-weight:800;white-space:nowrap}
+.half{text-align:center}.half b{display:block;font-size:clamp(170px,25vw,330px);line-height:.8;font-weight:800;letter-spacing:-.05em;padding-top:.1em}.half span{font-size:clamp(28px,3vw,40px);font-weight:800}.half p{margin-top:10px}
+@media(max-width:760px){.need{grid-template-columns:minmax(0,1fr)}}
+
+/* agents */
+.ag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.ag dl{margin-top:28px;display:grid;gap:22px}.ag dt{font-weight:700;font-size:22px;line-height:1.25}.ag dd{color:var(--soft);max-width:50ch}
+.tree{background:var(--pale);border-radius:10px;padding:clamp(22px,3vw,40px)}
+.tree .t{background:#2233b0;color:#fff;border-radius:16px 16px 16px 4px;padding:18px 22px 14px;font-size:24px;font-weight:700;line-height:1.2}
+.tree ul{margin:0 0 0 26px;border-left:4px solid var(--act);padding-top:14px;display:grid;gap:14px}
+.tree li{position:relative;margin-left:30px;background:var(--card);border-radius:6px;padding:14px 18px 10px;box-shadow:0 4px 12px #4d0f2a1f}
+.tree li::before{content:"";position:absolute;left:-30px;top:50%;width:30px;height:4px;background:var(--act)}
+.tree li b{display:block;font-size:20px}
+@media(max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}}
 
 /* product window */
-.app{position:relative;background:var(--card);color:var(--ink);--act:light-dark(#2233b0,#ffe07a);--onact:light-dark(#fff,#151a4a);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0b104a55;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:580px;font-size:16px;line-height:1.4}
+.app{position:relative;background:var(--card);color:var(--ink);--act:light-dark(#2233b0,#ffe07a);--onact:light-dark(#fff,#151a4a);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0b104a55;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:540px;font-size:16px;line-height:1.4}
 .chat{display:flex;flex-direction:column;background:var(--zone);border-right:1px solid var(--line)}
 .log{flex:0 1 auto;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
 .log p,.ok{padding:10px 14px 8px;border-radius:12px;max-width:92%}
@@ -96,22 +130,6 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 @media(max-width:860px){.app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.chat{border:0}.log{min-height:150px;max-height:330px}.page{padding:16px;min-height:430px}.tabs{border-top:1px solid var(--line)}}
 @media(max-width:600px){.app th,.app td{font-size:14px;padding-right:5px}.app .new{padding-left:5px}.app th{font-size:13px}.app .r+th,.app .r+td{padding-left:4px}.tabs{padding:0 6px;gap:0;justify-content:space-between}.tabs button{padding-inline:7px;font-size:15px}.bill{padding-inline:14px}.bill table{font-size:15px}.app input{width:66px}.st{padding-inline:5px;font-size:13px}.slip.a{transform:rotate(-1deg) translate(-8px)}.slip.b{transform:rotate(1deg) translate(8px)}}
 
-/* today */
-.pk{background:var(--pink)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:44px}
-.trio .paper{height:230px;border-radius:4px;background:#fff;color:#151a4a;box-shadow:0 8px 22px #4d0f2a2e;overflow:hidden;font-size:15px;line-height:1.3;margin-bottom:24px}
-.trio li:nth-child(1) .paper{transform:rotate(-1.2deg)}.trio li:nth-child(2) .paper{transform:rotate(.9deg)}.trio li:nth-child(3) .paper{transform:rotate(-.6deg)}
-.trio h3{margin-bottom:8px}.trio p+p{margin-top:8px;font-weight:600}
-.xl header,.xl div{display:grid}.xl .f{display:block;background:#e4e6f3;padding:9px 12px 6px;font-weight:600;overflow-wrap:anywhere}
-.xl .g{grid-template-columns:28px 1.5fr .7fr .8fr;grid-auto-rows:32px}
-.xl .g span{border-right:1px solid #d5d8ee;border-bottom:1px solid #d5d8ee;padding:7px 6px 0;white-space:nowrap;overflow:hidden}
-.xl .g span:nth-child(4n+1){background:#f2f3fc;color:#4a4f7c;text-align:center}.xl .g .bad{outline:2px solid #b3123f;outline-offset:-2px;color:#b3123f}
-.reg{background:linear-gradient(90deg,transparent 44px,#e0597f 44px 46px,transparent 46px),repeating-linear-gradient(#fffdf0 0 34px,#b8c3ea 34px 35px)!important;font:400 20px/35px Kalam,cursive!important;color:#2233b0!important;padding:4px 10px 0 56px}
-.reg s{text-decoration-thickness:2px}
-.wa{background:#eceefb!important;padding:18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.wa span{background:#fff;border-radius:10px;padding:8px 12px 5px;align-self:flex-start;box-shadow:0 1px 2px #0002}.wa span.o{align-self:flex-end;background:#d3d9ff}.wa small{color:#4a4f7c;font-size:13px;margin-left:8px}
-@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}.trio li{max-width:520px}}
-
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px}
 .steps>li{padding:18px 20px 22px 0;border-top:6px solid var(--act)}
@@ -122,24 +140,6 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 .two{margin-top:28px;font-weight:600;max-width:60ch}
 @media(max-width:940px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-top:0;border-left:6px solid var(--act);padding:4px 0 24px 18px}.steps>li.hi{margin:0 0 20px;padding:14px 18px;border-radius:0 8px 8px 0}}
 
-/* language */
-.lang{padding-block:clamp(44px,5vw,72px)}
-.lang ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
-.lang li{font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.2}
-.lang p{margin-top:24px;max-width:64ch}
-@media(max-width:760px){.lang ul{grid-template-columns:minmax(0,1fr)}}
-
-/* control */
-.ctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
-.ctl dl{margin-top:28px;display:grid;gap:20px}.ctl dt{font-weight:700;font-size:21px;line-height:1.25}.ctl dd{color:var(--soft);max-width:50ch}
-.who{background:var(--pale);padding:clamp(20px,3vw,36px);border-radius:10px}
-.seg{display:flex;gap:6px;margin:12px 0 20px}.seg button{flex:1;min-height:46px;border:1px solid var(--act);background:none;border-radius:8px;font-weight:600;padding-top:4px}.seg button[aria-pressed=true]{background:var(--act);color:var(--onact)}
-.bill{background:var(--card);border-radius:4px;padding:20px 20px 16px;box-shadow:0 6px 18px #4d0f2a22}
-.bill table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}.bill th{text-align:left;font-weight:500;font-size:14px;color:var(--soft)}.bill th,.bill td{border-bottom:1px solid var(--line);padding:9px 6px 7px 0}.bill .r{text-align:right;padding:9px 0 7px 10px}
-.bill .no{color:var(--soft);font-size:14px}
-.who>p{margin-top:16px;min-height:3em}
-@media(max-width:900px){.ctl{grid-template-columns:minmax(0,1fr)}}
-
 /* call back */
 .yl{background:var(--yellow)}
 .back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;align-items:center}
@@ -148,12 +148,10 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 @media(max-width:860px){.back{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{flex-direction:column}header .in{gap:12px}header .btn{font-size:16px;padding-inline:12px}.brand{font-size:20px}}
 
-/* fit + questions */
-.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
-.fit h2{font-size:clamp(28px,3vw,36px);margin-bottom:16px}.fit li{padding:13px 0 10px;border-top:1px solid var(--line)}
+/* questions */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin-top:40px}.qs dt{font-weight:700;font-size:21px;line-height:1.25;margin-bottom:6px}.qs dd{color:var(--soft);max-width:56ch}
 #questions{background:var(--zone)}
-@media(max-width:760px){.fit,.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
 
 /* call */
 .call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
@@ -175,74 +173,63 @@ footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{d
 <body>
 <header><div class="in">
   <a class="brand" href="#top" data-name>ownwAIre</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#control">Control</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#why">Why 10x</a><a href="#questions">Questions</a></nav>
   <a class="btn" href="#call">Request a call back</a>
 </div></header>
 
 <main id="top">
 <section class="band on hero"><div class="in">
-  <div class="say">
-    <h1>Put AI to work in your business. See it running in 2 days.</h1>
-    <div><p>Your orders and payments sit in Excel, WhatsApp and people’s heads. We put them in one place with AI built in. You ask, and it does the work.</p>
-    <div class="go"><a class="btn" href="#call">Request a call back</a><span>30 minutes. The demo is free.</span></div></div>
-  </div>
-  <div class="book3"><div class="slip a"></div><div class="slip b"></div>
-    <div class="app" role="group" aria-label="Try the product with sample data">
-      <div class="chat"><div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
-        <div class="asks" id="asks"></div></div>
-      <div class="work"><div class="tabs" id="tabs" role="tablist" aria-label="Pages"></div>
-        <div class="page" id="page" role="tabpanel" tabindex="0" aria-label="Page"></div></div>
-    </div>
-  </div>
-  <p class="sample">Try it. This is a sample with made-up companies and set answers.</p>
-</div></section>
-
-<section class="band pk"><div class="in">
-  <h2>One order should not live in three places</h2>
-  <p class="lead">Most B2B companies share this path: a quotation, then an order, then chasing the payment. We usually start there.</p>
-  <ul class="trio">
-    <li><div class="paper xl" aria-hidden="true"><span class="f">Quotation_Mehta_final_NEW(2).xlsx</span><div class="g"><span>1</span><span>Item</span><span>Qty</span><span>Rate</span><span>2</span><span>Carton box</span><span>500</span><span>42</span><span>3</span><span>Packing tape</span><span>120</span><span class="bad">56</span><span>4</span><span></span><span></span><span></span><span>5</span><span>old rate?</span><span></span><span class="bad">65</span><span>6</span><span></span><span></span><span></span></div></div>
-      <h3>Quotation</h3><p>Today: an old Excel file, copied and typed over.</p><p>With us: the quotation starts from your price list, ready for you to check.</p></li>
-    <li><div class="paper reg" aria-hidden="true">Mehta, box 500<br>tape <s>100</s> 120<br>send by Monday?<br>ask Ramesh rate<br>Kiran, pending…</div>
-      <h3>Order</h3><p>Today: written again in a register, from a WhatsApp message.</p><p>With us: a won quotation becomes the order. Nothing is typed twice.</p></li>
-    <li><div class="paper wa" aria-hidden="true"><span class="o">Payment kab milega? <small>2 Dec</small></span><span>Monday pakka <small>2 Dec</small></span><span class="o">Bhai, payment? <small>14 Dec</small></span><span>Monday pakka <small>15 Dec</small></span></div>
-      <h3>Payment</h3><p>Today: it is chased when somebody remembers.</p><p>With us: you see who is late and by how much, with a reminder drafted for you to approve.</p></li>
-  </ul>
+  <div><h1>Business software that is 10x better. See it running before you pay.</h1>
+    <p class="lead">Just ask for what your business needs. AI agents build it, change it in 30 seconds and get the work done with you.</p>
+    <div class="go"><a class="btn" href="#call">Request a call back</a><span>Your own demo in 2 days, free.</span></div></div>
+  <div class="ten"><p>Getting what you need from most software</p>
+    <ol><li style="--r:-1deg;--x:2%">Explain what you want</li><li style="--r:.8deg;--x:7%">Wait for a quotation</li><li style="--r:-.6deg;--x:0%">Pay before you see it</li><li style="--r:1.1deg;--x:9%">Wait for it to be built</li><li style="--r:-1.2deg;--x:4%">Train everyone</li><li style="--r:.5deg;--x:1%">Fill in the forms</li><li style="--r:-.8deg;--x:8%">Ask for a change</li><li style="--r:1deg;--x:3%">Pay for the change</li><li style="--r:-.5deg;--x:6%">Wait again</li><li style="--r:.9deg;--x:1%">Pay again next month</li></ol>
+    <div class="one">With ownwAIre<b>Just ask.</b></div></div>
 </div></section>
 
 <section class="band" id="how"><div class="in">
-  <h2>See your own problem solved, then decide</h2>
+  <h2>First the proof, then the payment</h2>
+  <p class="lead">Most software asks you to trust a sales pitch. We show you your own business running on ownwAIre, and then you decide.</p>
   <ol class="steps">
-    <li><small>First call</small><b>30 minutes</b><p>Walk us through your last order. We find the step that hurts most.</p></li>
-    <li><small>We build</small><b>1 day</b><p>That one workflow, with your logo, your own words for things and made-up data.</p></li>
-    <li class="hi"><small>You see it running</small><b>Day 2</b><p>Ask it a question. Ask for one change. You get a written offer the same day.</p></li>
-    <li class="after"><small>If you say yes, setup</small><b>3–4 weeks</b><p>Your real data moves in. Three to five people start with one workflow, then the rest join.</p></li>
-    <li class="after"><small>Review together</small><b>30 days</b><p>After your staff start, we look at what changed. Then we plan what comes next.</p></li>
+    <li><small>We listen</small><b>30 minutes</b><p>One call about how your business works and what you wish it did better.</p></li>
+    <li><small>We build</small><b>1 day</b><p>A working version for you, with your logo and your own words.</p></li>
+    <li class="hi"><small>You see it running</small><b>Day 2</b><p>Ask it for anything you like. Watch it change in front of you.</p></li>
+    <li class="after"><small>If you say yes</small><b>3–4 weeks</b><p>We bring in your real data and get your team going, a few people at a time.</p></li>
+    <li class="after"><small>From then on</small><b>Just ask</b><p>It keeps changing as your business does, without starting a new project.</p></li>
   </ol>
-  <p class="two">The 2 days are for the demo. Setting it up with your real data takes about three to four weeks.</p>
 </div></section>
 
-<section class="band on lang"><div class="in">
-  <ul><li>Who has not paid?</li><li lang="hi">किसका पैसा बाकी है?</li><li lang="gu">કોના પૈસા બાકી છે?</li></ul>
-  <p class="lead">Your team can work in English, Hindi or Gujarati, on a laptop or a phone. If you say “party” and “challan”, so does the software.</p>
+<section class="band" id="why" style="padding-top:0"><div class="in">
+  <h2>10x less time, from the first day to every day after</h2>
+  <table class="vs"><thead><tr><td></td><th scope="col">Most software</th><th scope="col">ownwAIre</th></tr></thead><tbody>
+    <tr><th scope="row">Build</th><td data-l="Most software">A long project before you see anything</td><td data-l="ownwAIre">Your own demo running in 2 days</td></tr>
+    <tr><th scope="row">Use</th><td data-l="Most software">Menus to learn and forms to fill</td><td data-l="ownwAIre">Say what you want. The agents figure out the rest</td></tr>
+    <tr><th scope="row">Customise</th><td data-l="Most software">A request, a bill and a wait</td><td data-l="ownwAIre">Ask for it, check it, and have it in 30 seconds</td></tr>
+    <tr><th scope="row">Roll out</th><td data-l="Most software">Updates and training, team by team</td><td data-l="ownwAIre">Live at once for everyone you allow</td></tr>
+    <tr><th scope="row">Keep</th><td data-l="Most software">Rent for every user, every month</td><td data-l="ownwAIre">Pay once for the licence, and it is yours</td></tr>
+  </tbody></table>
 </div></section>
 
-<section class="band" id="control"><div class="in ctl">
-  <div><h2>It asks before it saves or sends</h2>
+<section class="band pk"><div class="in need">
+  <div><h2 style="margin-bottom:32px">If you need it, ask for it</h2>
+    <ul><li>Need a vendor page? <b>Ask for it.</b></li><li>Need a new report? <b>Ask for it.</b></li><li>Need it done your way? <b>Ask for it.</b></li></ul></div>
+  <div class="half"><b>30</b><span>seconds to customise</span><p>In English, Hindi or Gujarati.</p></div>
+</div></section>
+
+<section class="band"><div class="in ag">
+  <div><h2>AI agents that help drive your business</h2>
     <dl>
-      <div><dt>You approve what the AI prepares</dt><dd>You see the exact message and who it goes to. It waits until a person says yes.</dd></div>
-      <div><dt>Each person sees only their part</dt><dd>Prices and dues stay hidden from anyone who should not see them, in the pages and in the chat.</dd></div>
-      <div><dt>Every change has a name on it</dt><dd>Who changed it, when, the old value and the new one, and whether the AI did it for them.</dd></div>
-      <div><dt>Your own changes can be undone</dt><dd>Add a field or a step by asking. See a preview, apply it, and go back if you do not like it.</dd></div>
+      <div><dt>They figure it out</dt><dd>No more complex form filling. You say what you want done, and they work out the steps.</dd></div>
+      <div><dt>They remember</dt><dd>Show them once how you like a job done. They keep doing it that way, for you and your team.</dd></div>
+      <div><dt>They stay in your control</dt><dd>You decide who can see and do what. They ask before anything is saved or sent.</dd></div>
+      <div><dt>They give you time back</dt><dd>Less time feeding software, and more time with customers and on growth.</dd></div>
     </dl></div>
-  <div class="who"><h3 id="wh">The same order, seen by two people</h3>
-    <div class="seg" role="group" aria-labelledby="wh"><button id="rO" aria-pressed="true">Owner</button><button id="rS" aria-pressed="false">Supervisor</button></div>
-    <div class="bill" id="bill" aria-live="polite"></div><p id="billn"></p></div>
+  <div class="tree"><div class="t">You teach it once</div><ul><li><b>You</b>Use it for the whole business</li><li><b>Your managers</b>Use it for what you allow</li><li><b>Your staff</b>Use it for their own work</li></ul></div>
 </div></section>
 
 <section class="band yl" id="callback"><div class="in back">
   <div><h2>Leave your number and we will call you back</h2>
-  <p class="lead">One 30-minute call about your last order, from enquiry to payment. The demo that follows is free.</p></div>
+  <p class="lead">One 30-minute call. Two days later, see your own business running on ownwAIre, free.</p></div>
   <form id="q" novalidate>
     <label for="quick-tel">Phone number</label>
     <div class="row"><input type="tel" id="quick-tel" autocomplete="tel" inputmode="tel" aria-describedby="e3"><button class="btn" type="submit">Request a call back</button></div>
@@ -251,9 +238,17 @@ footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{d
   </form>
 </div></section>
 
-<section class="band"><div class="in fit">
-  <div><h2>A good fit</h2><ul><li>You run the company and decide yourself</li><li>You sell to other businesses, often on credit</li><li>Accounts are in Tally, the rest in Excel and WhatsApp</li><li>5 to 20 people would use it</li><li>One problem costs you money every month</li></ul></div>
-  <div><h2>When we will say no</h2><ul><li>You want to replace Tally</li><li>You need the full system in 2 days</li><li>Nobody on your side can lead it</li><li>You need machine control or heavy design software</li><li>It must work fully offline</li></ul></div>
+<section class="band" id="sample"><div class="in">
+  <h2>What asking looks like</h2>
+  <p class="lead">A small sample to try, with made-up companies and set answers. Your demo is built around your own business.</p>
+  <div class="book3"><div class="slip a"></div><div class="slip b"></div>
+    <div class="app" role="group" aria-label="Try the product with sample data">
+      <div class="chat"><div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
+        <div class="asks" id="asks"></div></div>
+      <div class="work"><div class="tabs" id="tabs" role="tablist" aria-label="Pages"></div>
+        <div class="page" id="page" role="tabpanel" tabindex="0" aria-label="Page"></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" id="questions"><div class="in">
@@ -269,13 +264,13 @@ footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{d
 </div></section>
 
 <section class="band on" id="call"><div class="in call">
-  <div><h2>Tell us your biggest headache today</h2>
-    <p class="lead">In 30 minutes we find the one step worth fixing first. Two days later you see it running.</p>
-    <ul><li>Keep your last order in mind, from enquiry to payment</li><li>You will know the price range before the call ends</li><li>Please do not send us real customer data before the demo</li></ul></div>
+  <div><h2>What do you wish your software could do?</h2>
+    <p class="lead">Tell us on the call. Two days later you see it running, and only then do you decide.</p>
+    <ul><li>Think of one job you would love to hand over</li><li>You will know the price range before the call ends</li><li>Please do not send us real customer data before the demo</li></ul></div>
   <form id="f" novalidate>
     <div><label for="who-name">Your name</label><input type="text" id="who-name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1"></p></div>
     <div><label for="who-tel">Phone number</label><input type="tel" id="who-tel" autocomplete="tel" inputmode="tel" aria-describedby="e2"><p class="err" id="e2"></p></div>
-    <div><label for="who-pain">What wastes your team’s time?</label><textarea id="who-pain" rows="3"></textarea>
+    <div><label for="who-pain">What would you ask for first?</label><textarea id="who-pain" rows="3"></textarea>
       <div class="pick" id="pains"></div></div>
     <fieldset><legend>Best time to call</legend><div class="pick">
       <label for="t1"><input type="radio" name="t" id="t1" value="Morning" checked>Morning</label><label for="t2"><input type="radio" name="t" id="t2" value="Afternoon">Afternoon</label><label for="t3"><input type="radio" name="t" id="t3" value="Evening">Evening</label></div></fieldset>
@@ -351,12 +346,6 @@ document.querySelector('.app').addEventListener('click',e=>{const b=e.target.clo
 $('page').addEventListener('input',e=>{const m=/^q(\d)$/.exec(e.target.id);if(!m)return;const l=quote.lines[m[1]];l[1]=Math.min(99999,Math.max(0,Math.floor(+e.target.value||0)));$('a'+m[1]).textContent=rs(l[1]*l[2]);$('tot').textContent=rs(total())});
 say('me',asks[0][1]);S.used.pay=1;answers.pay();draw();
 
-/* ---- Owner and supervisor ---- */
-function role(o){$('rO').setAttribute('aria-pressed',o);$('rS').setAttribute('aria-pressed',!o);
- $('bill').innerHTML=`<b>Order 118, Shree Ambika Stores</b><table><tr><th>Item</th><th class="r">Quantity</th>${o?'<th class="r">Rate</th><th class="r">Amount</th>':''}</tr><tr><td>Storage bin</td><td class="r">60</td>${o?`<td class="r">${rs(650)}</td><td class="r">${rs(39000)}</td>`:''}</tr><tr><td>Hand trolley</td><td class="r">5</td>${o?`<td class="r">${rs(3000)}</td><td class="r">${rs(15000)}</td>`:''}</tr>${o?`<tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>${rs(54000)}</b></td></tr>`:''}</table>`;
- $('billn').textContent=o?'You see quantity, rate and total.':'Your supervisor sees what to pack. If they ask the chat for the rate, it says they do not have access.'}
-$('rO').onclick=()=>role(true);$('rS').onclick=()=>role(false);role(true);
-
 /* ---- Call back requests ---- */
 const okTel=t=>t.replace(/\D/g,'').length>=10, telErr='Please enter a phone number with at least 10 digits.';
 async function send(form,out,data){
@@ -366,7 +355,7 @@ async function send(form,out,data){
  catch{out.textContent='That did not go through. Please check your connection and try again.'}
  go.disabled=false}
 $('q').addEventListener('submit',e=>{e.preventDefault();const t=$('quick-tel'),ok=okTel(t.value);$('qdone').textContent='';$('e3').textContent=ok?'':telErr;t.setAttribute('aria-invalid',!ok);ok?send($('q'),$('qdone'),{phone:t.value.trim()}):t.focus()});
-$('pains').innerHTML=['Late payments','Missed orders','Stock does not match','Typing things twice'].map(t=>`<button type="button">${t}</button>`).join('');
+$('pains').innerHTML=['Save my time','Follow up for me','Show me the full picture','Replace our spreadsheets'].map(t=>`<button type="button">${t}</button>`).join('');
 $('pains').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('who-pain');if(!t.value.includes(b.textContent))t.value=(t.value.trim()?t.value.trim()+', ':'')+b.textContent;t.dispatchEvent(new Event('input',{bubbles:true}))};
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('who-name'),t=$('who-tel'),d=$('done');d.textContent='';
  const bad=[[n,'e1',n.value.trim()?'':'Please enter your name.'],[t,'e2',okTel(t.value)?'':telErr]].filter(x=>{$(x[1]).textContent=x[2];x[0].setAttribute('aria-invalid',!!x[2]);return x[2]});
