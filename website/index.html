@@ -144,10 +144,11 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 .yl{background:var(--yellow)}
 .back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;align-items:center}
 #q{background:none;padding:0;gap:8px}.row{display:flex;gap:10px}.row input{flex:1}
-#q #qdone:empty{display:none}#q #qdone{font-weight:600}
+#q #qdone:empty{display:none}#qdone .btn,#done .btn{display:flex;margin-top:10px}#q #qdone{font-weight:600}
 @media(max-width:860px){.back{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{flex-direction:column}header .in{gap:12px}header .btn{font-size:16px;padding-inline:12px}.brand{font-size:20px}}
 
+.tel{margin-top:28px;font-size:20px}.tel a{font-weight:700;color:var(--sun);display:inline-block;padding-block:6px}
 /* questions */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin-top:40px}.qs dt{font-weight:700;font-size:21px;line-height:1.25;margin-bottom:6px}.qs dd{color:var(--soft);max-width:56ch}
 #questions{background:var(--zone)}
@@ -266,7 +267,8 @@ footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{d
 <section class="band on" id="call"><div class="in call">
   <div><h2>What do you wish your software could do?</h2>
     <p class="lead">Tell us on the call. Two days later you see it running, and only then do you decide.</p>
-    <ul><li>Think of one job you would love to hand over</li><li>You will know the price range before the call ends</li><li>Please do not send us real customer data before the demo</li></ul></div>
+    <ul><li>Think of one job you would love to hand over</li><li>You will know the price range before the call ends</li><li>Please do not send us real customer data before the demo</li></ul>
+    <p class="tel">Prefer to talk now? <a href="tel:+917980371510">Call +91 79803 71510</a> or <a href="https://wa.me/917980371510">message us on WhatsApp</a>.</p></div>
   <form id="f" novalidate>
     <div><label for="who-name">Your name</label><input type="text" id="who-name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1"></p></div>
     <div><label for="who-tel">Phone number</label><input type="tel" id="who-tel" autocomplete="tel" inputmode="tel" aria-describedby="e2"><p class="err" id="e2"></p></div>
@@ -280,13 +282,14 @@ footer{background:var(--deep);color:#fff;padding:36px max(5vw,16px)}footer .in{d
   </form>
 </div></section>
 </main>
-<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#call">Request a call back</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><p>ownwAIre is AI business software for owner-run B2B companies in India.</p></div></footer>
+<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#call">Request a call back</a><a href="tel:+917980371510">+91 79803 71510</a><a href="https://wa.me/917980371510">WhatsApp</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><p>ownwAIre is AI business software for owner-run B2B companies in India.</p></div></footer>
 
 <script>
 {
 /* ---- Change these two lines before going live ---- */
 const SITE={name:'ownwAIre',          // the visible product name, used everywhere on the page
-  callbackEndpoint:''};               // web address that receives call back requests as JSON
+  phone:'917980371510',               // business number with country code, for calls and WhatsApp
+  callbackEndpoint:''};               // optional: web address that receives requests as JSON. Empty: visitors send them on WhatsApp
 
 const $=s=>document.getElementById(s), rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 document.querySelectorAll('[data-name]').forEach(e=>e.textContent=SITE.name);
@@ -349,7 +352,10 @@ say('me',asks[0][1]);S.used.pay=1;answers.pay();draw();
 /* ---- Call back requests ---- */
 const okTel=t=>t.replace(/\D/g,'').length>=10, telErr='Please enter a phone number with at least 10 digits.';
 async function send(form,out,data){
- if(!SITE.callbackEndpoint){out.textContent='This is a preview of the site, so your details were not sent to anyone.';return}
+ if(!SITE.callbackEndpoint){
+  const msg=['Hello '+SITE.name+', please call me back.',data.name&&'Name: '+data.name,'Phone: '+data.phone,data.problem&&'I would like: '+data.problem,data.time&&'Best time: '+data.time].filter(Boolean).join('\n');
+  const a=document.createElement('a');a.className='btn';a.href='https://wa.me/'+SITE.phone+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent='Send on WhatsApp';
+  out.replaceChildren('One last step: send us your request on WhatsApp.',a);a.focus();return}
  const go=form.querySelector('[type=submit]');go.disabled=true;
  try{const r=await fetch(SITE.callbackEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0;form.reset();out.textContent='Thank you. We will call you back.'}
  catch{out.textContent='That did not go through. Please check your connection and try again.'}
