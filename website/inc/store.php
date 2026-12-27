@@ -2,7 +2,7 @@
 // Job applications: storage shared by /careers/ and /admin/.
 // Everything is kept in careers-data/, next to the web folder and never inside it, so no web address reaches it.
 declare(strict_types=1);
-if (count(get_included_files()) === 1) { http_response_code(404); exit; }
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; }
 
 const KEEP_MONTHS = 12;               // the privacy policy and the careers page promise this
 const MAX_CV = 5 * 1024 * 1024;
