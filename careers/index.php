@@ -97,7 +97,7 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css?v=3">
+<link rel="stylesheet" href="/nav.css?v=4">
 <style>
 .hero{padding-block:clamp(48px,7vw,96px)}.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:14ch}
 .hero p{font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:42ch;margin-top:20px}
@@ -161,7 +161,7 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 </div></div>
 <?php endif ?>
 <footer><div class="in"><a class="brand" href="/">ownwAIre</a><a href="/#how">How it works</a><a href="/#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a><a href="/careers/" aria-current="page">Careers</a><a href="/privacy.html">Privacy policy</a></div></footer>
-<script src="/nav.js?v=3" defer></script>
+<script src="/nav.js?v=4" defer></script>
 <script>
 (() => {
   const f = document.querySelector('form'), b = f && f.querySelector('button');
