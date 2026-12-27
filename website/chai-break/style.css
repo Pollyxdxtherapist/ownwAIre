@@ -32,11 +32,14 @@ main{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,88px)}
 .body h2{margin-bottom:8px}
 .pts li{border-top:1px solid var(--line);padding:14px 0 12px;font-size:19px}.pts li:first-child{border-top:0}
 .note{border-left:6px solid var(--indigo);padding:4px 0 2px 18px;margin-top:24px;font-weight:600;font-size:19px}
-.meta{color:var(--soft);font-size:16px;margin-top:28px}.meta a{color:var(--act);font-weight:600;overflow-wrap:anywhere}
+.cta{background:var(--indigo);color:#fff;border-radius:12px;padding:24px 28px;margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px}.cta p{font-size:21px;font-weight:700;line-height:1.35}.cta .btn{flex:none}.cta :focus-visible{outline-color:#fff}
+.src{margin-top:36px}.src h2{font-size:20px;margin-bottom:4px}.src a{display:inline-block;color:var(--act);font-weight:600;padding:8px 0 6px}
+.meta{color:var(--soft);font-size:16px;margin-top:16px}.meta a{color:var(--act);font-weight:600;overflow-wrap:anywhere}
 .more{margin-top:clamp(44px,5vw,64px)}.more h2{margin-bottom:18px}
 .end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;background:var(--indigo);color:#fff;border-radius:12px;padding:clamp(24px,4vw,44px);margin-top:clamp(40px,5vw,64px)}
 .end .btn{margin-top:18px}.end :focus-visible{outline-color:#fff}
 footer{padding-block:24px}footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}footer a{font-weight:500;padding:10px 0}
+@media(max-width:640px){.cta{flex-direction:column;align-items:flex-start;padding:22px 20px}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cup{max-width:150px;grid-row:1}.list,.end{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.brand{font-size:20px}.btn{font-size:16px;padding-inline:12px}.short{padding:20px 20px 16px}}
 /* Indian scripts need more height and no tightening */

@@ -8,6 +8,9 @@ H: ಈ ವಾರ ಏನು ಮಾಡಬೇಕು
 - ಆಗದಿದ್ದರೆ, ನಿಮ್ಮ ERP ಜೊತೆ ಕೆಲಸ ಮಾಡುವ ಟೂಲ್ ಹುಡುಕಿ. ಅದರ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುವುದನ್ನಲ್ಲ.
 - ಒಂದು ತಿಂಗಳ ನಂತರ ಎಷ್ಟು ಸಮಯ ಉಳಿಯಿತು ಎಂದು ನೋಡಿ. ನಂತರ ಮುಂದಿನ ಸಮಸ್ಯೆಯನ್ನು ಆರಿಸಿ.
 N: ನಿಮ್ಮ ಲೆಕ್ಕಪತ್ರ ಇರುವಲ್ಲಿಯೇ ಇರಬಹುದು. ಮೊದಲು ಅದರ ಸುತ್ತಲಿನ ಕೆಲಸವನ್ನು ಸುಧಾರಿಸಿ.
+C: call | ನಿಮ್ಮ ERP ಯಾವ ಕೆಲಸವನ್ನು ಸರಿಯಾಗಿ ಮಾಡುತ್ತಿಲ್ಲ? ನಮಗೆ ತಿಳಿಸಿ, ನಿಮ್ಮ ಉಚಿತ ಡೆಮೊದಲ್ಲಿ ಅದು ಕೆಲಸ ಮಾಡುವುದನ್ನು ನೋಡಿ.
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
+S: SAP: ERP implementation best practices | https://www.sap.com/resources/erp-implementation-best-practices
 
 # before-you-pay-for-an-erp-change
 T: ERP ಬದಲಾವಣೆಗೆ ಹಣ ಕೊಡುವ ಮೊದಲು ಏನು ಕೇಳಬೇಕು?
@@ -20,6 +23,9 @@ H: ಕೇಳಬೇಕಾದ ಆರು ಪ್ರಶ್ನೆಗಳು
 - ಕೆಟ್ಟರೆ ಯಾರು ಸರಿಪಡಿಸುತ್ತಾರೆ, ಎಷ್ಟು ಬೇಗ?
 - ನನಗೆ ಬೇಕಾದಾಗ ನನ್ನ ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಹೊರತೆಗೆಯಬಹುದೇ?
 N: ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ಒಂದೇ ಸಾಲಿನಲ್ಲಿ ಬರೆಯಿರಿ: ಯಾರು ಬಳಸುತ್ತಾರೆ, ಏನು ಮಾಡುತ್ತಾರೆ, ಅವರಿಗೆ ಏನು ಕಾಣಬೇಕು.
+C: call | ಹಣ ಕೊಡುವ ಮೊದಲು ಬದಲಾವಣೆಯನ್ನು ನೋಡಬೇಕೇ? ನಿಮ್ಮ ಉಚಿತ ಡೆಮೊದಿಂದ ಶುರು ಮಾಡಿ.
+S: NetSuite: How to compare ERP vendors | https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
 
 # how-to-start-using-ai
 T: ನನ್ನ ವ್ಯವಹಾರದಲ್ಲಿ AI ಬಳಕೆ ಹೇಗೆ ಶುರು ಮಾಡುವುದು?
@@ -31,6 +37,9 @@ H: ಶುರು ಮಾಡಲು ಐದು ಒಳ್ಳೆಯ ಕೆಲಸಗಳ�
 - ಗ್ರಾಹಕರಿಗೆ ಮತ್ತು ಸಿಬ್ಬಂದಿಗೆ ಸಂದೇಶಗಳನ್ನು ಅನುವಾದಿಸುವುದು.
 - ನಿಮ್ಮದೇ ಬೆಲೆಪಟ್ಟಿ ಮತ್ತು ದಾಖಲೆಗಳಲ್ಲಿ ಉತ್ತರ ಹುಡುಕುವುದು.
 N: ಮೊತ್ತ, ತೆರಿಗೆ, ದಿನಾಂಕ ಮತ್ತು ಹೆಸರುಗಳನ್ನು ಯಾವಾಗಲೂ ನೀವೇ ಪರಿಶೀಲಿಸಿ. AI ಖಚಿತವಾಗಿ ಹೇಳಿದರೂ ಅದು ತಪ್ಪಾಗಿರಬಹುದು.
+C: call | ನಿಮ್ಮ Tally, SAP ಅಥವಾ Zoho ಜೊತೆ ಕೆಲಸ ಮಾಡುವ AI ಬೇಕೇ? ನಿಮ್ಮ ಉಚಿತ ಡೆಮೊದಲ್ಲಿ ನೋಡಿ.
+S: Australian Government: AI for business | https://business.gov.au/online-and-digital/artificial-intelligence
+S: US Small Business Administration: AI for small business | https://www.sba.gov/business-guide/manage-your-business/ai-small-business
 
 # is-it-safe-to-share-business-data-with-ai
 T: ChatGPTಯಲ್ಲಿ ಕಂಪನಿಯ ಡೇಟಾ ಹಾಕುವುದು ಸುರಕ್ಷಿತವೇ?
@@ -42,6 +51,9 @@ H: ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಸರಳ ನಿಯಮಗಳು
 - ಕೆಲಸಕ್ಕೆ ಕಂಪನಿಯ ಖಾತೆ ಬಳಸಿ. ಯಾರಾದರೂ ಬಿಟ್ಟುಹೋದಾಗ ಅವರ ಪ್ರವೇಶವನ್ನು ನೀವು ತೆಗೆದುಹಾಕಬಹುದು.
 - ಈ ನಿಯಮಗಳನ್ನು ಒಂದೇ ಪುಟದಲ್ಲಿ ಬರೆದು ಎಲ್ಲರಿಗೂ ಕೊಡಿ.
 N: Claude, Gemini ಮತ್ತು ಬೇರೆ ಯಾವುದೇ AI ಟೂಲ್‌ಗೂ ಇದೇ ನಿಯಮಗಳನ್ನು ಪಾಲಿಸಿ.
+C: call | ಏನನ್ನಾದರೂ ಉಳಿಸುವ ಅಥವಾ ಕಳುಹಿಸುವ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುವ AI ಬೇಕೇ? ನಿಮ್ಮ ಉಚಿತ ಡೆಮೊದಲ್ಲಿ ನೋಡಿ.
+S: OpenAI: Data controls in ChatGPT | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+S: OpenAI: Data and privacy in ChatGPT Business | https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business
 
 # staff-not-using-software
 T: ಸಿಬ್ಬಂದಿ ಸಾಫ್ಟ್‌ವೇರ್ ಬಳಸುವುದಿಲ್ಲ. ಏನು ಮಾಡಬೇಕು?
@@ -53,6 +65,9 @@ H: ಸಾಮಾನ್ಯವಾಗಿ ಏನು ಸಹಾಯ ಮಾಡುತ್�
 - ಮೊದಲು ಸಹಾಯ ಮಾಡುವ ಒಬ್ಬ ಸಹೋದ್ಯೋಗಿಗೆ ಕಲಿಸಿ. ಉಳಿದವರು ಅವರನ್ನು ಕೇಳುತ್ತಾರೆ.
 - ಪ್ರತಿದಿನ ನೀವೇ ಸಿಸ್ಟಮ್ ನೋಡಿ. ನೀವು ಫೋನ್‌ನಲ್ಲಿ ಕೇಳಿದರೆ, ಉತ್ತರವೂ ಫೋನ್‌ನಲ್ಲೇ ಬರುತ್ತದೆ.
 N: “ಯಾಕೆ ಬಳಸುತ್ತಿಲ್ಲ?” ಎಂದು ಕೇಳುವ ಬದಲು, “ಕೆಲಸ ಎಲ್ಲಿ ನಿಲ್ಲುತ್ತಿದೆ?” ಎಂದು ಕೇಳಿ.
+C: call | ಸಿಬ್ಬಂದಿ ಕೇವಲ ಕೇಳಿ ಬಳಸಬಹುದಾದ ಸಾಫ್ಟ್‌ವೇರ್ ಬೇಕೇ? ನಿಮ್ಮ ಉಚಿತ ಡೆಮೊದಲ್ಲಿ ನೋಡಿ.
+S: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
+S: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 
 # udyam-registration
 T: ಉದ್ಯಮ್ ನೋಂದಣಿ ಉಚಿತವೇ, ಅದಕ್ಕೆ ಏನು ಬೇಕು?
@@ -64,7 +79,8 @@ H: ಹೇಗೆ ಮಾಡುವುದು
 - PAN, GST ಮತ್ತು ವ್ಯವಹಾರದ ವಿವರಗಳನ್ನು ತುಂಬಿ, ಫಾರ್ಮ್ ಸಲ್ಲಿಸಿ.
 - ನಿಮ್ಮ ಉದ್ಯಮ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರವನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ.
 N: ಯಾವುದಾದರೂ ವೆಬ್‌ಸೈಟ್ ನೋಂದಣಿ ಶುಲ್ಕ ಕೇಳಿದರೆ, ಅದನ್ನು ಮುಚ್ಚಿ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಶುಲ್ಕ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ.
-S: udyamregistration.gov.in | https://udyamregistration.gov.in/
+C: ask | ವ್ಯವಹಾರ ನಡೆಸುವ ಬಗ್ಗೆ ಇನ್ನೊಂದು ಪ್ರಶ್ನೆ ಇದೆಯೇ? ನಮ್ಮನ್ನು ಕೇಳಿ.
+S: Government of India: Udyam registration | https://udyamregistration.gov.in/
 
 # who-needs-gst-e-invoice
 T: ನಾನು GST ಇ-ಇನ್‌ವಾಯ್ಸ್ ಮಾಡಬೇಕೇ?
@@ -76,4 +92,5 @@ H: ತಿಳಿದಿರಬೇಕಾದದ್ದು
 - ವಹಿವಾಟು ₹10 ಕೋಟಿ ಅಥವಾ ಹೆಚ್ಚಿದ್ದರೆ, ಪ್ರತಿ ಇನ್‌ವಾಯ್ಸ್ ಅನ್ನು ಅದರ ದಿನಾಂಕದಿಂದ 30 ದಿನಗಳೊಳಗೆ ನೋಂದಾಯಿಸಿ.
 - ಸಾಮಾನ್ಯ ಗ್ರಾಹಕರಿಗೆ ಮಾಡುವ ಮಾರಾಟಕ್ಕೆ ಇ-ಇನ್‌ವಾಯ್ಸ್ ಬೇಕಿಲ್ಲ.
 N: ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು. ಏನಾದರೂ ಮಾಡುವ ಮೊದಲು ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ನೋಡಿ ಅಥವಾ ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಅವರನ್ನು ಕೇಳಿ.
-S: einvoice.gst.gov.in | https://einvoice.gst.gov.in/faqs
+C: ask | ವ್ಯವಹಾರ ನಡೆಸುವ ಬಗ್ಗೆ ಇನ್ನೊಂದು ಪ್ರಶ್ನೆ ಇದೆಯೇ? ನಮ್ಮನ್ನು ಕೇಳಿ.
+S: Government of India: GST e-invoice questions and answers | https://einvoice.gst.gov.in/faqs

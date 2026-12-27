@@ -3,9 +3,12 @@
 
 Run: python3 blog/build.py
 Each language file holds the same articles in the same order:
-  # slug   T: question   A: short answer   H: list heading   - list item   N: closing note   S: source name | link
+  # slug   T: question   A: short answer   H: list heading   - list item   N: closing note
+  C: call to action, as "call | text" (call back form) or "ask | text" (WhatsApp)   S: source name | link
+Every answer must have a call to action and at least one source, or the build stops.
 """
 import html, json, pathlib, shutil
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "website" / "chai-break"
@@ -17,14 +20,14 @@ WHATSAPP = "https://wa.me/917980371510"
 # AI note, tell us, ask heading, ask button, call heading, call button, language label
 KEYS = "lang font name tag intro all more source checked date ai tell ask askb call callb pick".split()
 UI = {
-    "en": ["English", "", "Chai Break", "Answers before your chai goes cold.", "Short, useful answers to the questions business owners search for.", "All answers", "More answers", "Source", "Checked on", "27 December 2026", "Written with the help of AI. Found a mistake?", "Tell us", "What should we answer next?", "Ask on WhatsApp", "What should your software do next?", "Request a call back", "Language"],
-    "hi": ["हिन्दी", "Devanagari", "चाय ब्रेक", "चाय ठंडी होने से पहले जवाब।", "बिज़नेस मालिक जो सवाल खोजते हैं, उनके छोटे और काम के जवाब।", "सभी जवाब", "और जवाब", "स्रोत", "जाँच की तारीख़:", "27 दिसंबर 2026", "AI की मदद से लिखा गया। कोई ग़लती दिखी?", "हमें बताएँ", "अगला जवाब किस सवाल का दें?", "WhatsApp पर पूछें", "आपका सॉफ़्टवेयर आगे क्या करे?", "कॉल बैक माँगें", "भाषा"],
-    "gu": ["ગુજરાતી", "Gujarati", "ચા બ્રેક", "ચા ઠંડી થાય તે પહેલાં જવાબ.", "બિઝનેસ માલિકો જે પ્રશ્નો શોધે છે, તેના ટૂંકા અને ઉપયોગી જવાબ.", "બધા જવાબ", "વધુ જવાબ", "સ્રોત", "ચકાસણી તારીખ:", "27 ડિસેમ્બર 2026", "AIની મદદથી લખાયેલું. કોઈ ભૂલ દેખાઈ?", "અમને જણાવો", "હવે કયા પ્રશ્નનો જવાબ આપીએ?", "WhatsApp પર પૂછો", "તમારું સોફ્ટવેર હવે શું કરે?", "કૉલ બેક માગો", "ભાષા"],
-    "mr": ["मराठी", "Devanagari", "चहा ब्रेक", "चहा थंड होण्याआधी उत्तर.", "व्यवसाय मालक शोधतात त्या प्रश्नांची छोटी, उपयोगी उत्तरे.", "सर्व उत्तरे", "आणखी उत्तरे", "स्रोत", "तपासणीची तारीख:", "27 डिसेंबर 2026", "AI च्या मदतीने लिहिले आहे. चूक दिसली?", "आम्हाला सांगा", "पुढे कोणत्या प्रश्नाचे उत्तर देऊ?", "WhatsApp वर विचारा", "तुमच्या सॉफ्टवेअरने पुढे काय करावे?", "कॉल बॅक मागा", "भाषा"],
-    "bn": ["বাংলা", "Bangla", "চা ব্রেক", "চা ঠান্ডা হওয়ার আগেই উত্তর।", "ব্যবসার মালিকেরা যে প্রশ্নগুলি খোঁজেন, তার ছোট ও কাজের উত্তর।", "সব উত্তর", "আরও উত্তর", "সূত্র", "যাচাইয়ের তারিখ:", "২৭ ডিসেম্বর ২০২৬", "AI-এর সাহায্যে লেখা। কোনো ভুল চোখে পড়ল?", "আমাদের জানান", "এরপর কোন প্রশ্নের উত্তর দেব?", "WhatsApp-এ জিজ্ঞাসা করুন", "আপনার সফটওয়্যার এরপর কী করবে?", "কল ব্যাক চান", "ভাষা"],
-    "ta": ["தமிழ்", "Tamil", "டீ பிரேக்", "டீ ஆறுவதற்குள் பதில்.", "தொழில் உரிமையாளர்கள் தேடும் கேள்விகளுக்குச் சுருக்கமான, பயனுள்ள பதில்கள்.", "எல்லா பதில்களும்", "மேலும் பதில்கள்", "ஆதாரம்", "சரிபார்த்த தேதி:", "27 டிசம்பர் 2026", "AI உதவியுடன் எழுதப்பட்டது. ஏதாவது தவறு உள்ளதா?", "எங்களிடம் சொல்லுங்கள்", "அடுத்து எந்தக் கேள்விக்குப் பதில் தரலாம்?", "WhatsApp-இல் கேளுங்கள்", "உங்கள் மென்பொருள் அடுத்து என்ன செய்ய வேண்டும்?", "அழைப்பைக் கோருங்கள்", "மொழி"],
-    "te": ["తెలుగు", "Telugu", "టీ బ్రేక్", "టీ చల్లారేలోపు సమాధానం.", "వ్యాపార యజమానులు వెతికే ప్రశ్నలకు చిన్న, ఉపయోగకరమైన సమాధానాలు.", "అన్ని సమాధానాలు", "మరిన్ని సమాధానాలు", "ఆధారం", "సరిచూసిన తేదీ:", "27 డిసెంబర్ 2026", "AI సహాయంతో రాసినది. ఏదైనా తప్పు కనిపించిందా?", "మాకు చెప్పండి", "తర్వాత ఏ ప్రశ్నకు సమాధానం ఇవ్వాలి?", "WhatsAppలో అడగండి", "మీ సాఫ్ట్‌వేర్ తర్వాత ఏం చేయాలి?", "కాల్ బ్యాక్ కోరండి", "భాష"],
-    "kn": ["ಕನ್ನಡ", "Kannada", "ಟೀ ಬ್ರೇಕ್", "ಟೀ ತಣ್ಣಗಾಗುವ ಮೊದಲೇ ಉತ್ತರ.", "ವ್ಯವಹಾರದ ಮಾಲೀಕರು ಹುಡುಕುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಚಿಕ್ಕ, ಉಪಯುಕ್ತ ಉತ್ತರಗಳು.", "ಎಲ್ಲಾ ಉತ್ತರಗಳು", "ಇನ್ನಷ್ಟು ಉತ್ತರಗಳು", "ಮೂಲ", "ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ:", "27 ಡಿಸೆಂಬರ್ 2026", "AI ಸಹಾಯದಿಂದ ಬರೆಯಲಾಗಿದೆ. ತಪ್ಪು ಕಂಡಿತೇ?", "ನಮಗೆ ತಿಳಿಸಿ", "ಮುಂದೆ ಯಾವ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸೋಣ?", "WhatsAppನಲ್ಲಿ ಕೇಳಿ", "ನಿಮ್ಮ ಸಾಫ್ಟ್‌ವೇರ್ ಮುಂದೆ ಏನು ಮಾಡಬೇಕು?", "ಕಾಲ್ ಬ್ಯಾಕ್ ಕೇಳಿ", "ಭಾಷೆ"],
+    "en": ["English", "", "Chai Break", "Answers before your chai goes cold.", "Short, useful answers to the questions business owners search for.", "All answers", "More answers", "Sources and further reading", "Checked on", "27 December 2026", "Written with the help of AI. Found a mistake?", "Tell us", "What should we answer next?", "Ask on WhatsApp", "What should your software do next?", "Request a call back", "Language"],
+    "hi": ["हिन्दी", "Devanagari", "चाय ब्रेक", "चाय ठंडी होने से पहले जवाब।", "बिज़नेस मालिक जो सवाल खोजते हैं, उनके छोटे और काम के जवाब।", "सभी जवाब", "और जवाब", "स्रोत और आगे पढ़ें", "जाँच की तारीख़:", "27 दिसंबर 2026", "AI की मदद से लिखा गया। कोई ग़लती दिखी?", "हमें बताएँ", "अगला जवाब किस सवाल का दें?", "WhatsApp पर पूछें", "आपका सॉफ़्टवेयर आगे क्या करे?", "कॉल बैक माँगें", "भाषा"],
+    "gu": ["ગુજરાતી", "Gujarati", "ચા બ્રેક", "ચા ઠંડી થાય તે પહેલાં જવાબ.", "બિઝનેસ માલિકો જે પ્રશ્નો શોધે છે, તેના ટૂંકા અને ઉપયોગી જવાબ.", "બધા જવાબ", "વધુ જવાબ", "સ્રોત અને વધુ વાંચન", "ચકાસણી તારીખ:", "27 ડિસેમ્બર 2026", "AIની મદદથી લખાયેલું. કોઈ ભૂલ દેખાઈ?", "અમને જણાવો", "હવે કયા પ્રશ્નનો જવાબ આપીએ?", "WhatsApp પર પૂછો", "તમારું સોફ્ટવેર હવે શું કરે?", "કૉલ બેક માગો", "ભાષા"],
+    "mr": ["मराठी", "Devanagari", "चहा ब्रेक", "चहा थंड होण्याआधी उत्तर.", "व्यवसाय मालक शोधतात त्या प्रश्नांची छोटी, उपयोगी उत्तरे.", "सर्व उत्तरे", "आणखी उत्तरे", "स्रोत आणि अधिक वाचन", "तपासणीची तारीख:", "27 डिसेंबर 2026", "AI च्या मदतीने लिहिले आहे. चूक दिसली?", "आम्हाला सांगा", "पुढे कोणत्या प्रश्नाचे उत्तर देऊ?", "WhatsApp वर विचारा", "तुमच्या सॉफ्टवेअरने पुढे काय करावे?", "कॉल बॅक मागा", "भाषा"],
+    "bn": ["বাংলা", "Bangla", "চা ব্রেক", "চা ঠান্ডা হওয়ার আগেই উত্তর।", "ব্যবসার মালিকেরা যে প্রশ্নগুলি খোঁজেন, তার ছোট ও কাজের উত্তর।", "সব উত্তর", "আরও উত্তর", "সূত্র ও আরও পড়ুন", "যাচাইয়ের তারিখ:", "২৭ ডিসেম্বর ২০২৬", "AI-এর সাহায্যে লেখা। কোনো ভুল চোখে পড়ল?", "আমাদের জানান", "এরপর কোন প্রশ্নের উত্তর দেব?", "WhatsApp-এ জিজ্ঞাসা করুন", "আপনার সফটওয়্যার এরপর কী করবে?", "কল ব্যাক চান", "ভাষা"],
+    "ta": ["தமிழ்", "Tamil", "டீ பிரேக்", "டீ ஆறுவதற்குள் பதில்.", "தொழில் உரிமையாளர்கள் தேடும் கேள்விகளுக்குச் சுருக்கமான, பயனுள்ள பதில்கள்.", "எல்லா பதில்களும்", "மேலும் பதில்கள்", "ஆதாரங்கள், மேலும் படிக்க", "சரிபார்த்த தேதி:", "27 டிசம்பர் 2026", "AI உதவியுடன் எழுதப்பட்டது. ஏதாவது தவறு உள்ளதா?", "எங்களிடம் சொல்லுங்கள்", "அடுத்து எந்தக் கேள்விக்குப் பதில் தரலாம்?", "WhatsApp-இல் கேளுங்கள்", "உங்கள் மென்பொருள் அடுத்து என்ன செய்ய வேண்டும்?", "அழைப்பைக் கோருங்கள்", "மொழி"],
+    "te": ["తెలుగు", "Telugu", "టీ బ్రేక్", "టీ చల్లారేలోపు సమాధానం.", "వ్యాపార యజమానులు వెతికే ప్రశ్నలకు చిన్న, ఉపయోగకరమైన సమాధానాలు.", "అన్ని సమాధానాలు", "మరిన్ని సమాధానాలు", "ఆధారాలు, మరింత చదవడానికి", "సరిచూసిన తేదీ:", "27 డిసెంబర్ 2026", "AI సహాయంతో రాసినది. ఏదైనా తప్పు కనిపించిందా?", "మాకు చెప్పండి", "తర్వాత ఏ ప్రశ్నకు సమాధానం ఇవ్వాలి?", "WhatsAppలో అడగండి", "మీ సాఫ్ట్‌వేర్ తర్వాత ఏం చేయాలి?", "కాల్ బ్యాక్ కోరండి", "భాష"],
+    "kn": ["ಕನ್ನಡ", "Kannada", "ಟೀ ಬ್ರೇಕ್", "ಟೀ ತಣ್ಣಗಾಗುವ ಮೊದಲೇ ಉತ್ತರ.", "ವ್ಯವಹಾರದ ಮಾಲೀಕರು ಹುಡುಕುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಚಿಕ್ಕ, ಉಪಯುಕ್ತ ಉತ್ತರಗಳು.", "ಎಲ್ಲಾ ಉತ್ತರಗಳು", "ಇನ್ನಷ್ಟು ಉತ್ತರಗಳು", "ಮೂಲಗಳು ಮತ್ತು ಹೆಚ್ಚಿನ ಓದು", "ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ:", "27 ಡಿಸೆಂಬರ್ 2026", "AI ಸಹಾಯದಿಂದ ಬರೆಯಲಾಗಿದೆ. ತಪ್ಪು ಕಂಡಿತೇ?", "ನಮಗೆ ತಿಳಿಸಿ", "ಮುಂದೆ ಯಾವ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸೋಣ?", "WhatsAppನಲ್ಲಿ ಕೇಳಿ", "ನಿಮ್ಮ ಸಾಫ್ಟ್‌ವೇರ್ ಮುಂದೆ ಏನು ಮಾಡಬೇಕು?", "ಕಾಲ್ ಬ್ಯಾಕ್ ಕೇಳಿ", "ಭಾಷೆ"],
 }
 UI = {k: dict(zip(KEYS, v, strict=True)) for k, v in UI.items()}
 
@@ -62,11 +65,14 @@ main{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,88px)}
 .body h2{margin-bottom:8px}
 .pts li{border-top:1px solid var(--line);padding:14px 0 12px;font-size:19px}.pts li:first-child{border-top:0}
 .note{border-left:6px solid var(--indigo);padding:4px 0 2px 18px;margin-top:24px;font-weight:600;font-size:19px}
-.meta{color:var(--soft);font-size:16px;margin-top:28px}.meta a{color:var(--act);font-weight:600;overflow-wrap:anywhere}
+.cta{background:var(--indigo);color:#fff;border-radius:12px;padding:24px 28px;margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px}.cta p{font-size:21px;font-weight:700;line-height:1.35}.cta .btn{flex:none}.cta :focus-visible{outline-color:#fff}
+.src{margin-top:36px}.src h2{font-size:20px;margin-bottom:4px}.src a{display:inline-block;color:var(--act);font-weight:600;padding:8px 0 6px}
+.meta{color:var(--soft);font-size:16px;margin-top:16px}.meta a{color:var(--act);font-weight:600;overflow-wrap:anywhere}
 .more{margin-top:clamp(44px,5vw,64px)}.more h2{margin-bottom:18px}
 .end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;background:var(--indigo);color:#fff;border-radius:12px;padding:clamp(24px,4vw,44px);margin-top:clamp(40px,5vw,64px)}
 .end .btn{margin-top:18px}.end :focus-visible{outline-color:#fff}
 footer{padding-block:24px}footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}footer a{font-weight:500;padding:10px 0}
+@media(max-width:640px){.cta{flex-direction:column;align-items:flex-start;padding:22px 20px}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cup{max-width:150px;grid-row:1}.list,.end{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.brand{font-size:20px}.btn{font-size:16px;padding-inline:12px}.short{padding:20px 20px 16px}}
 /* Indian scripts need more height and no tightening */
@@ -95,6 +101,9 @@ def load(code):
         elif line[:3] in ("T: ", "A: ", "H: ", "N: "):
             assert line[0] not in a, f"{code}.txt:{n} repeats {line[0]}"
             a[line[0]] = line[3:]
+        elif line.startswith("C: "):
+            a["C"] = [x.strip() for x in line[3:].split("|", 1)]
+            assert a["C"][0] in ("call", "ask") and a["C"][1], f"{code}.txt:{n}: write C: call | text, or C: ask | text"
         elif line.startswith("S: "):
             a["S"].append([x.strip() for x in line[3:].split("|")])
         else:
@@ -113,7 +122,6 @@ def page(code, slug, title, desc, ld, body, cls=""):
         fam += f"&family=Anek+{u['font']}:wght@400;500;600;700;800"
     # The language menu shows every language's own name, so fetch just those letters for the others.
     names = "".join(sorted(set("".join(v["lang"] for v in UI.values()))))
-    from urllib.parse import quote
     menu = "&".join("family=Anek+" + f + ":wght@500" for f in ["Devanagari", "Gujarati", "Bangla", "Tamil", "Telugu", "Kannada"] if f != u["font"])
     stack = ",".join(f'"Anek {f}"' for f in ["Latin"] + ([u["font"]] if u["font"] else []) + ["Devanagari", "Gujarati", "Bangla", "Tamil", "Telugu", "Kannada"])
     alt = "".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{path(c, slug)}">\n' for c in UI)
@@ -160,8 +168,11 @@ def cards(code, arts):
     return '<ul class="list">' + "".join(f'<li><a href="{path(code, a["slug"])}">{esc(a["T"])}</a><p>{esc(a["A"])}</p></li>' for a in arts) + "</ul>"
 
 
-def end(u):
-    return f"""<div class="end"><div><h2>{esc(u['ask'])}</h2><a class="btn" href="{WHATSAPP}">{esc(u['askb'])}</a></div><div><h2>{esc(u['call'])}</h2><a class="btn" href="/#call">{esc(u['callb'])}</a></div></div>"""
+def end(u, *only):
+    """Closing box. The start page offers both steps; an answer page offers the one its own call to action did not."""
+    ask = f"""<div><h2>{esc(u['ask'])}</h2><a class="btn" href="{WHATSAPP}">{esc(u['askb'])}</a></div>"""
+    call = f"""<div><h2>{esc(u['call'])}</h2><a class="btn" href="/#call">{esc(u['callb'])}</a></div>"""
+    return '<div class="end">' + (ask + call if not only else ask if only[0] else call) + "</div>"
 
 
 def main():
@@ -171,6 +182,8 @@ def main():
         assert [a["slug"] for a in arts] == order, f"{c}: articles differ from English"
         for a, e in zip(arts, data["en"]):
             assert all(k in a for k in "TAHN") and len(a["items"]) == len(e["items"]) and a["S"] == e["S"], f"{c}/{a['slug']} is incomplete"
+            assert a.get("C") and a["C"][0] == e["C"][0], f"{c}/{a['slug']} needs a call to action (C:)"
+            assert a["S"] and all(len(x) == 2 and x[1].startswith("https://") for x in a["S"]), f"{c}/{a['slug']} needs at least one source link (S:)"
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     (OUT / "style.css").write_text(CSS, "utf-8")
@@ -191,14 +204,17 @@ def main():
         for i, a in enumerate(arts):
             ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["T"], "description": a["A"], "inLanguage": c, "url": SITE + path(c, a["slug"]), "mainEntityOfPage": SITE + path(c, a["slug"]),
                   "datePublished": PUBLISHED, "dateModified": CHECKED, "image": SITE + "/icon.png", "author": org, "publisher": org, "isPartOf": {"@type": "Blog", "name": u["name"], "url": SITE + path(c)}}
-            if a["S"]:
-                ld["citation"] = [s[1] for s in a["S"]]
-            src = "".join(f'{esc(u["source"])}: <a href="{s[1]}" lang="en">{esc(s[0])}</a>. ' for s in a["S"])
+            ld["citation"] = [x[1] for x in a["S"]]
+            src = "".join(f'<li><a href="{esc(x[1])}" lang="en">{esc(x[0])}</a></li>' for x in a["S"])
+            kind, text = a["C"]
+            href, label = ("/#call", u["callb"]) if kind == "call" else (WHATSAPP + "?text=" + quote(a["T"] + "\n" + SITE + path(c, a["slug"]) + "\n\n"), u["askb"])
+            cta = f'<aside class="cta"><p>{esc(text)}</p><a class="btn" href="{esc(href)}">{esc(label)}</a></aside>'
             more = [arts[(i + k) % len(arts)] for k in (1, 2)]
             body = f"""<div class="dark"><div class="in">{langs(c, a['slug'])}<a class="back" href="{path(c)}">← {esc(u['all'])}</a><h1>{esc(a['T'])}</h1><p class="short">{esc(a['A'])}</p></div></div>
-<main><div class="in"><article class="body"><h2>{esc(a['H'])}</h2><ul class="pts">{''.join(f'<li>{esc(x)}</li>' for x in a['items'])}</ul><p class="note">{esc(a['N'])}</p>
-<p class="meta">{src}{esc(u['checked']) + ' ' if src else ''}{esc(u['date'])}. {esc(u['ai'])} <a href="mailto:hello@ownwaire.com">{esc(u['tell'])}</a></p></article>
-<section class="more"><h2>{esc(u['more'])}</h2>{cards(c, more)}</section>{end(u)}</div></main>"""
+<main><div class="in"><article class="body"><h2>{esc(a['H'])}</h2><ul class="pts">{''.join(f'<li>{esc(x)}</li>' for x in a['items'])}</ul><p class="note">{esc(a['N'])}</p>{cta}
+<div class="src"><h2>{esc(u['source'])}</h2><ul>{src}</ul></div>
+<p class="meta">{esc(u['checked'])} {esc(u['date'])}. {esc(u['ai'])} <a href="mailto:hello@ownwaire.com">{esc(u['tell'])}</a></p></article>
+<section class="more"><h2>{esc(u['more'])}</h2>{cards(c, more)}</section>{end(u, kind == "call")}</div></main>"""
             write(c, a["slug"], page(c, a["slug"], f"{a['T']} | {u['name']}", a["A"], ld, body, ' class="art"'))
 
     rows = [f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-27</lastmod></url>" for p in ("/", "/privacy.html")]

@@ -8,6 +8,9 @@ H: இந்த வாரம் என்ன செய்யலாம்
 - முடியாவிட்டால், உங்கள் ERP-உடன் சேர்ந்து வேலை செய்யும் கருவியைத் தேடுங்கள். அதற்குப் பதிலாக வருவதை அல்ல.
 - ஒரு மாதம் கழித்து எவ்வளவு நேரம் மிச்சமானது என்று பாருங்கள். பிறகு அடுத்த பிரச்சினையைத் தேர்ந்தெடுங்கள்.
 N: உங்கள் கணக்குகள் இருக்கும் இடத்திலேயே இருக்கலாம். முதலில் அவற்றைச் சுற்றியுள்ள வேலையை மேம்படுத்துங்கள்.
+C: call | உங்கள் ERP எந்த வேலையைச் சரியாகச் செய்யவில்லை? எங்களிடம் சொல்லுங்கள், உங்கள் இலவச டெமோவில் அது வேலை செய்வதைப் பாருங்கள்.
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
+S: SAP: ERP implementation best practices | https://www.sap.com/resources/erp-implementation-best-practices
 
 # before-you-pay-for-an-erp-change
 T: ERP மாற்றத்துக்குப் பணம் கொடுக்கும் முன் என்ன கேட்க வேண்டும்?
@@ -20,6 +23,9 @@ H: கேட்க வேண்டிய ஆறு கேள்விகள்
 - பழுதானால் யார் சரிசெய்வார்கள், எவ்வளவு சீக்கிரம்?
 - நான் விரும்பும்போது என் எல்லா டேட்டாவையும் வெளியே எடுக்க முடியுமா?
 N: உங்கள் தேவையை ஒரே வரியில் எழுதுங்கள்: யார் பயன்படுத்துவார்கள், என்ன செய்வார்கள், அவர்களுக்கு என்ன தெரிய வேண்டும்.
+C: call | பணம் கொடுக்கும் முன் மாற்றத்தைப் பார்க்க வேண்டுமா? உங்கள் இலவச டெமோவிலிருந்து தொடங்குங்கள்.
+S: NetSuite: How to compare ERP vendors | https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
 
 # how-to-start-using-ai
 T: என் தொழிலில் AI பயன்படுத்துவதை எப்படித் தொடங்குவது?
@@ -31,6 +37,9 @@ H: தொடங்குவதற்கு ஏற்ற ஐந்து வே�
 - வாடிக்கையாளர்களுக்கும் ஊழியர்களுக்கும் செய்திகளை மொழிபெயர்ப்பது.
 - உங்கள் சொந்த விலைப்பட்டியலிலும் ஆவணங்களிலும் பதிலைத் தேடுவது.
 N: தொகை, வரி, தேதி, பெயர் ஆகியவற்றை எப்போதும் நீங்களே சரிபாருங்கள். AI உறுதியாகச் சொன்னாலும் அது தவறாக இருக்கலாம்.
+C: call | உங்கள் Tally, SAP அல்லது Zoho-உடன் வேலை செய்யும் AI வேண்டுமா? உங்கள் இலவச டெமோவில் பாருங்கள்.
+S: Australian Government: AI for business | https://business.gov.au/online-and-digital/artificial-intelligence
+S: US Small Business Administration: AI for small business | https://www.sba.gov/business-guide/manage-your-business/ai-small-business
 
 # is-it-safe-to-share-business-data-with-ai
 T: ChatGPT-இல் நிறுவனத்தின் டேட்டாவை இடுவது பாதுகாப்பானதா?
@@ -42,6 +51,9 @@ H: உங்கள் குழுவுக்கு எளிய விதி�
 - வேலைக்கு நிறுவனக் கணக்கைப் பயன்படுத்துங்கள். ஒருவர் விலகும்போது அவரது அணுகலை நீங்கள் நீக்க முடியும்.
 - இந்த விதிகளை ஒரே பக்கத்தில் எழுதி எல்லோருக்கும் கொடுங்கள்.
 N: Claude, Gemini மற்றும் வேறு எந்த AI கருவிக்கும் இதே விதிகளைப் பின்பற்றுங்கள்.
+C: call | எதையும் சேமிக்கும் அல்லது அனுப்பும் முன் உங்களிடம் கேட்கும் AI வேண்டுமா? உங்கள் இலவச டெமோவில் பாருங்கள்.
+S: OpenAI: Data controls in ChatGPT | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+S: OpenAI: Data and privacy in ChatGPT Business | https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business
 
 # staff-not-using-software
 T: ஊழியர்கள் மென்பொருளைப் பயன்படுத்துவதில்லை. என்ன செய்வது?
@@ -53,6 +65,9 @@ H: பொதுவாக எது உதவும்
 - முதலில் உதவும் குணமுள்ள ஒரு சக ஊழியருக்குக் கற்றுக்கொடுங்கள். மற்றவர்கள் அவரிடம் கேட்பார்கள்.
 - தினமும் நீங்களே சிஸ்டத்தைப் பாருங்கள். நீங்கள் போனில் கேட்டால், பதிலும் போனில்தான் வரும்.
 N: “ஏன் பயன்படுத்தவில்லை?” என்று கேட்காமல், “வேலை எங்கே தடைபடுகிறது?” என்று கேளுங்கள்.
+C: call | ஊழியர்கள் வெறுமனே கேட்டுப் பயன்படுத்தக்கூடிய மென்பொருள் வேண்டுமா? உங்கள் இலவச டெமோவில் பாருங்கள்.
+S: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
+S: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 
 # udyam-registration
 T: உத்யம் பதிவு இலவசமா, அதற்கு என்ன தேவை?
@@ -64,7 +79,8 @@ H: எப்படிச் செய்வது
 - PAN, GST, தொழில் விவரங்களை நிரப்பி, படிவத்தைச் சமர்ப்பியுங்கள்.
 - உங்கள் உத்யம் எண்ணையும் சான்றிதழையும் பத்திரமாக வைத்திருங்கள்.
 N: ஏதாவது இணையதளம் பதிவுக் கட்டணம் கேட்டால், அதை மூடிவிடுங்கள். அதிகாரப்பூர்வ இணையதளம் கட்டணம் வாங்குவதில்லை.
-S: udyamregistration.gov.in | https://udyamregistration.gov.in/
+C: ask | தொழில் நடத்துவது பற்றி வேறு கேள்வி உள்ளதா? எங்களிடம் கேளுங்கள்.
+S: Government of India: Udyam registration | https://udyamregistration.gov.in/
 
 # who-needs-gst-e-invoice
 T: நான் GST மின்-விலைப்பட்டியல் (e-invoice) உருவாக்க வேண்டுமா?
@@ -76,4 +92,5 @@ H: தெரிந்துகொள்ள வேண்டியவை
 - விற்றுமுதல் ₹10 கோடி அல்லது அதற்கு மேல் இருந்தால், ஒவ்வொரு விலைப்பட்டியலையும் அதன் தேதியிலிருந்து 30 நாட்களுக்குள் பதிவு செய்யுங்கள்.
 - சாதாரண நுகர்வோருக்குச் செய்யும் விற்பனைக்கு மின்-விலைப்பட்டியல் தேவையில்லை.
 N: விதிகள் மாறலாம். எதையும் செய்யும் முன் அதிகாரப்பூர்வ போர்ட்டலைப் பாருங்கள் அல்லது உங்கள் கணக்காளரிடம் கேளுங்கள்.
-S: einvoice.gst.gov.in | https://einvoice.gst.gov.in/faqs
+C: ask | தொழில் நடத்துவது பற்றி வேறு கேள்வி உள்ளதா? எங்களிடம் கேளுங்கள்.
+S: Government of India: GST e-invoice questions and answers | https://einvoice.gst.gov.in/faqs

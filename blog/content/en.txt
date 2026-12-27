@@ -8,6 +8,9 @@ H: What to do this week
 - If it cannot, look for a tool that works with your ERP, not one that replaces it.
 - After a month, check how much time you saved. Then choose the next problem.
 N: Your accounts can stay where they are. Improve the work around them first.
+C: call | Which job does your ERP not handle well? Tell us, and see it working in your own free demo.
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
+S: SAP: ERP implementation best practices | https://www.sap.com/resources/erp-implementation-best-practices
 
 # before-you-pay-for-an-erp-change
 T: What should I ask before paying for an ERP change?
@@ -20,6 +23,9 @@ H: Six questions to ask
 - Who will fix it if it breaks, and how quickly?
 - Can I take all my data out whenever I want?
 N: Write what you need in one line: who will use it, what they will do, and what they should see.
+C: call | Want to see a change before you pay for it? Start with your own free demo.
+S: NetSuite: How to compare ERP vendors | https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
 
 # how-to-start-using-ai
 T: How do I start using AI in my business?
@@ -31,6 +37,9 @@ H: Five good first jobs
 - Translate messages for customers and staff.
 - Find an answer in your own price lists and documents.
 N: Always check amounts, tax, dates and names yourself. AI can sound sure and still be wrong.
+C: call | Want AI that works with your Tally, SAP or Zoho? See it in your own free demo.
+S: Australian Government: AI for business | https://business.gov.au/online-and-digital/artificial-intelligence
+S: US Small Business Administration: AI for small business | https://www.sba.gov/business-guide/manage-your-business/ai-small-business
 
 # is-it-safe-to-share-business-data-with-ai
 T: Is it safe to put company data in ChatGPT?
@@ -42,6 +51,9 @@ H: Simple rules for your team
 - Use a company account for work, so you can remove access when someone leaves.
 - Write these rules on one page and share it with everyone.
 N: Follow the same rules for Claude, Gemini and any other AI tool.
+C: call | Want AI that asks before it saves or sends anything? See it in your own free demo.
+S: OpenAI: Data controls in ChatGPT | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+S: OpenAI: Data and privacy in ChatGPT Business | https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business
 
 # staff-not-using-software
 T: My staff will not use the software. What should I do?
@@ -53,6 +65,9 @@ H: What usually helps
 - Train one helpful colleague first. Others will ask them.
 - Look at the system yourself every day. If you ask by phone, they will answer by phone.
 N: Ask “What is slowing you down?”, not “Why are you not using it?”
+C: call | Want software your staff can use just by asking? See it in your own free demo.
+S: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
+S: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 
 # udyam-registration
 T: Is Udyam registration free, and what do I need?
@@ -64,7 +79,8 @@ H: How to do it
 - Fill in your PAN, GST and business details, then submit the form.
 - Save your Udyam number and certificate.
 N: If a website asks for a registration fee, close it. The official website does not charge one.
-S: udyamregistration.gov.in | https://udyamregistration.gov.in/
+C: ask | Have another question about running your business? Ask us.
+S: Government of India: Udyam registration | https://udyamregistration.gov.in/
 
 # who-needs-gst-e-invoice
 T: Do I need to make GST e-invoices?
@@ -76,4 +92,5 @@ H: What to know
 - If your turnover is ₹10 crore or more, report each invoice within 30 days of its date.
 - Sales to ordinary consumers do not need an e-invoice.
 N: Rules can change. Check the official portal or ask your accountant before you act.
-S: einvoice.gst.gov.in | https://einvoice.gst.gov.in/faqs
+C: ask | Have another question about running your business? Ask us.
+S: Government of India: GST e-invoice questions and answers | https://einvoice.gst.gov.in/faqs

@@ -8,6 +8,9 @@ H: ఈ వారం ఏం చేయాలి
 - చేయలేకపోతే, మీ ERPతో కలిసి పనిచేసే టూల్ చూడండి. దాని స్థానాన్ని తీసుకునేది కాదు.
 - ఒక నెల తర్వాత ఎంత సమయం మిగిలిందో చూడండి. తర్వాత ఇంకో సమస్యను ఎంచుకోండి.
 N: మీ లెక్కలు ఉన్నచోటే ఉండవచ్చు. ముందు వాటి చుట్టూ ఉన్న పనిని మెరుగుపరచండి.
+C: call | మీ ERP ఏ పనిని సరిగ్గా చేయడం లేదు? మాకు చెప్పండి, మీ ఉచిత డెమోలో అది పనిచేయడం చూడండి.
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
+S: SAP: ERP implementation best practices | https://www.sap.com/resources/erp-implementation-best-practices
 
 # before-you-pay-for-an-erp-change
 T: ERPలో మార్పు కోసం డబ్బు ఇచ్చే ముందు ఏం అడగాలి?
@@ -20,6 +23,9 @@ H: అడగాల్సిన ఆరు ప్రశ్నలు
 - పాడైతే ఎవరు సరిచేస్తారు, ఎంత త్వరగా?
 - నాకు కావాల్సినప్పుడు నా డేటా మొత్తం బయటకు తీసుకోవచ్చా?
 N: మీ అవసరాన్ని ఒక్క లైన్‌లో రాయండి: ఎవరు వాడతారు, ఏం చేస్తారు, వారికి ఏం కనిపించాలి.
+C: call | డబ్బు ఇచ్చే ముందు మార్పును చూడాలనుకుంటున్నారా? మీ ఉచిత డెమోతో మొదలుపెట్టండి.
+S: NetSuite: How to compare ERP vendors | https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
 
 # how-to-start-using-ai
 T: నా వ్యాపారంలో AI వాడకం ఎలా మొదలుపెట్టాలి?
@@ -31,6 +37,9 @@ H: మొదలుపెట్టడానికి ఐదు మంచి ప�
 - కస్టమర్ల కోసం, సిబ్బంది కోసం మెసేజ్‌లను అనువదించడం.
 - మీ సొంత ధరల జాబితాల్లో, పత్రాల్లో సమాధానం వెతకడం.
 N: మొత్తాలు, పన్ను, తేదీలు, పేర్లు ఎప్పుడూ మీరే సరిచూసుకోండి. AI నమ్మకంగా చెప్పినా తప్పు కావచ్చు.
+C: call | మీ Tally, SAP లేదా Zohoతో కలిసి పనిచేసే AI కావాలా? మీ ఉచిత డెమోలో చూడండి.
+S: Australian Government: AI for business | https://business.gov.au/online-and-digital/artificial-intelligence
+S: US Small Business Administration: AI for small business | https://www.sba.gov/business-guide/manage-your-business/ai-small-business
 
 # is-it-safe-to-share-business-data-with-ai
 T: ChatGPTలో కంపెనీ డేటా పెట్టడం సురక్షితమేనా?
@@ -42,6 +51,9 @@ H: మీ టీమ్‌కు సులభమైన నియమాలు
 - పనికి కంపెనీ ఖాతా వాడండి. ఎవరైనా వెళ్లిపోయినప్పుడు మీరు వారి యాక్సెస్ తీసేయవచ్చు.
 - ఈ నియమాలను ఒక పేజీలో రాసి అందరికీ ఇవ్వండి.
 N: Claude, Gemini, ఇంకా ఏ AI టూల్‌కైనా ఇవే నియమాలు పాటించండి.
+C: call | ఏదైనా సేవ్ చేసే ముందు లేదా పంపే ముందు మిమ్మల్ని అడిగే AI కావాలా? మీ ఉచిత డెమోలో చూడండి.
+S: OpenAI: Data controls in ChatGPT | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+S: OpenAI: Data and privacy in ChatGPT Business | https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business
 
 # staff-not-using-software
 T: సిబ్బంది సాఫ్ట్‌వేర్ వాడటం లేదు. ఏం చేయాలి?
@@ -53,6 +65,9 @@ H: సాధారణంగా ఉపయోగపడేవి
 - ముందు సహాయం చేసే ఒక సహోద్యోగికి నేర్పండి. మిగతావారు వారిని అడుగుతారు.
 - రోజూ మీరే సిస్టమ్ చూడండి. మీరు ఫోన్‌లో అడిగితే, సమాధానం కూడా ఫోన్‌లోనే వస్తుంది.
 N: “ఎందుకు వాడటం లేదు?” అని కాకుండా, “పని ఎక్కడ ఆగుతోంది?” అని అడగండి.
+C: call | సిబ్బంది కేవలం అడిగి వాడగలిగే సాఫ్ట్‌వేర్ కావాలా? మీ ఉచిత డెమోలో చూడండి.
+S: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
+S: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 
 # udyam-registration
 T: ఉద్యమ్ రిజిస్ట్రేషన్ ఉచితమా, దానికి ఏం కావాలి?
@@ -64,7 +79,8 @@ H: ఎలా చేయాలి
 - PAN, GST, వ్యాపార వివరాలు నింపి, ఫారమ్ సమర్పించండి.
 - మీ ఉద్యమ్ నంబర్, సర్టిఫికెట్ భద్రంగా ఉంచుకోండి.
 N: ఏదైనా వెబ్‌సైట్ రిజిస్ట్రేషన్ ఫీజు అడిగితే, దాన్ని మూసేయండి. అధికారిక వెబ్‌సైట్ ఫీజు తీసుకోదు.
-S: udyamregistration.gov.in | https://udyamregistration.gov.in/
+C: ask | వ్యాపారం నడపడం గురించి ఇంకో ప్రశ్న ఉందా? మమ్మల్ని అడగండి.
+S: Government of India: Udyam registration | https://udyamregistration.gov.in/
 
 # who-needs-gst-e-invoice
 T: నేను GST ఇ-ఇన్‌వాయిస్ చేయాలా?
@@ -76,4 +92,5 @@ H: తెలుసుకోవాల్సినవి
 - టర్నోవర్ ₹10 కోట్లు లేదా అంతకంటే ఎక్కువ ఉంటే, ప్రతి ఇన్‌వాయిస్‌ను దాని తేదీ నుంచి 30 రోజుల్లోపు నమోదు చేయండి.
 - సాధారణ వినియోగదారులకు చేసే అమ్మకాలకు ఇ-ఇన్‌వాయిస్ అవసరం లేదు.
 N: నియమాలు మారవచ్చు. ఏదైనా చేసే ముందు అధికారిక పోర్టల్ చూడండి లేదా మీ అకౌంటెంట్‌ను అడగండి.
-S: einvoice.gst.gov.in | https://einvoice.gst.gov.in/faqs
+C: ask | వ్యాపారం నడపడం గురించి ఇంకో ప్రశ్న ఉందా? మమ్మల్ని అడగండి.
+S: Government of India: GST e-invoice questions and answers | https://einvoice.gst.gov.in/faqs

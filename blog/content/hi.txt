@@ -8,6 +8,9 @@ H: इस हफ़्ते क्या करें
 - अगर नहीं कर सकता, तो ऐसा टूल देखें जो आपके ERP के साथ चले, उसकी जगह न ले।
 - एक महीने बाद देखें कि कितना समय बचा। फिर अगली समस्या चुनें।
 N: आपका हिसाब-किताब जहाँ है, वहीं रह सकता है। पहले उसके आसपास का काम सुधारें।
+C: call | आपका ERP कौन सा काम ठीक से नहीं कर पाता? हमें बताएँ, और उसे अपने मुफ़्त डेमो में चलते हुए देखें।
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
+S: SAP: ERP implementation best practices | https://www.sap.com/resources/erp-implementation-best-practices
 
 # before-you-pay-for-an-erp-change
 T: ERP में बदलाव के पैसे देने से पहले क्या पूछें?
@@ -20,6 +23,9 @@ H: ये छह सवाल पूछें
 - ख़राब होने पर कौन ठीक करेगा, और कितनी जल्दी?
 - क्या मैं जब चाहूँ अपना सारा डेटा निकाल सकता हूँ?
 N: अपनी ज़रूरत एक लाइन में लिखें: कौन इस्तेमाल करेगा, क्या करेगा, और उसे क्या दिखना चाहिए।
+C: call | पैसे देने से पहले बदलाव देखना चाहते हैं? अपने मुफ़्त डेमो से शुरू करें।
+S: NetSuite: How to compare ERP vendors | https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml
+S: Tally: ERP customisation or configuration? | https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/
 
 # how-to-start-using-ai
 T: अपने बिज़नेस में AI का इस्तेमाल कैसे शुरू करें?
@@ -31,6 +37,9 @@ H: शुरुआत के लिए पाँच अच्छे काम
 - ग्राहकों और स्टाफ़ के लिए मैसेज का अनुवाद करना।
 - अपनी रेट लिस्ट और दस्तावेज़ों में जवाब ढूँढना।
 N: रकम, टैक्स, तारीख़ और नाम हमेशा ख़ुद जाँचें। AI पूरे भरोसे से भी ग़लत बता सकता है।
+C: call | अपने Tally, SAP या Zoho के साथ चलने वाला AI चाहिए? अपने मुफ़्त डेमो में देखें।
+S: Australian Government: AI for business | https://business.gov.au/online-and-digital/artificial-intelligence
+S: US Small Business Administration: AI for small business | https://www.sba.gov/business-guide/manage-your-business/ai-small-business
 
 # is-it-safe-to-share-business-data-with-ai
 T: क्या ChatGPT में कंपनी का डेटा डालना सुरक्षित है?
@@ -42,6 +51,9 @@ H: टीम के लिए आसान नियम
 - काम के लिए कंपनी का अकाउंट रखें, ताकि किसी के जाने पर आप उसका एक्सेस हटा सकें।
 - ये नियम एक पेज पर लिखें और सबको दें।
 N: Claude, Gemini और हर दूसरे AI टूल के लिए भी यही नियम रखें।
+C: call | ऐसा AI चाहिए जो कुछ भी सेव करने या भेजने से पहले पूछे? अपने मुफ़्त डेमो में देखें।
+S: OpenAI: Data controls in ChatGPT | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+S: OpenAI: Data and privacy in ChatGPT Business | https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business
 
 # staff-not-using-software
 T: स्टाफ़ सॉफ़्टवेयर इस्तेमाल नहीं करता। क्या करें?
@@ -53,6 +65,9 @@ H: आम तौर पर क्या काम आता है
 - पहले एक मददगार साथी को सिखाएँ। बाकी लोग उससे पूछ लेंगे।
 - रोज़ ख़ुद सिस्टम देखें। आप फ़ोन पर पूछेंगे, तो जवाब भी फ़ोन पर ही आएगा।
 N: “इस्तेमाल क्यों नहीं करते?” की जगह पूछें, “काम कहाँ अटक रहा है?”
+C: call | ऐसा सॉफ़्टवेयर चाहिए जिसे स्टाफ़ बस पूछकर इस्तेमाल कर सके? अपने मुफ़्त डेमो में देखें।
+S: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
+S: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 
 # udyam-registration
 T: क्या उद्यम रजिस्ट्रेशन मुफ़्त है, और क्या चाहिए?
@@ -64,7 +79,8 @@ H: कैसे करें
 - PAN, GST और बिज़नेस की जानकारी भरें, फिर फ़ॉर्म जमा करें।
 - अपना उद्यम नंबर और सर्टिफ़िकेट सँभालकर रखें।
 N: अगर कोई वेबसाइट रजिस्ट्रेशन की फ़ीस माँगे, तो उसे बंद कर दें। सरकारी वेबसाइट कोई फ़ीस नहीं लेती।
-S: udyamregistration.gov.in | https://udyamregistration.gov.in/
+C: ask | बिज़नेस चलाने से जुड़ा कोई और सवाल है? हमसे पूछें।
+S: Government of India: Udyam registration | https://udyamregistration.gov.in/
 
 # who-needs-gst-e-invoice
 T: क्या मुझे GST ई-इनवॉइस बनाना ज़रूरी है?
@@ -76,4 +92,5 @@ H: क्या जानना ज़रूरी है
 - टर्नओवर ₹10 करोड़ या ज़्यादा है, तो हर इनवॉइस उसकी तारीख़ से 30 दिन के अंदर दर्ज करें।
 - आम ग्राहकों को की गई बिक्री के लिए ई-इनवॉइस नहीं चाहिए।
 N: नियम बदल सकते हैं। कुछ करने से पहले सरकारी पोर्टल देखें या अपने अकाउंटेंट से पूछें।
-S: einvoice.gst.gov.in | https://einvoice.gst.gov.in/faqs
+C: ask | बिज़नेस चलाने से जुड़ा कोई और सवाल है? हमसे पूछें।
+S: Government of India: GST e-invoice questions and answers | https://einvoice.gst.gov.in/faqs
