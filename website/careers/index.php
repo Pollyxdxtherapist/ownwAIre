@@ -48,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     chmod(data_dir() . "/cv/$file", 0600);
                 }
                 q('INSERT INTO applications(at,name,email,phone,area,link,about,cv) VALUES(?,?,?,?,?,?,?,?)', [time(), $v['name'], $v['email'], $v['phone'], $v['area'], $v['link'], $v['about'], $file]);
+                $new = (int) db()->lastInsertId();
                 hit('apply');
             }
         } catch (Throwable $x) {
@@ -56,7 +57,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $e['form'] = 'Something went wrong and your application was not saved. Please try again, or email hello@ownwaire.com.';
         }
     }
-    if (!$e) { header('Location: /careers/?sent=1#apply', true, 303); exit; }
+    if (!$e) {
+        header('Location: /careers/?sent=1#apply', true, 303);
+        if (isset($new)) {
+            // Let the applicant go on while the alert is sent
+            foreach (['litespeed_finish_request', 'fastcgi_finish_request'] as $done) if (function_exists($done)) { $done(); break; }
+            try { alert_owner($new, $v['name'], $v['area']); } catch (Throwable) {}
+        }
+        exit;
+    }
     http_response_code(422);
 }
 $err = fn(string $k) => isset($e[$k]) ? '<p class="err" id="e-' . $k . '">' . h($e[$k]) . '</p>' : '';
