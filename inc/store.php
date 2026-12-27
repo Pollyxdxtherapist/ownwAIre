@@ -32,7 +32,7 @@ function db(): PDO {
             area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
             CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 2) add_jobs($p);
+        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 3) add_jobs($p);
         purge($p);
     }
     return $p;
@@ -69,6 +69,10 @@ function add_jobs(PDO $p): void {
             - How owners run their businesses
             JD, 'Help us reach business owners, show them ownwAIre and book demo calls.']);
         $p->exec('PRAGMA user_version=2');
+    }
+    if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 3) {
+        $p->exec("UPDATE jobs SET place='Work from home' WHERE id=1 AND place=''; UPDATE jobs SET terms='3 months' WHERE id=1 AND terms=''");
+        $p->exec('PRAGMA user_version=3');
     }
     $p->exec('COMMIT');
 }
