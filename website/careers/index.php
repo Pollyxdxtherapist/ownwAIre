@@ -161,7 +161,7 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 </div></div>
 <?php endif ?>
 <footer><div class="in"><a class="brand" href="/">ownwAIre</a><a href="/#how">How it works</a><a href="/#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a><a href="/careers/" aria-current="page">Careers</a><a href="/privacy.html">Privacy policy</a></div></footer>
-<script src="/nav.js?v=2" defer></script>
+<script src="/nav.js?v=3" defer></script>
 <script>
 (() => {
   const f = document.querySelector('form'), b = f && f.querySelector('button');
