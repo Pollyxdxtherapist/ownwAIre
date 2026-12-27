@@ -146,9 +146,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 header{position:sticky;top:0;z-index:5;background:#000;color:#fff;--act:var(--mint);--onact:#000;padding:10px max(5vw,16px)}
 header .in{display:flex;align-items:center;gap:28px}
 .brand{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
-nav{display:flex;gap:24px}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;font-size:17px;padding-inline:18px}
-@media(max-width:760px){nav{display:none}}
 
 /* hero */
 .hero{overflow:clip;padding-block:clamp(32px,4vw,56px) clamp(48px,5vw,72px)}
@@ -266,12 +264,15 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px;m
 footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer a:not(.brand){padding:10px 0}footer p{flex-basis:100%;font-size:16px;color:#d9d9cd}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/nav.css">
+<script src="/nav.js" defer></script>
 </head>
 <body>
 <header><div class="in">
   <a class="brand" href="#top" data-name>ownwAIre</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/chai-break/">Chai Break</a></nav>
+  <nav id="menu" aria-label="Main"><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a></nav>
   <a class="btn" href="#call">Request a call back</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>
 
 <main id="top">
@@ -348,7 +349,7 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
   </form>
 </div></section>
 </main>
-<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="#call">Request a call back</a><a href="tel:+917980371510">+91 79803 71510</a><a href="https://wa.me/917980371510">WhatsApp</a><a href="mailto:hello@ownwaire.com">hello@ownwaire.com</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><a href="https://www.reddit.com/r/ownwAIre/">Reddit community</a><a href="privacy.html">Privacy policy</a><p>ownwAIre is AI business software for owner-run B2B companies in India.</p></div></footer>
+<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a><a href="#call">Request a call back</a><a href="tel:+917980371510">+91 79803 71510</a><a href="https://wa.me/917980371510">WhatsApp</a><a href="mailto:hello@ownwaire.com">hello@ownwaire.com</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><a href="https://www.reddit.com/r/ownwAIre/">Reddit community</a><a href="privacy.html">Privacy policy</a><p>ownwAIre is AI business software for owner-run B2B companies in India.</p></div></footer>
 
 <script>
 {

@@ -1,0 +1,19 @@
+/* Header and menu, shared by every page */
+header{position:sticky;top:0;z-index:5}
+header .in{max-width:1200px;margin-inline:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:12px 28px}
+header .btn{flex:none}
+header nav{display:flex;gap:4px 26px}
+header nav a{color:#fff;text-decoration:none;font-weight:500;font-size:18px;padding:10px 0;white-space:nowrap}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header nav a[aria-current]{text-decoration:underline;text-decoration-color:#90ebb2;text-decoration-thickness:3px;text-underline-offset:7px}
+.menu{display:none;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer;place-items:center}
+.menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.menu .x,.menu[aria-expanded=true] .bars{display:none}.menu[aria-expanded=true] .x{display:block}
+@media(max-width:940px){
+header .in{gap:10px}
+.menu{display:grid}
+header nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:#000;padding:4px max(5vw,16px) 18px;box-shadow:0 14px 24px #00000059;max-height:calc(100dvh - 64px);overflow:auto}
+header nav.open{display:flex}
+header nav a{font-size:21px;font-weight:600;padding:14px 0 12px;border-top:1px solid #ffffff2e;white-space:normal}
+}
+@media(max-width:480px){header .btn{padding-inline:11px}}
