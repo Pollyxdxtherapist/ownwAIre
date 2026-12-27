@@ -82,3 +82,21 @@ function cv_type(string $path, string $name): string {
     };
     return $ok ? $ext : '';
 }
+
+// Tells the owner about a new application. Addresses are in careers-data/mail.json: {"to": "...", "from": "..."}; without it, no alerts.
+// Only the name and kind of work are emailed; everything else stays in the portal. A failed alert never loses an application.
+function alert_owner(int $id, string $name, string $area): void {
+    $f = data_dir() . '/mail.json';
+    $m = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+    if (!is_array($m) || !isset($m['to'], $m['from'])) return;
+    $name = trim((string) preg_replace('/\p{C}+/u', ' ', $name));
+    $body = "$name has applied to work at ownwAIre.\r\nType of work: " . (AREAS[$area] ?? '') . "\r\n\r\nRead it: https://ownwaire.com/admin/?id=$id\r\n";
+    $head = ['From' => "ownwAIre careers <{$m['from']}>", 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64', 'Auto-Submitted' => 'auto-generated'];
+    $ok = @mail($m['to'], mb_encode_mimeheader("New application: $name", 'UTF-8', 'B', "\r\n", 9), chunk_split(base64_encode($body)), $head, '-f' . $m['from']);
+    file_put_contents(data_dir() . '/alert.json', json_encode(['ok' => $ok, 'at' => date('c')]), LOCK_EX);
+}
+// Whether the last alert could not be sent
+function alert_failed(): bool {
+    $f = data_dir() . '/alert.json';
+    return is_file($f) && (json_decode((string) file_get_contents($f), true)['ok'] ?? true) === false;
+}

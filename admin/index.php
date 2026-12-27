@@ -16,7 +16,7 @@ ini_set('session.gc_divisor', '50');
 ini_set('session.gc_maxlifetime', (string) IDLE);
 session_save_path(data_dir() . '/sessions');
 session_name('__Host-owner');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 
@@ -26,6 +26,7 @@ $load = fn(string $f): array => is_file($f) ? (json_decode((string) file_get_con
 $admin = $load($pwFile);
 $in = $admin && ($_SESSION['ver'] ?? '') === $admin['ver'] && time() - ($_SESSION['seen'] ?? 0) < IDLE;
 if ($in) $_SESSION['seen'] = time();
+$back = isset($_GET['id']) && ctype_digit((string) $_GET['id']) ? '?id=' . $_GET['id'] : '';
 $go = function (string $to): never { header("Location: /admin/$to", true, 303); exit; };
 $signIn = function (array $a): void { session_regenerate_id(true); $_SESSION = ['csrf' => bin2hex(random_bytes(32)), 'ver' => $a['ver'], 'seen' => time()]; };
 $code = is_string($_REQUEST['setup'] ?? null) ? $_REQUEST['setup'] : '';
@@ -56,7 +57,7 @@ if ($act === 'set' && $canSet) {
     else {
         hit('login');
         $p = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-        if ($admin && password_verify($p, $admin['hash'])) { q("DELETE FROM hits WHERE kind='login' AND who=?", [who()]); $signIn($admin); $go(''); }
+        if ($admin && password_verify($p, $admin['hash'])) { q("DELETE FROM hits WHERE kind='login' AND who=?", [who()]); $signIn($admin); $go($back); }
         $msg = 'That password is not right.';
     }
 } elseif ($in && $act === 'signout') {
@@ -120,7 +121,7 @@ $one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(
 <?php elseif (!$in): ?>
 <h1>Sign in</h1>
 <?php if ($code !== ''): ?><p class="err">This setup link has been used or has expired.</p><?php endif ?>
-<form method="post" action="/admin/" class="narrow"><?= $csrf ?>
+<form method="post" action="/admin/<?= $back ?>" class="narrow"><?= $csrf ?>
 <input class="vh" name="username" autocomplete="username" value="owner" tabindex="-1" aria-hidden="true" readonly>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button name="do" value="signin">Sign in</button></form>
@@ -146,6 +147,7 @@ $one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(
     $total = $s === '' ? array_sum($n) : ($n[$s] ?? 0);
     $rows = q('SELECT id,at,name,area,status,cv FROM applications' . ($s === '' ? '' : ' WHERE status=?') . ' ORDER BY at DESC, id DESC LIMIT 50 OFFSET ' . ($page - 1) * 50, $s === '' ? [] : [$s])->fetchAll(); ?>
 <h1>Applications</h1>
+<?php if (alert_failed()): ?><p class="err">The last email alert could not be sent. Please check this page for new applications.</p><?php endif ?>
 <?php if (isset($_GET['deleted'])): ?><p class="good" role="status">Deleted.</p><?php endif ?>
 <nav aria-label="Show"><a href="/admin/"<?= $s === '' ? ' aria-current="page"' : '' ?>>All <?= array_sum($n) ?></a><?php foreach (STATUSES as $k => $t): ?><a href="/admin/?show=<?= $k ?>"<?= $s === $k ? ' aria-current="page"' : '' ?>><?= h($t) ?> <?= $n[$k] ?? 0 ?></a><?php endforeach ?></nav>
 <?php if (!$rows): ?><p class="empty">Nothing here yet. New applications from <a href="/careers/">the careers page</a> appear here.</p><?php else: ?>
