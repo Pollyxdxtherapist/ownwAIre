@@ -1,0 +1,84 @@
+<?php
+// Job applications: storage shared by /careers/ and /admin/.
+// Everything is kept in careers-data/, next to the web folder and never inside it, so no web address reaches it.
+declare(strict_types=1);
+if (count(get_included_files()) === 1) { http_response_code(404); exit; }
+
+const KEEP_MONTHS = 12;               // the privacy policy and the careers page promise this
+const MAX_CV = 5 * 1024 * 1024;
+const AREAS = ['build' => 'Building the product', 'sell' => 'Sales and marketing', 'help' => 'Helping customers', 'other' => 'Something else'];
+const STATUSES = ['new' => 'New', 'short' => 'Shortlisted', 'no' => 'Not a fit'];
+date_default_timezone_set('Asia/Kolkata');
+
+function data_dir(): string {
+    static $d = null;
+    if ($d === null) {
+        $d = getenv('CAREERS_DATA') ?: dirname(__DIR__, 2) . '/careers-data';
+        foreach ([$d, "$d/cv", "$d/sessions"] as $x) {
+            if (!is_dir($x) && !@mkdir($x, 0700, true) && !is_dir($x)) throw new RuntimeException('No storage folder');
+        }
+    }
+    return $d;
+}
+
+function db(): PDO {
+    static $p = null;
+    if ($p === null) {
+        $f = data_dir() . '/applications.sqlite';
+        $p = new PDO("sqlite:$f", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        @chmod($f, 0600);
+        $p->exec('PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON');
+        $p->exec("CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL,
+            area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
+            CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+        purge($p);
+    }
+    return $p;
+}
+
+function q(string $sql, array $args = []): PDOStatement {
+    $s = db()->prepare($sql);
+    $s->execute($args);
+    return $s;
+}
+
+// Once a day: remove applications past the promised time, and old visitor marks
+function purge(PDO $p): void {
+    $last = (int) $p->query("SELECT v FROM meta WHERE k='purged'")->fetchColumn();
+    if (time() - $last < 86400) return;
+    $p->prepare("REPLACE INTO meta VALUES('purged',?)")->execute([time()]);
+    $s = $p->prepare('SELECT id,cv FROM applications WHERE at<?');
+    $s->execute([strtotime('-' . KEEP_MONTHS . ' months')]);
+    foreach ($s->fetchAll() as $a) {
+        if ($a['cv'] !== '') @unlink(data_dir() . '/cv/' . $a['cv']);
+        $p->prepare('DELETE FROM applications WHERE id=?')->execute([$a['id']]);
+    }
+    $p->prepare('DELETE FROM hits WHERE at<?')->execute([time() - 86400]);
+}
+
+// The visitor's address, scrambled with a key that only this server has
+function who(): string {
+    $f = data_dir() . '/key';
+    if (!is_file($f)) { file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX); chmod($f, 0600); }
+    return hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', (string) file_get_contents($f));
+}
+function hit(string $kind): void { q('INSERT INTO hits VALUES(?,?,?)', [$kind, who(), time()]); }
+function hits(string $kind, int $secs, bool $all = false): int {
+    return (int) q('SELECT COUNT(*) FROM hits WHERE kind=? AND at>?' . ($all ? '' : ' AND who=?'), array_merge([$kind, time() - $secs], $all ? [] : [who()]))->fetchColumn();
+}
+
+function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+
+// Which kind of document this really is, by its first bytes; '' when it is none we accept
+function cv_type(string $path, string $name): string {
+    $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    $top = (string) file_get_contents($path, false, null, 0, 1024);
+    $ok = match ($ext) {
+        'pdf' => str_contains($top, '%PDF-'),
+        'docx' => str_starts_with($top, "PK\x03\x04"),
+        'doc' => str_starts_with($top, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"),
+        default => false,
+    };
+    return $ok ? $ext : '';
+}

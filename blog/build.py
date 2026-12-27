@@ -163,7 +163,7 @@ def page(code, slug, title, desc, ld, body, cls=""):
 <body{cls}>
 <header><div class="in"><a class="brand" href="{home(code)}" aria-label="ownwAIre">ownw<b>AI</b>re</a><nav id="menu" aria-label="{esc(u['menu'])}"><a href="{home(code)}#how">{esc(u['how'])}</a><a href="{home(code)}#questions">{esc(u['qs'])}</a><a href="{path(code)}" aria-current="{'true' if slug else 'page'}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a></nav><a class="btn" href="{home(code)}#call">{esc(u['callb'])}</a><button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(u['menu'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></div></header>
 {body}
-<footer><div class="in"><a class="brand" href="{home(code)}">ownwAIre</a><a href="{path(code)}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a><a href="{WHATSAPP}" lang="en">WhatsApp</a><a href="mailto:hello@ownwaire.com" lang="en">hello@ownwaire.com</a><a href="https://www.reddit.com/r/ownwAIre/" lang="en">Reddit community</a><a href="/privacy.html" lang="en">Privacy policy</a></div></footer>
+<footer><div class="in"><a class="brand" href="{home(code)}">ownwAIre</a><a href="{path(code)}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a><a href="{WHATSAPP}" lang="en">WhatsApp</a><a href="mailto:hello@ownwaire.com" lang="en">hello@ownwaire.com</a><a href="https://www.reddit.com/r/ownwAIre/" lang="en">Reddit community</a><a href="/careers/" lang="en">Careers</a><a href="/privacy.html" lang="en">Privacy policy</a></div></footer>
 </body>
 </html>
 """
@@ -228,7 +228,7 @@ def main():
 <section class="more"><h2>{esc(u['more'])}</h2>{cards(c, more)}</section>{end(c, kind == "call")}</div></main>"""
             write(c, a["slug"], page(c, a["slug"], f"{a['T']} | {u['name']}", a["A"], ld, body, ' class="art"'))
 
-    rows = [f"  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-27</lastmod></url>"]
+    rows = [f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-27</lastmod></url>" for p in ("/careers/", "/privacy.html")]
     for f in (home, about):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{f(k)}"/>' for k in UI)
         rows += [f"  <url><loc>{SITE}{f(c)}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>" for c in UI]

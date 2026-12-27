@@ -82,6 +82,7 @@ else|Something else
 none|None
 priv|We use your details only to call you back and arrange your demo.
 privl|Privacy policy
+jobs|Careers
 reddit|Reddit community
 foot|Powered by Nemi, our AI.
 l1|Ramesh changed quantity from 40 to 60 on order 118
