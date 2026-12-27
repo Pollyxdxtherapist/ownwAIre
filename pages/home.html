@@ -7,7 +7,7 @@
 <link rel="canonical" href="{{URL}}">
 {{ALT}}
 <link rel="icon" type="image/png" href="/icon.png">
-{{EN}}<meta name="claude:search" content="Marketing website, or landing page, for ownwAIre, AI business software. Its main message: your ERP can do more, just ask. It adds AI to an ERP, without expensive support or long projects. It works on top of Tally, SAP or Zoho, or on its own. Visitors can try a small sample and leave a number to request a call back. Black, mint green, indigo and yellow.">{{/EN}}
+{{EN}}<meta name="claude:search" content="Marketing website, or landing page, for Nemi, an AI agent made by ownwAIre. Its main message: your ERP can do more, just ask Nemi. Nemi connects to an ERP and does the work, without expensive support or long projects. It works on top of Tally, SAP or Zoho, or on its own. Visitors can try a small sample and leave a number to request a call back. Black, mint green, indigo and yellow.">{{/EN}}
 <meta name="description" content="{{desc}}">
 <script type="application/ld+json">
 {
@@ -44,8 +44,13 @@
   },
   {
    "@type": "Service",
-   "name": "ownwAIre",
-   "serviceType": "AI business software",
+   "name": "Nemi",
+   "alternateName": "Nemi by ownwAIre",
+   "serviceType": "AI agent for business software",
+   "brand": {
+    "@type": "Brand",
+    "name": "ownwAIre"
+   },
    "description": "{{svc}}",
    "provider": {
     "@id": "https://ownwaire.com/#org"
@@ -149,6 +154,7 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 
 /* hero: one promise, one picture */
 .hero{overflow:clip;padding-block:clamp(44px,6vw,88px) 0;text-align:center}
+.eye{font-size:clamp(20px,2vw,24px);line-height:1.2;color:#d9d9cd;margin-bottom:16px}.eye b{color:#fff;font-weight:800;font-size:1.35em}
 .hero h1{font-size:clamp(42px,7.4vw,92px);line-height:1;letter-spacing:-.025em;max-width:16ch;margin-inline:auto}.hero h1 span{display:block;color:var(--mint)}
 .hero .lead{font-size:clamp(20px,2vw,25px);max-width:44ch;margin:24px auto 0;text-wrap:balance}
 .go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px}.go .btn{min-height:56px;font-size:20px;padding-inline:32px}
@@ -289,12 +295,13 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
 
 <main id="top">
 <section class="band on hero"><div class="in">
+  <p class="eye" lang="en"><b>Nemi</b> by ownwAIre</p>
   <h1>{{h1}} <span>{{just}}</span></h1>
   <p class="lead">{{lead}}</p>
   <div class="go"><a class="btn" href="#call">{{callb}}</a><span>{{free}}</span></div>
   <div class="show" aria-hidden="true"><p class="say">{{k3}}</p>
     <div class="sheet"><table><tr><th>{{no}}</th><th>{{cust}}</th><th class="new">{{trans}}</th></tr><tr><td>121</td><td>Kiran Agencies</td><td class="new"><i style="--w:82%"></i></td></tr><tr><td>120</td><td>Nova Packaging</td><td class="new"><i style="--w:60%"></i></td></tr><tr><td>119</td><td>Patel Hardware</td><td class="new"><i style="--w:74%"></i></td></tr></table>
-    <div class="fin"><b>{{done}}</b>{{pow}}</div></div></div>
+    <div class="fin"><b>{{done}}</b>Nemi</div></div></div>
 </div></section>
 
 <section class="band"><div class="in"><h2 class="vh">{{four}}</h2>
@@ -307,8 +314,8 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
 </div></section>
 
 <section class="band duo"><div class="in">
-  <div><div class="pile"><b data-name>ownwAIre</b><ul><li>Tally</li><li>SAP</li><li>Zoho</li></ul></div><h2>{{ontop}}</h2></div>
-  <div><div class="pile"><b data-name>ownwAIre</b><ul><li>{{quo}}</li><li>{{ord}}</li><li>{{pay}}</li></ul></div><h2>{{alone}}</h2></div>
+  <div><div class="pile"><b>Nemi</b><ul><li>Tally</li><li>SAP</li><li>Zoho</li></ul></div><h2>{{ontop}}</h2></div>
+  <div><div class="pile"><b>Nemi</b><ul><li>{{quo}}</li><li>{{ord}}</li><li>{{pay}}</li></ul></div><h2>{{alone}}</h2></div>
 </div></section>
 
 <section class="band" id="sample"><div class="in">
@@ -353,7 +360,7 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
 </div></section>
 
 <section class="band on" id="call"><div class="in call">
-  <div><h2>{{call}}</h2>
+  <div><h2>{{callh}}</h2>
     <p class="tel">{{tel}}</p></div>
   <form id="f" novalidate>
     <div><label for="who-name">{{fn}}</label><input type="text" id="who-name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1"></p></div>
@@ -366,7 +373,7 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
   </form>
 </div></section>
 </main>
-<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">{{how}}</a><a href="#questions">{{qs}}</a><a href="{{CHAI}}">{{name}}</a><a href="{{ABOUT}}">{{about}}</a><a href="#call">{{callb}}</a><a href="tel:+917980371510">+91 79803 71510</a><a href="https://wa.me/917980371510">WhatsApp</a><a href="mailto:hello@ownwaire.com">hello@ownwaire.com</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><a href="https://www.reddit.com/r/ownwAIre/">{{reddit}}</a><a href="/careers/" hreflang="en">{{jobs}}</a><a href="/privacy.html" hreflang="en">{{privl}}</a><p>{{org}} {{foot}}</p></div></footer>
+<footer><div class="in"><a class="brand" href="#top" data-name>ownwAIre</a><a href="#how">{{how}}</a><a href="#questions">{{qs}}</a><a href="{{CHAI}}">{{name}}</a><a href="{{ABOUT}}">{{about}}</a><a href="#call">{{callb}}</a><a href="tel:+917980371510">+91 79803 71510</a><a href="https://wa.me/917980371510">WhatsApp</a><a href="mailto:hello@ownwaire.com">hello@ownwaire.com</a><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a><a href="https://www.instagram.com/ownwaire/">Instagram</a><a href="https://www.reddit.com/r/ownwAIre/">{{reddit}}</a><a href="/careers/" hreflang="en">{{jobs}}</a><a href="/privacy.html" hreflang="en">{{privl}}</a><p>{{org}}</p></div></footer>
 
 <script>
 {
@@ -439,7 +446,7 @@ say('me',asks[0][1]);S.used.field=1;answers.field();draw();
 const okTel=t=>t.replace(/\D/g,'').length>=10, telErr='{{e2}}';
 async function send(form,out,data){
  if(!SITE.callbackEndpoint){
-  const msg=['Hello '+SITE.name+', please call me back.',data.name&&'Name: '+data.name,'Phone: '+data.phone,data.system&&'We use: '+data.system{{SPEAKS}}].filter(Boolean).join('\n');
+  const msg=['Hello '+SITE.name+', please call me back about Nemi.',data.name&&'Name: '+data.name,'Phone: '+data.phone,data.system&&'We use: '+data.system{{SPEAKS}}].filter(Boolean).join('\n');
   const a=document.createElement('a');a.className='btn';a.href='https://wa.me/'+SITE.phone+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent='{{sw}}';
   out.replaceChildren('{{last}}',a);a.focus();return}
  const go=form.querySelector('[type=submit]');go.disabled=true;

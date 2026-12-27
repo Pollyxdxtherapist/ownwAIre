@@ -32,7 +32,7 @@ function db(): PDO {
             area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
             CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 4) upgrade($p);
+        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 5) upgrade($p);
         purge($p);
     }
     return $p;
@@ -82,6 +82,11 @@ function upgrade(PDO $p): void {
             CREATE TABLE team(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, name TEXT NOT NULL, login TEXT NOT NULL UNIQUE, email TEXT NOT NULL,
                 hash TEXT NOT NULL, ver TEXT NOT NULL, setup TEXT NOT NULL, expires INTEGER NOT NULL)");
         $p->exec('PRAGMA user_version=4');
+    }
+    // Nemi is the product, ownwAIre is the company
+    if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 5) {
+        $p->exec("UPDATE jobs SET about=REPLACE(about,'discover ownwAIre, AI software that works with the ERP they already have.','discover Nemi, our AI agent that works with the ERP they already have.')");
+        $p->exec('PRAGMA user_version=5');
     }
     $p->exec('COMMIT');
 }

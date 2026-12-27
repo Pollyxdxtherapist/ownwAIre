@@ -1,8 +1,8 @@
 # ownwAIre
 
-> ownwAIre is AI business software for owner-run B2B companies in India. It adds AI to Tally, SAP or Zoho, so owners can change their ERP by asking, without expensive support or long projects. It also works on its own for quotations, orders and payments.
+> ownwAIre makes Nemi, an AI agent for owner-run B2B companies in India. Nemi connects to Tally, SAP or Zoho, so owners can change their ERP by asking, without expensive support or long projects. It also works on its own for quotations, orders and payments.
 
-Nemi is the name of the AI inside ownwAIre. The user types a request or sends a photo. Nemi reads the data in Tally, SAP or Zoho, then answers, fills in the form or prepares the change. Nothing is saved or sent until the user says yes, and changes can be undone.
+Nemi is the product. ownwAIre is the company and brand, so the full name is "Nemi by ownwAIre". The user types a request or sends a photo. Nemi reads the data in Tally, SAP or Zoho, then answers, fills in the form or prepares the change. Nothing is saved or sent until the user says yes, and changes can be undone.
 
 How it starts: a 30 minute call, then a free demo two days later. Setup with the customer's team takes 3 to 4 weeks.
 
@@ -12,11 +12,11 @@ Contact: hello@ownwaire.com, or +91 79803 71510 by phone or WhatsApp.
 
 ## Pages
 
-- [Home](https://ownwaire.com/): what ownwAIre does, a sample to try, and a call back form
+- [Home](https://ownwaire.com/): what Nemi does, a sample to try, and a call back form
 - [How it works](https://ownwaire.com/#how): from first call to daily use
 - [Questions owners ask](https://ownwaire.com/#questions): Tally, data export, staff use, AI mistakes and payment
 - [Chai Break](https://ownwaire.com/chai-break/): short answers for business owners, in English, Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu and Kannada
-- [About](https://ownwaire.com/about.html): why ownwAIre exists and what it promises
+- [About](https://ownwaire.com/about.html): the company behind Nemi, and what it promises
 - Home and About are also in Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu and Kannada, for example [Hindi home](https://ownwaire.com/hi/) and [Tamil home](https://ownwaire.com/ta/)
 - [Careers](https://ownwaire.com/careers/): open jobs at ownwAIre, and how to apply
 - [Privacy policy](https://ownwaire.com/privacy.html): what the website collects and why

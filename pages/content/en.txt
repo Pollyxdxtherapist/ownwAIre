@@ -1,12 +1,11 @@
-title|ownwAIre | AI business software for B2B companies in India
-desc|Your ERP can do more. Just ask. ownwAIre adds AI to Tally, SAP and Zoho, without expensive support or long projects. See your own demo free in 2 days.
-org|ownwAIre is AI business software for owner-run B2B companies in India.
-svc|Works on top of Tally, SAP or Zoho, or on its own for quotations, orders and payments. Nemi, the AI inside, does the work when asked, and saves only after the user says yes.
+title|Nemi by ownwAIre | AI agent for Tally, SAP and Zoho
+desc|Your ERP can do more. Just ask Nemi, the AI agent for Tally, SAP and Zoho. No expensive support or long projects. See your own demo free in 2 days.
+org|ownwAIre makes Nemi, an AI agent for owner-run B2B companies in India.
+svc|Nemi is an AI agent that works on top of Tally, SAP or Zoho, or on its own for quotations, orders and payments. It does the work when asked, and saves only after the user says yes.
 h1|Your ERP can do more.
-lead|ownwAIre adds AI to Tally, SAP and Zoho. No expensive support. No long projects.
+lead|An AI agent for Tally, SAP and Zoho. No expensive support. No long projects.
 free|Your own demo in 2 days, free.
-just|Just ask.
-pow|Powered by Nemi
+just|Just ask Nemi.
 quo|Quotations
 ord|Orders
 pay|Payments
@@ -14,7 +13,7 @@ ontop|Keep the system you have.
 alone|Or use it on its own.
 nh1|Nemi handles it.
 nh2|You say yes.
-nlead|Nemi is the AI inside ownwAIre. Ask, and it does the work.
+nlead|Nemi connects to your system and does the work.
 nlabel|How Nemi works. You ask a question, send a photo of an order, or ask for a change. Nemi reads your data in Tally, SAP or Zoho and does the work: it lists the late orders, fills in the order form, or prepares the new column. When something will be saved or changed, you say yes first. Then it is done, and you can undo it any time.
 a1|“Which orders/are late?”
 a2|A photo of/an order
@@ -29,19 +28,19 @@ undo|Undo any time
 reads|reads your data
 try|Try Nemi
 made|Made-up companies, set answers.
-trya|Try the product with sample data
+trya|Try Nemi with sample data
 chata|Chat with Nemi
 pagesa|Pages
 pagea|Page
 four|What you get
 b1h|Changes without the wait.
-b1p|Ask for a new column or step. Check it, say yes, and it is there.
+b1p|Ask Nemi for a new column or step. Check it, say yes, and it is there.
 b2h|Answers without the chase.
-b2p|Ask which orders are late. The answer comes from your own data.
+b2p|Ask Nemi which orders are late. The answer comes from your own data.
 b3h|Orders without the typing.
-b3p|Send a photo. The filled form is ready for you to check.
+b3p|Send Nemi a photo. The filled form is ready for you to check.
 b4h|AI without the worry.
-b4p|Nothing is saved or sent until you say yes.
+b4p|Nemi saves and sends nothing until you say yes.
 howh|See it before you pay.
 t1|30 minutes
 u1|We talk.
@@ -51,18 +50,19 @@ t3|3–4 weeks
 u3|Your team is using it.
 qh|Questions owners ask
 q1|I already have Tally.
-w1|Keep it. Tally does your books. This handles what happens before the books.
+w1|Keep it. Tally does your books. Nemi handles what happens before the books.
 q2|You are new. What if you close down?
 w2|You hold the licence, and you can export all your data at any time.
 q3|My staff will not use it.
 w3|We start with one job and a few people. They can type a question, send a photo, or just use the pages.
 q4|What if the AI makes a mistake?
-w4|It asks before it saves or sends anything, and a log shows who changed what.
+w4|Nemi asks before it saves or sends anything, and a log shows who changed what.
 q5|My nephew can build this with AI.
 w5|They can build a first version. We also handle correct numbers, access, backups and support.
 q6|Is this a monthly subscription?
 w6|No. You pay once for a lifetime licence. Yearly support is optional, and AI use is billed monthly, up to a limit you set. We go through the price on the first call.
 chai|Chai Break: more short answers, in 8 languages
+callh|What should Nemi do for you?
 tel|Prefer to talk now? <1>Call +91 79803 71510</1> or <2>message us on WhatsApp</2>.
 fn|Your name
 fp|Phone number
@@ -73,7 +73,6 @@ priv|We use your details only to call you back and arrange your demo.
 privl|Privacy policy
 jobs|Careers
 reddit|Reddit community
-foot|Powered by Nemi, our AI.
 l1|Ramesh changed quantity from 40 to 60 on order 118
 m1|Yesterday, 4:12 pm, on the Orders page
 l2|Nemi drafted quotation 52 for Ramesh
@@ -154,19 +153,19 @@ sw|Send on WhatsApp
 last|One last step: send us your request on WhatsApp.
 ty|Thank you. We will call you back.
 fail|That did not go through. Please check your connection and try again.
-atitle|About ownwAIre | AI business software for B2B companies in India
-adesc|ownwAIre makes AI business software for owner-run B2B companies in India. Keep the ERP you have, and change it by asking.
+atitle|About ownwAIre | The company behind Nemi
+adesc|ownwAIre makes Nemi, an AI agent for owner-run B2B companies in India. Keep the ERP you have, and change it by asking.
 aog|About ownwAIre
 aogd|Keep the ERP you have, and change it by asking.
 ah|Your software should grow with you.
-ap1|ownwAIre makes AI business software for owner-run B2B companies in India.
+ap1|ownwAIre makes Nemi, an AI agent for owner-run B2B companies in India.
 why|You already have an ERP. But every new need means a quotation, a wait and another bill. We think you should <b>just ask.</b>
 vh1|Keep what works.
-vp1|Use ownwAIre on top of Tally, SAP or Zoho, or on its own.
+vp1|Use Nemi on top of Tally, SAP or Zoho, or on its own.
 vh2|See it before you pay.
 vp2|Your own demo is free, two days after we talk.
 vh3|Stay in control.
-vp3|Nemi, our AI, asks before it saves or sends anything. A log shows who changed what.
+vp3|Nemi asks before it saves or sends anything. A log shows who changed what.
 vh4|Own it.
 vp4|You pay once for a lifetime licence. AI use is billed monthly, up to a limit you set. Export all your data at any time.
 nw|We are new, and we say so.
