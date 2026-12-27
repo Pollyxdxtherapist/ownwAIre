@@ -41,6 +41,19 @@ b3h|Orders without the typing.
 b3p|Send Nemi a photo. The filled form is ready for you to check.
 b4h|AI without the worry.
 b4p|Nemi saves and sends nothing until you say yes.
+ownh|Own it.<br>Don’t rent it.
+o1h|No subscription.
+o1p|Pay once for a lifetime licence. AI use is billed separately.
+o2h|Runs on your machine.
+o2p|Or let us host it for you in India.
+o3h|On your phone too.
+o3p|The same Nemi, as a mobile app.
+o4h|In your language.
+o4p|English, Hindi and Gujarati.
+o5h|Your data stays yours.
+o5p|Take all of it out at any time.
+o6h|The right access.
+o6p|Each person sees only what you allow.
 howh|See it before you pay.
 t1|30 minutes
 u1|We talk.

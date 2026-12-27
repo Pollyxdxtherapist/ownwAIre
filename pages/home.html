@@ -202,6 +202,15 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 .tile svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:20px}
 @media(max-width:760px){.four{grid-template-columns:minmax(0,1fr)}}
 
+/* own it: six short facts */
+.own ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,18px);margin-top:clamp(32px,4vw,52px)}
+.own li{background:#1c1c1a;border-radius:20px;padding:clamp(24px,2.4vw,32px)}
+.own svg{display:block;width:44px;height:44px;margin-bottom:26px;fill:none;stroke:var(--mint);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.own h3{font-size:clamp(23px,2.2vw,28px);line-height:1.15;font-weight:800;text-wrap:balance}
+.own p{margin-top:8px;text-wrap:pretty;color:#d9d9cd;font-size:18px;line-height:1.4}
+@media(max-width:940px){.own ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.own ul{grid-template-columns:minmax(0,1fr);gap:0}.own li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;background:none;border-radius:0;padding:20px 0;border-top:1px solid #3a3a35}.own svg{width:38px;height:38px;margin:2px 0 0}.own p{margin-top:4px}}
+
 /* product window */
 .app{position:relative;background:var(--card);color:var(--ink);--act:light-dark(#3b40d0,#90ebb2);--onact:light-dark(#fff,#000);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #00000055;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:540px;font-size:16px;line-height:1.4}
 .chat{display:flex;flex-direction:column;background:var(--zone);border-right:1px solid var(--line)}
@@ -335,6 +344,18 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
   <h2>{{nh1}}<br>{{nh2}}</h2>
   <p class="lead">{{nlead}}</p>
   <figure role="img" aria-label="{{nlabel}}">{{DIAGRAM}}</figure>
+</div></section>
+
+<section class="band on own"><div class="in">
+  <h2>{{ownh}}</h2>
+  <ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M20 18l5-3v18M19 33h12"/></svg><div><h3>{{o1h}}</h3><p>{{o1p}}</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="13" rx="3"/><rect x="6" y="27" width="36" height="13" rx="3"/><path d="M14 14.500h.01M14 33.500h.01M24 14.500h10M24 33.500h10"/></svg><div><h3>{{o2h}}</h3><p>{{o2p}}</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 37h6"/></svg><div><h3>{{o3h}}</h3><p>{{o3p}}</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H20l-9 9v-9h-1a4 4 0 0 1-4-4z"/><path d="M15 16h18M15 24h11"/></svg><div><h3>{{o4h}}</h3><p>{{o4p}}</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v25M14 21l10 10 10-10M6 33v6a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4v-6"/></svg><div><h3>{{o5h}}</h3><p>{{o5p}}</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="14" r="9"/><path d="M4 42c0-9 6-14 15-14 2.500 0 4.600.4 6.500 1.100M30 36l5 5 9-10"/></svg><div><h3>{{o6h}}</h3><p>{{o6p}}</p></div></li>
+  </ul>
 </div></section>
 
 <section class="band" id="how"><div class="in">

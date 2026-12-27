@@ -31,7 +31,7 @@ INDIC = """
 body{line-height:1.6}h1,h2,h3,.steps b{letter-spacing:0;overflow-wrap:anywhere}
 h1{font-size:clamp(31px,4.3vw,50px);line-height:1.26}h2{font-size:clamp(28px,3.5vw,42px);line-height:1.28;max-width:24ch}h3{line-height:1.4}
 .btn{white-space:normal;text-align:center;line-height:1.3}
-.duo h2,.pile{line-height:1.35}.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.22;letter-spacing:0;max-width:20ch}.tile p{line-height:1.5}.tile h3{font-size:clamp(28px,3.1vw,40px);line-height:1.28;letter-spacing:0}.fin b{line-height:1.35}
+.duo h2,.pile{line-height:1.35}.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.22;letter-spacing:0;max-width:20ch}.tile p{line-height:1.5}.tile h3{font-size:clamp(28px,3.1vw,40px);line-height:1.28;letter-spacing:0}.fin b{line-height:1.35}.own h3{line-height:1.35}.own p{line-height:1.5}
 .steps b{font-size:clamp(28px,3.2vw,40px);line-height:1.35;white-space:normal}.qs summary{line-height:1.45}
 html:lang(ta) h1,html:lang(ta) h2,html:lang(ta) .tile h3,html:lang(ta) .steps b{line-height:1.42}
 .tel a{display:inline}.tel{line-height:1.9}.asks button{line-height:1.4}.st{white-space:normal}
