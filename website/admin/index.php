@@ -1,5 +1,5 @@
 <?php
-// Private portal for job applications. One owner, one password; the password is stored only as a hash, in careers-data/.
+// Private portal for jobs and applications. One owner, one password; the password is stored only as a hash, in careers-data/.
 declare(strict_types=1);
 require dirname(__DIR__) . '/inc/store.php';
 header("Content-Security-Policy: default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
@@ -64,6 +64,21 @@ if ($act === 'set' && $canSet) {
     $_SESSION = [];
     session_destroy();
     $go('');
+} elseif ($in && ($act === 'job' || $act === 'deljob')) {
+    $id = (int) ($_POST['id'] ?? 0);
+    if ($act === 'deljob') {
+        if (($_POST['sure'] ?? '') !== '1') $go("?edit=$id&sure=1");
+        q('DELETE FROM jobs WHERE id=?', [$id]);
+        $go('?jobs=1&deleted=1');
+    }
+    $draft = ['id' => $id, 'title' => mb_substr(clean($_POST['title'] ?? ''), 0, 100), 'place' => mb_substr(clean($_POST['place'] ?? ''), 0, 100), 'terms' => mb_substr(clean($_POST['terms'] ?? ''), 0, 150), 'about' => mb_substr(clean($_POST['about'] ?? '', true), 0, 5000), 'open' => ($_POST['open'] ?? '') === '1' ? 1 : 0];
+    if ($draft['title'] === '' || $draft['about'] === '') $msg = 'Please fill in the job title and what they will do.';
+    else {
+        $args = [$draft['title'], $draft['place'], $draft['terms'], $draft['about'], $draft['open']];
+        if ($id) q('UPDATE jobs SET title=?,place=?,terms=?,about=?,open=? WHERE id=?', [...$args, $id]);
+        else q('INSERT INTO jobs(title,place,terms,about,open,at) VALUES(?,?,?,?,?,?)', [...$args, time()]);
+        $go('?jobs=1&saved=1');
+    }
 } elseif ($in && $act !== '') {
     $a = q('SELECT * FROM applications WHERE id=?', [(int) ($_POST['id'] ?? 0)])->fetch();
     if (!$a) $go('');
@@ -96,16 +111,22 @@ $csrf = '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
 $when = fn(int $t): string => date(date('Y') === date('Y', $t) ? 'j M, g:i a' : 'j M Y', $t);
 $tag = fn(string $s): string => "<span class=\"tag $s\">" . h(STATUSES[$s]) . '</span>';
 $one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(int) $_GET['id']])->fetch() : null;
+$edit = $draft ?? null;
+if ($in && !$edit && isset($_GET['edit'])) {
+    $edit = $_GET['edit'] === 'new' ? ['id' => 0, 'title' => '', 'place' => '', 'terms' => '', 'about' => '', 'open' => 1] : q('SELECT * FROM jobs WHERE id=?', [(int) $_GET['edit']])->fetch();
+}
+$onJobs = $edit || isset($_GET['jobs']);
+$tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' : ' aria-current="page"') . '>Applications</a><a href="/admin/?jobs=1"' . ($onJobs ? ' aria-current="page"' : '') . '>Jobs</a></nav>';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Applications | ownwAIre</title>
+<title><?= $in && $onJobs ? 'Jobs' : 'Applications' ?> | ownwAIre</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/admin/admin.css?v=1">
+<link rel="stylesheet" href="/admin/admin.css?v=2">
 </head>
 <body>
 <header><a class="brand" href="/admin/">ownw<b>AI</b>re</a><?php if ($in): ?><form method="post" action="/admin/"><?= $csrf ?><button class="plain" name="do" value="signout">Sign out</button></form><?php endif ?></header>
@@ -125,13 +146,31 @@ $one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(
 <input class="vh" name="username" autocomplete="username" value="owner" tabindex="-1" aria-hidden="true" readonly>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button name="do" value="signin">Sign in</button></form>
+<?php elseif ($edit): ?>
+<p><a href="/admin/?jobs=1">All jobs</a></p>
+<h1><?= $edit['id'] ? 'Edit job' : 'Add a job' ?></h1>
+<form method="post" action="/admin/" class="job"><?= $csrf ?><input type="hidden" name="id" value="<?= $edit['id'] ?>">
+<label for="title">Job title</label><input id="title" name="title" maxlength="100" required value="<?= h($edit['title']) ?>">
+<label for="place">Where <small>(optional, such as Surat or Work from home)</small></label><input id="place" name="place" maxlength="100" value="<?= h($edit['place']) ?>">
+<label for="terms">Length and pay <small>(optional, such as 3 months, ₹10,000 a month)</small></label><input id="terms" name="terms" maxlength="150" value="<?= h($edit['terms']) ?>">
+<label for="about">What they will do</label><textarea id="about" name="about" maxlength="5000" required><?= h($edit['about']) ?></textarea>
+<fieldset><legend>Show on the careers page?</legend><label><input type="radio" name="open" value="1"<?= $edit['open'] ? ' checked' : '' ?>>Yes, it is open</label><label><input type="radio" name="open" value="0"<?= $edit['open'] ? '' : ' checked' ?>>No, hide it</label></fieldset>
+<button name="do" value="job">Save job</button></form>
+<?php if ($edit['id']): ?><form method="post" action="/admin/" class="del"><?= $csrf ?><input type="hidden" name="id" value="<?= $edit['id'] ?>">
+<?php if (isset($_GET['sure'])): ?><input type="hidden" name="sure" value="1"><p>Delete this job? Applications you already have for it will stay.</p><button class="red" name="do" value="deljob">Yes, delete</button> <a href="/admin/?edit=<?= $edit['id'] ?>">Keep it</a>
+<?php else: ?><button class="plain" name="do" value="deljob">Delete job</button><?php endif ?></form><?php endif ?>
+<?php elseif ($onJobs): $jobs = q('SELECT j.*, (SELECT COUNT(*) FROM applications a WHERE a.job=j.id) n FROM jobs j ORDER BY open DESC, at DESC, id DESC')->fetchAll(); ?>
+<?= $tabs ?>
+<?php if (isset($_GET['saved'])): ?><p class="good" role="status">Saved. <a href="/careers/">See the careers page</a></p><?php elseif (isset($_GET['deleted'])): ?><p class="good" role="status">Deleted.</p><?php endif ?>
+<p><a class="btn" href="/admin/?edit=new">Add a job</a></p>
+<?php if (!$jobs): ?><p class="empty">No jobs yet.</p><?php else: ?><ul class="list"><?php foreach ($jobs as $j): ?><li><a href="/admin/?edit=<?= $j['id'] ?>"><b><?= h($j['title']) ?></b><span class="tag <?= $j['open'] ? 'short' : '' ?>"><?= $j['open'] ? 'Open' : 'Hidden' ?></span><span class="soft"><?= $j['n'] ?> application<?= (int) $j['n'] === 1 ? '' : 's' ?></span></a></li><?php endforeach ?></ul><?php endif ?>
 <?php elseif ($one): $wa = preg_replace('/\D/', '', $one['phone']); if (strlen($wa) === 10) $wa = "91$wa"; elseif (strlen($wa) === 11 && $wa[0] === '0') $wa = '91' . substr($wa, 1); ?>
 <p><a href="/admin/">All applications</a></p>
 <?php if (isset($_GET['saved'])): ?><p class="good" role="status">Saved.</p><?php endif ?>
 <h1><?= h($one['name']) ?></h1>
-<p class="soft"><?= h(AREAS[$one['area']] ?? '') ?> · <?= $when((int) $one['at']) ?></p>
+<p class="soft"><?= h(applied_for($one)) ?> · <?= $when((int) $one['at']) ?></p>
 <ul class="do"><li><a href="tel:<?= h((string) preg_replace('/[^\d+]/', '', $one['phone'])) ?>">Call <?= h($one['phone']) ?></a></li><li><a href="https://wa.me/<?= h($wa) ?>" rel="noopener noreferrer" target="_blank">WhatsApp</a></li><li><a href="mailto:<?= h($one['email']) ?>"><?= h($one['email']) ?></a></li></ul>
-<h2>What they have made better at work</h2><p class="text"><?= nl2br(h($one['about'])) ?></p>
+<h2>Why they would be good at this</h2><p class="text"><?= nl2br(h($one['about'])) ?></p>
 <?php if ($one['cv'] !== '' || $one['link'] !== ''): ?><ul class="do"><?php if ($one['cv'] !== ''): ?><li><a class="btn" href="/admin/?cv=<?= $one['id'] ?>">Download CV</a></li><?php endif ?><?php if ($one['link'] !== ''): ?><li><a href="<?= h($one['link']) ?>" rel="noopener noreferrer nofollow" target="_blank"><?= h($one['link']) ?></a></li><?php endif ?></ul><?php endif ?>
 <form method="post" action="/admin/" class="box"><?= $csrf ?><input type="hidden" name="id" value="<?= $one['id'] ?>">
 <fieldset><legend>Decision</legend><?php foreach (STATUSES as $k => $t): ?><label><input type="radio" name="status" value="<?= $k ?>"<?= $one['status'] === $k ? ' checked' : '' ?>><?= h($t) ?></label><?php endforeach ?></fieldset>
@@ -145,13 +184,13 @@ $one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(
     $s = isset(STATUSES[$_GET['show'] ?? '']) ? $_GET['show'] : '';
     $page = max(1, (int) ($_GET['page'] ?? 1));
     $total = $s === '' ? array_sum($n) : ($n[$s] ?? 0);
-    $rows = q('SELECT id,at,name,area,status,cv FROM applications' . ($s === '' ? '' : ' WHERE status=?') . ' ORDER BY at DESC, id DESC LIMIT 50 OFFSET ' . ($page - 1) * 50, $s === '' ? [] : [$s])->fetchAll(); ?>
-<h1>Applications</h1>
+    $rows = q('SELECT id,at,name,area,job_title,status,cv FROM applications' . ($s === '' ? '' : ' WHERE status=?') . ' ORDER BY at DESC, id DESC LIMIT 50 OFFSET ' . ($page - 1) * 50, $s === '' ? [] : [$s])->fetchAll(); ?>
+<?= $tabs ?>
 <?php if (alert_failed()): ?><p class="err">The last email alert could not be sent. Please check this page for new applications.</p><?php endif ?>
 <?php if (isset($_GET['deleted'])): ?><p class="good" role="status">Deleted.</p><?php endif ?>
-<nav aria-label="Show"><a href="/admin/"<?= $s === '' ? ' aria-current="page"' : '' ?>>All <?= array_sum($n) ?></a><?php foreach (STATUSES as $k => $t): ?><a href="/admin/?show=<?= $k ?>"<?= $s === $k ? ' aria-current="page"' : '' ?>><?= h($t) ?> <?= $n[$k] ?? 0 ?></a><?php endforeach ?></nav>
+<nav class="pills" aria-label="Show"><a href="/admin/"<?= $s === '' ? ' aria-current="page"' : '' ?>>All <?= array_sum($n) ?></a><?php foreach (STATUSES as $k => $t): ?><a href="/admin/?show=<?= $k ?>"<?= $s === $k ? ' aria-current="page"' : '' ?>><?= h($t) ?> <?= $n[$k] ?? 0 ?></a><?php endforeach ?></nav>
 <?php if (!$rows): ?><p class="empty">Nothing here yet. New applications from <a href="/careers/">the careers page</a> appear here.</p><?php else: ?>
-<ul class="list"><?php foreach ($rows as $a): ?><li><a href="/admin/?id=<?= $a['id'] ?>"><b><?= h($a['name']) ?></b><?= $tag($a['status']) ?><span class="soft"><?= h(AREAS[$a['area']] ?? '') ?> · <?= $when((int) $a['at']) ?><?= $a['cv'] !== '' ? ' · CV' : '' ?></span></a></li><?php endforeach ?></ul>
+<ul class="list"><?php foreach ($rows as $a): ?><li><a href="/admin/?id=<?= $a['id'] ?>"><b><?= h($a['name']) ?></b><?= $tag($a['status']) ?><span class="soft"><?= h(applied_for($a)) ?> · <?= $when((int) $a['at']) ?><?= $a['cv'] !== '' ? ' · CV' : '' ?></span></a></li><?php endforeach ?></ul>
 <?php if ($total > 50): ?><p class="pages"><?php if ($page > 1): ?><a href="/admin/?show=<?= $s ?>&amp;page=<?= $page - 1 ?>">Newer</a><?php endif ?><?php if ($page * 50 < $total): ?><a href="/admin/?show=<?= $s ?>&amp;page=<?= $page + 1 ?>">Older</a><?php endif ?></p><?php endif ?>
 <?php endif ?>
 <p class="soft foot">Applications are deleted after <?= KEEP_MONTHS ?> months.</p>

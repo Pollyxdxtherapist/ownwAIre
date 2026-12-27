@@ -32,9 +32,23 @@ function db(): PDO {
             area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
             CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 1) add_jobs($p);
         purge($p);
     }
     return $p;
+}
+
+// Adds the jobs list, once, with the first job in it. Jobs are then edited in /admin/.
+function add_jobs(PDO $p): void {
+    $p->exec('BEGIN IMMEDIATE');
+    if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 1) {
+        $p->exec("CREATE TABLE jobs(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, title TEXT NOT NULL, place TEXT NOT NULL, terms TEXT NOT NULL, about TEXT NOT NULL, open INTEGER NOT NULL);
+            ALTER TABLE applications ADD COLUMN job INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE applications ADD COLUMN job_title TEXT NOT NULL DEFAULT ''");
+        $p->prepare('INSERT INTO jobs(at,title,place,terms,about,open) VALUES(?,?,?,?,?,1)')->execute([time(), 'Sales intern', '', '', 'Help us reach business owners, show them ownwAIre and book demo calls.']);
+        $p->exec('PRAGMA user_version=1');
+    }
+    $p->exec('COMMIT');
 }
 
 function q(string $sql, array $args = []): PDOStatement {
@@ -68,6 +82,14 @@ function hits(string $kind, int $secs, bool $all = false): int {
     return (int) q('SELECT COUNT(*) FROM hits WHERE kind=? AND at>?' . ($all ? '' : ' AND who=?'), array_merge([$kind, time() - $secs], $all ? [] : [who()]))->fetchColumn();
 }
 
+// Typed text with hidden characters removed; $lines keeps line breaks
+function clean(mixed $x, bool $lines = false): string {
+    if (!is_string($x) || !mb_check_encoding($x, 'UTF-8')) return '';
+    return trim((string) preg_replace($lines ? '/[^\P{C}\n]/u' : '/\p{C}+/u', '', str_replace("\r\n", "\n", $x)));
+}
+// What someone applied for. Applications from before the jobs list have a kind of work instead.
+function applied_for(array $a): string { return $a['job_title'] !== '' ? $a['job_title'] : (AREAS[$a['area']] ?? ''); }
+
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
 // Which kind of document this really is, by its first bytes; '' when it is none we accept
@@ -84,13 +106,13 @@ function cv_type(string $path, string $name): string {
 }
 
 // Tells the owner about a new application. Addresses are in careers-data/mail.json: {"to": "...", "from": "..."}; without it, no alerts.
-// Only the name and kind of work are emailed; everything else stays in the portal. A failed alert never loses an application.
-function alert_owner(int $id, string $name, string $area): void {
+// Only the name and the job are emailed; everything else stays in the portal. A failed alert never loses an application.
+function alert_owner(int $id, string $name, string $job): void {
     $f = data_dir() . '/mail.json';
     $m = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
     if (!is_array($m) || !isset($m['to'], $m['from'])) return;
     $name = trim((string) preg_replace('/\p{C}+/u', ' ', $name));
-    $body = "$name has applied to work at ownwAIre.\r\nType of work: " . (AREAS[$area] ?? '') . "\r\n\r\nRead it: https://ownwaire.com/admin/?id=$id\r\n";
+    $body = "$name has applied to work at ownwAIre.\r\nJob: $job\r\n\r\nRead it: https://ownwaire.com/admin/?id=$id\r\n";
     $head = ['From' => "ownwAIre careers <{$m['from']}>", 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64', 'Auto-Submitted' => 'auto-generated'];
     $ok = @mail($m['to'], mb_encode_mimeheader("New application: $name", 'UTF-8', 'B', "\r\n", 9), chunk_split(base64_encode($body)), $head, '-f' . $m['from']);
     file_put_contents(data_dir() . '/alert.json', json_encode(['ok' => $ok, 'at' => date('c')]), LOCK_EX);
