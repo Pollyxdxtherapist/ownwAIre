@@ -1,29 +1,17 @@
 title|ownwAIre | AI business software for B2B companies in India
-desc|AI that makes your ERP grow with your business. Change it by asking, and see your own demo free in 2 days.
+desc|Your ERP can do more. Just ask. ownwAIre adds AI to Tally, SAP and Zoho, without expensive support or long projects. See your own demo free in 2 days.
 org|ownwAIre is AI business software for owner-run B2B companies in India.
 svc|Works on top of Tally, SAP or Zoho, or on its own for quotations, orders and payments. Nemi, the AI inside, does the work when asked, and saves only after the user says yes.
-h1|AI that makes your ERP grow with your business.
-lead|Works with Tally, SAP and Zoho. Change it by asking, without expensive support or long projects.
+h1|Your ERP can do more.
+lead|ownwAIre adds AI to Tally, SAP and Zoho. No expensive support. No long projects.
 free|Your own demo in 2 days, free.
-most|Getting what you need from most software
-s1|Explain what you want
-s2|Wait for a quotation
-s3|Pay before you see it
-s4|Wait for it to be built
-s5|Train everyone
-s6|Fill in the forms
-s7|Ask for a change
-s8|Pay for the change
-s9|Wait again
-s10|Pay again next month
-with|With ownwAIre
 just|Just ask.
 pow|Powered by Nemi
 quo|Quotations
 ord|Orders
 pay|Payments
-ontop|On top of your system
-alone|Or on its own
+ontop|Keep the system you have.
+alone|Or use it on its own.
 nh1|Nemi handles it.
 nh2|You say yes.
 nlead|Nemi is the AI inside ownwAIre. Ask, and it does the work.
@@ -45,21 +33,22 @@ trya|Try the product with sample data
 chata|Chat with Nemi
 pagesa|Pages
 pagea|Page
-four|Four problems, four answers
-p1|Only accounts knows.
-p2|Staff skip the forms.
-f2|Send a photo.
-p3|Nobody follows up.
-f3|Approve, and it goes.
-p4|Every change is a bill.
-f4|Ask. Undo any time.
+four|What you get
+b1h|Changes without the wait.
+b1p|Ask for a new column or step. Check it, say yes, and it is there.
+b2h|Answers without the chase.
+b2p|Ask which orders are late. The answer comes from your own data.
+b3h|Orders without the typing.
+b3p|Send a photo. The filled form is ready for you to check.
+b4h|AI without the worry.
+b4p|Nothing is saved or sent until you say yes.
+howh|See it before you pay.
 t1|30 minutes
 u1|We talk.
 t2|Day 2
-u2|You see it running.
+u2|You see it running, free.
 t3|3–4 weeks
 u3|Your team is using it.
-stays|Your system stays as it is.
 qh|Questions owners ask
 q1|I already have Tally.
 w1|Keep it. Tally does your books. This handles what happens before the books.

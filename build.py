@@ -28,12 +28,12 @@ DONE = {"bn": .8, "te": .62, "ta": .6, "kn": .8}  # the word "Done." in the wide
 TEL = {"<1>": '<a href="tel:+917980371510">', "</1>": "</a>", "<2>": '<a href="https://wa.me/917980371510">', "</2>": "</a>"}
 INDIC = """
 /* Indian scripts need more height, no tightening, and room to wrap */
-body{line-height:1.6}h1,h2,h3,.one b,.four h3,.steps b{letter-spacing:0;overflow-wrap:anywhere}
+body{line-height:1.6}h1,h2,h3,.steps b{letter-spacing:0;overflow-wrap:anywhere}
 h1{font-size:clamp(31px,4.3vw,50px);line-height:1.26}h2{font-size:clamp(28px,3.5vw,42px);line-height:1.28;max-width:24ch}h3{line-height:1.4}
-.btn{white-space:normal;text-align:center;line-height:1.3}.one b{font-size:clamp(34px,3.8vw,46px);line-height:1.35}
-.duo h2,.pile{line-height:1.35}.four p{line-height:1.45}.four h3{font-size:clamp(28px,3.2vw,40px);line-height:1.3}
-.steps b{font-size:clamp(28px,3.2vw,40px);line-height:1.35;white-space:normal}.qs dt{line-height:1.45}.ten li{padding:7px 16px 5px 46px}.ten li::before{margin-left:-30px}
-html:lang(ta) h1,html:lang(ta) h2,html:lang(ta) .four h3,html:lang(ta) .steps b{line-height:1.42}
+.btn{white-space:normal;text-align:center;line-height:1.3}
+.duo h2,.pile{line-height:1.35}.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.22;letter-spacing:0;max-width:20ch}.tile p{line-height:1.5}.tile h3{font-size:clamp(28px,3.1vw,40px);line-height:1.28;letter-spacing:0}.fin b{line-height:1.35}
+.steps b{font-size:clamp(28px,3.2vw,40px);line-height:1.35;white-space:normal}.qs summary{line-height:1.45}
+html:lang(ta) h1,html:lang(ta) h2,html:lang(ta) .tile h3,html:lang(ta) .steps b{line-height:1.42}
 .tel a{display:inline}.tel{line-height:1.9}.asks button{line-height:1.4}.st{white-space:normal}
 @media(max-width:600px){.tabs{justify-content:flex-start}.app th,.app td{overflow-wrap:anywhere}}
 """
