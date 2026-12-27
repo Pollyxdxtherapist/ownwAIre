@@ -12,12 +12,12 @@ main{max-width:892px;margin:auto;padding:36px 16px 72px}
 .soft{color:var(--soft)}.foot{margin-top:32px;font-size:16px}.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .narrow{max-width:420px;margin-top:20px}
 label,legend{display:block;font-weight:600;margin:18px 0 6px}
-input[type=password],.job input:not([type=radio]),textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;min-height:50px;padding:10px 12px 8px}textarea{min-height:110px;display:block;resize:vertical}
+input[type=password],input[type=search],input[type=date],#login,select,.job input:not([type=radio]),textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;min-height:50px;padding:10px 12px 8px}textarea{min-height:110px;display:block;resize:vertical}
 button,.btn{display:inline-block;font:inherit;font-weight:700;background:var(--act);color:var(--on);border:0;border-radius:8px;min-height:50px;padding:12px 24px 9px;margin-top:20px;cursor:pointer;text-decoration:none}
 .do .btn{margin:0}.plain{background:none;color:var(--act);padding-inline:0;margin:0;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .red{background:var(--bad);margin:10px 18px 0 0}
 .err{color:var(--bad);font-weight:600;margin-bottom:14px}.good{background:#90ebb2;color:#000;font-weight:600;border-radius:8px;padding:10px 16px 7px;margin:12px 0}
-.tabs{display:flex;gap:26px;margin-bottom:22px}.tabs a{font-size:clamp(25px,5vw,34px);font-weight:800;line-height:1.2;color:var(--soft);text-decoration:none;padding:6px 0 2px;border-bottom:4px solid transparent}.tabs a[aria-current]{color:var(--ink);border-color:var(--act)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px clamp(12px,3.6vw,26px);margin-bottom:22px}.tabs a{font-size:clamp(20px,5vw,32px);font-weight:800;line-height:1.2;color:var(--soft);text-decoration:none;padding:6px 0 2px;border-bottom:4px solid transparent}.tabs a[aria-current]{color:var(--ink);border-color:var(--act)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pills a{padding:10px 16px 7px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink)}.pills a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list li{border-top:1px solid var(--line)}.list li:last-child{border-bottom:1px solid var(--line)}
 .list a{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:14px 4px 11px;color:var(--ink);text-decoration:none;font-weight:400}.list a:hover{background:var(--fill)}
@@ -28,3 +28,12 @@ button,.btn{display:inline-block;font:inherit;font-weight:700;background:var(--a
 .box fieldset,.job fieldset{display:flex;flex-wrap:wrap;gap:4px 22px}.job legend{margin:18px 0 0;padding:0}label small{font-size:16px;font-weight:400;color:var(--soft)}.job textarea{min-height:340px}.good a{color:#000}.box legend{margin:0;padding:0}.box fieldset label,.job fieldset label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;font-weight:500}.box fieldset input,.job fieldset input{width:20px;height:20px;margin:0;accent-color:#3b40d0}
 .del{margin-top:28px}.empty{padding:28px 0}.pages{display:flex;gap:24px;margin-top:18px}
 .job fieldset{margin-top:22px}.tabs~.list{margin-top:22px}
+/* Owners list and team */
+select{appearance:auto}.next{font-weight:600;margin-top:10px}.next .tag{margin-right:8px;display:inline-block}
+.s-new{background:#fbf062;color:#000}.s-call,.s-demo,.s-offer{background:#3b40d0;color:#fff}.s-won{background:#90ebb2;color:#000}
+.box fieldset input[type=date]{width:auto;height:auto;min-height:50px}.box .next-up{margin-top:22px}
+.find{display:flex;gap:10px;margin:0 0 18px}.find input{flex:1}.find button{margin:0}
+.log li{border-top:1px solid var(--line);padding:12px 0 9px}.log .soft{font-size:16px}h2+.log{margin-top:10px}
+details{margin-top:28px}summary{color:var(--act);font-weight:600;cursor:pointer;padding:10px 0}
+.who{font-size:21px;font-weight:700}.code{font-family:ui-monospace,monospace;font-size:16px;background:var(--bg);border-radius:8px;padding:12px;user-select:all;-webkit-user-select:all}
+.acts{margin-top:14px}.acts .plain{margin-right:26px}.add{margin-top:36px}.add h2{font-size:24px}
