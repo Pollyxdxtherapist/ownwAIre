@@ -76,7 +76,7 @@ $att = fn(string $k) => isset($e[$k]) ? ' aria-invalid="true" aria-describedby="
 $meta = fn(array $j): string => h(implode(' · ', array_filter([$j['place'], $j['terms']], fn($x) => $x !== '')));
 $jobs = $job ? [] : q('SELECT * FROM jobs WHERE open=1 ORDER BY at DESC, id DESC')->fetchAll();
 $title = $job ? "{$job['title']} | Careers at ownwAIre" : 'Careers | ownwAIre';
-$desc = $job ? "Apply to work at ownwAIre as: {$job['title']}." : 'Jobs at ownwAIre, AI business software for owner-run B2B companies in India.';
+$desc = $job ? "Apply to work at ownwAIre as: {$job['title']}." : 'Jobs at ownwAIre, the company behind Nemi, an AI agent for owner-run B2B companies in India.';
 $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 ?>
 <!DOCTYPE html>
