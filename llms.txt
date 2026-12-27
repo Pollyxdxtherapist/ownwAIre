@@ -1,6 +1,6 @@
 # ownwAIre
 
-> ownwAIre is AI business software for owner-run B2B companies in India. It works on top of Tally, SAP or Zoho, or on its own for quotations, orders and payments.
+> ownwAIre is AI business software for owner-run B2B companies in India. It adds AI to Tally, SAP or Zoho, so owners can change their ERP by asking, without expensive support or long projects. It also works on its own for quotations, orders and payments.
 
 Nemi is the name of the AI inside ownwAIre. The user types a request or sends a photo. Nemi reads the data in Tally, SAP or Zoho, then answers, fills in the form or prepares the change. Nothing is saved or sent until the user says yes, and changes can be undone.
 
