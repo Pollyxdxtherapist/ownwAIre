@@ -1,4 +1,4 @@
-/* Header and menu, shared by every page */
+/* Header and menu, shared by every page. Browsers keep this for 7 days: after a change, raise ?v= in the three pages and blog/build.py */
 header{position:sticky;top:0;z-index:5}
 header .in{max-width:1200px;margin-inline:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:12px 28px}
 header .btn{flex:none}

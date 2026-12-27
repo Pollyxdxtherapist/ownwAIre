@@ -147,7 +147,7 @@ def page(code, slug, title, desc, ld, body, cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{menu}&text={quote(names)}&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/nav.css?v=2">
 <script src="/nav.js" defer></script>
 <style>body{{font-family:{stack},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
