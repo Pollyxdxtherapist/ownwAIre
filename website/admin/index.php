@@ -1,7 +1,10 @@
 <?php
-// Private portal for jobs and applications. One owner, one password; the password is stored only as a hash, in careers-data/.
+// Private portal: the owners list, applications, jobs and team. Whoever runs the portal ("boss") signs in as "owner" and sees everything;
+// people added under Team see only the owners list. Passwords are stored only as hashes, in careers-data/.
 declare(strict_types=1);
 require dirname(__DIR__) . '/inc/store.php';
+require dirname(__DIR__) . '/inc/owners.php';
+require dirname(__DIR__) . '/inc/team.php';
 header("Content-Security-Policy: default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 header('X-Robots-Tag: noindex, nofollow');
 header('X-Content-Type-Options: nosniff');
@@ -24,30 +27,47 @@ $pwFile = data_dir() . '/admin.json';
 $setupFile = data_dir() . '/setup.json';
 $load = fn(string $f): array => is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
 $admin = $load($pwFile);
-$in = $admin && ($_SESSION['ver'] ?? '') === $admin['ver'] && time() - ($_SESSION['seen'] ?? 0) < IDLE;
+// Who is signed in: id 0 is the boss, any other id is in the team table. Looked up on every request, so a removed person is out at once.
+$me = null;
+if (isset($_SESSION['ver'], $_SESSION['uid']) && $_SESSION['ver'] !== '' && time() - ($_SESSION['seen'] ?? 0) < IDLE) {
+    $u = $_SESSION['uid'] === 0 ? ['id' => 0, 'name' => 'Admin', 'ver' => $admin['ver'] ?? ''] : q('SELECT id,name,ver FROM team WHERE id=?', [$_SESSION['uid']])->fetch();
+    if ($u && $u['ver'] !== '' && hash_equals($u['ver'], $_SESSION['ver'])) $me = $u;
+}
+$in = $me !== null;
+$boss = $in && $me['id'] === 0;
 if ($in) $_SESSION['seen'] = time();
-$back = isset($_GET['id']) && ctype_digit((string) $_GET['id']) ? '?id=' . $_GET['id'] : '';
+// Where to go after signing in, when a link in an email was opened first
+$back = '';
+foreach (['id', 'owner', 'owners'] as $k) if (is_string($_GET[$k] ?? null) && ctype_digit($_GET[$k])) { $back = "?$k=" . $_GET[$k]; break; }
 $go = function (string $to): never { header("Location: /admin/$to", true, 303); exit; };
-$signIn = function (array $a): void { session_regenerate_id(true); $_SESSION = ['csrf' => bin2hex(random_bytes(32)), 'ver' => $a['ver'], 'seen' => time()]; };
+$signIn = function (int $uid, string $ver): void { session_regenerate_id(true); $_SESSION = ['csrf' => bin2hex(random_bytes(32)), 'uid' => $uid, 'ver' => $ver, 'seen' => time()]; };
 $code = is_string($_REQUEST['setup'] ?? null) ? $_REQUEST['setup'] : '';
 $setup = $load($setupFile);
 $canSet = $code !== '' && $setup && time() < ($setup['expires'] ?? 0) && hash_equals((string) $setup['sha256'], hash('sha256', $code));
+$joiner = $code !== '' && !$canSet ? q("SELECT * FROM team WHERE setup=? AND setup<>'' AND expires>?", [hash('sha256', $code), time()])->fetch() : false;
+$login = clean($_POST['login'] ?? '');
+$typed = null;
 $msg = '';
 $post = $_SERVER['REQUEST_METHOD'] === 'POST';
 $act = $post && is_string($_POST['do'] ?? null) ? $_POST['do'] : '';
 
 if ($post && !hash_equals($_SESSION['csrf'], is_string($_POST['csrf'] ?? null) ? $_POST['csrf'] : '')) { $msg = 'This page was open too long. Please try again.'; $act = ''; }
 
-if ($act === 'set' && $canSet) {
+if ($act === 'set' && ($canSet || $joiner)) {
     $p = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
     if (mb_strlen($p) < 12) $msg = 'Please use at least 12 letters or numbers.';
     elseif (strlen($p) > 72) $msg = 'Please use a shorter password.';
     elseif ($p !== ($_POST['again'] ?? '')) $msg = 'The two passwords are not the same.';
-    else {
+    elseif ($joiner) {
+        $ver = bin2hex(random_bytes(16));
+        q("UPDATE team SET hash=?,ver=?,setup='',expires=0 WHERE id=?", [password_hash($p, PASSWORD_BCRYPT, ['cost' => 12]), $ver, $joiner['id']]);
+        $signIn((int) $joiner['id'], $ver);
+        $go('');
+    } else {
         $admin = ['hash' => password_hash($p, PASSWORD_BCRYPT, ['cost' => 12]), 'ver' => bin2hex(random_bytes(16))];
         if (file_put_contents("$pwFile.new", json_encode($admin), LOCK_EX) && chmod("$pwFile.new", 0600) && rename("$pwFile.new", $pwFile)) {
             unlink($setupFile);
-            $signIn($admin);
+            $signIn(0, $admin['ver']);
             $go('');
         }
         $msg = 'The password was not saved. Please try again.';
@@ -57,14 +77,22 @@ if ($act === 'set' && $canSet) {
     else {
         hit('login');
         $p = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-        if ($admin && password_verify($p, $admin['hash'])) { q("DELETE FROM hits WHERE kind='login' AND who=?", [who()]); $signIn($admin); $go($back); }
-        $msg = 'That password is not right.';
+        // An empty name means the boss, who used to sign in with a password alone
+        $name = mb_strtolower($login);
+        $u = $name === '' || $name === 'owner' ? ($admin ? ['id' => 0] + $admin : null) : q("SELECT id,hash,ver FROM team WHERE login=? AND hash<>''", [$name])->fetch();
+        // Checked against a made-up hash for unknown names, so that both take the same time
+        if (password_verify($p, $u ? $u['hash'] : '$2y$12$abcdefghijklmnopqrstuuGx1y0bO1yT0yq0m3nq0kq1b3s5v7x9y') && $u) { q("DELETE FROM hits WHERE kind='login' AND who=?", [who()]); $signIn((int) $u['id'], $u['ver']); $go($back); }
+        $msg = 'That name or password is not right.';
     }
 } elseif ($in && $act === 'signout') {
     $_SESSION = [];
     session_destroy();
     $go('');
-} elseif ($in && ($act === 'job' || $act === 'deljob')) {
+} elseif ($in && in_array($act, ['owner', 'update', 'delowner'], true)) {
+    [$msg, $typed] = owners_post($act, $me, $boss, $go);
+} elseif ($boss && in_array($act, ['person', 'newlink', 'remove'], true)) {
+    [$msg, $typed] = team_post($act, $go);
+} elseif ($boss && ($act === 'job' || $act === 'deljob')) {
     $id = (int) ($_POST['id'] ?? 0);
     if ($act === 'deljob') {
         if (($_POST['sure'] ?? '') !== '1') $go("?edit=$id&sure=1");
@@ -79,7 +107,7 @@ if ($act === 'set' && $canSet) {
         else q('INSERT INTO jobs(title,place,terms,about,open,at) VALUES(?,?,?,?,?,?)', [...$args, time()]);
         $go('?jobs=1&saved=1');
     }
-} elseif ($in && $act !== '') {
+} elseif ($boss && $act !== '') {
     $a = q('SELECT * FROM applications WHERE id=?', [(int) ($_POST['id'] ?? 0)])->fetch();
     if (!$a) $go('');
     if ($act === 'save' && isset(STATUSES[$_POST['status'] ?? ''])) {
@@ -94,7 +122,7 @@ if ($act === 'set' && $canSet) {
     if ($act === 'delete') $go("?id={$a['id']}&sure=1");
 }
 
-if ($in && isset($_GET['cv'])) {
+if ($boss && isset($_GET['cv'])) {
     $a = q('SELECT name,cv FROM applications WHERE id=?', [(int) $_GET['cv']])->fetch();
     $f = $a && $a['cv'] !== '' ? data_dir() . '/cv/' . $a['cv'] : '';
     if ($f === '' || !is_file($f)) { http_response_code(404); exit('This CV is no longer here.'); }
@@ -110,32 +138,41 @@ if ($in && isset($_GET['cv'])) {
 $csrf = '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
 $when = fn(int $t): string => date(date('Y') === date('Y', $t) ? 'j M, g:i a' : 'j M Y', $t);
 $tag = fn(string $s): string => "<span class=\"tag $s\">" . h(STATUSES[$s]) . '</span>';
-$one = $in && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(int) $_GET['id']])->fetch() : null;
+$one = $boss && isset($_GET['id']) ? q('SELECT * FROM applications WHERE id=?', [(int) $_GET['id']])->fetch() : null;
 $edit = $draft ?? null;
-if ($in && !$edit && isset($_GET['edit'])) {
+if ($boss && !$edit && isset($_GET['edit'])) {
     $edit = $_GET['edit'] === 'new' ? ['id' => 0, 'title' => '', 'place' => '', 'terms' => '', 'about' => '', 'open' => 1] : q('SELECT * FROM jobs WHERE id=?', [(int) $_GET['edit']])->fetch();
 }
-$onJobs = $edit || isset($_GET['jobs']);
-$tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' : ' aria-current="page"') . '>Applications</a><a href="/admin/?jobs=1"' . ($onJobs ? ' aria-current="page"' : '') . '>Jobs</a></nav>';
+$tab = match (true) {
+    !$boss || isset($_GET['owners']) || isset($_GET['owner']) || isset($_GET['addowner']) || in_array($act, ['owner', 'update'], true) => 'Owners',
+    isset($_GET['team']) || $act === 'person' => 'Team',
+    $edit || isset($_GET['jobs']) => 'Jobs',
+    default => 'Applications',
+};
+$tabs = '<nav class="tabs" aria-label="Main">';
+foreach ($boss ? ['Applications' => '', 'Jobs' => '?jobs=1', 'Owners' => '?owners=1', 'Team' => '?team=1'] : ['Owners' => ''] as $t => $u) $tabs .= "<a href=\"/admin/$u\"" . ($tab === $t ? ' aria-current="page"' : '') . ">$t</a>";
+$tabs .= '</nav>';
+$signName = $joiner ? $joiner['login'] : 'owner';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= $in && $onJobs ? 'Jobs' : 'Applications' ?> | ownwAIre</title>
+<title><?= $in ? $tab : 'Sign in' ?> | ownwAIre</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/admin/admin.css?v=3">
+<link rel="stylesheet" href="/admin/admin.css?v=4">
 </head>
 <body>
 <header><a class="brand" href="/admin/">ownw<b>AI</b>re</a><?php if ($in): ?><form method="post" action="/admin/"><?= $csrf ?><button class="plain" name="do" value="signout">Sign out</button></form><?php endif ?></header>
 <main>
 <?php if ($msg !== ''): ?><p class="err" role="alert"><?= h($msg) ?></p><?php endif ?>
-<?php if ($canSet): ?>
+<?php if ($canSet || $joiner): ?>
 <h1>Choose your password</h1>
+<p>Your sign-in name is <b><?= h($signName) ?></b>.</p>
 <form method="post" action="/admin/" class="narrow"><?= $csrf ?><input type="hidden" name="setup" value="<?= h($code) ?>">
-<input class="vh" name="username" autocomplete="username" value="owner" tabindex="-1" aria-hidden="true" readonly>
+<input class="vh" name="username" autocomplete="username" value="<?= h($signName) ?>" tabindex="-1" aria-hidden="true" readonly>
 <label for="password">New password, at least 12 letters or numbers</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
 <label for="again">The same password again</label><input id="again" name="again" type="password" autocomplete="new-password" minlength="12" required>
 <button name="do" value="set">Save and sign in</button></form>
@@ -143,9 +180,11 @@ $tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' 
 <h1>Sign in</h1>
 <?php if ($code !== ''): ?><p class="err">This setup link has been used or has expired.</p><?php endif ?>
 <form method="post" action="/admin/<?= $back ?>" class="narrow"><?= $csrf ?>
-<input class="vh" name="username" autocomplete="username" value="owner" tabindex="-1" aria-hidden="true" readonly>
+<label for="login">Sign-in name</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" value="<?= h($login) ?>">
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button name="do" value="signin">Sign in</button></form>
+<?php elseif ($tab === 'Owners'): owners_page($me, $boss, $csrf, $tabs, $when, $typed); ?>
+<?php elseif ($tab === 'Team'): team_page($csrf, $tabs, $typed); ?>
 <?php elseif ($edit): ?>
 <p><a href="/admin/?jobs=1">All jobs</a></p>
 <h1><?= $edit['id'] ? 'Edit job' : 'Add a job' ?></h1>
@@ -159,12 +198,12 @@ $tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' 
 <?php if ($edit['id']): ?><form method="post" action="/admin/" class="del"><?= $csrf ?><input type="hidden" name="id" value="<?= $edit['id'] ?>">
 <?php if (isset($_GET['sure'])): ?><input type="hidden" name="sure" value="1"><p>Delete this job? Applications you already have for it will stay.</p><button class="red" name="do" value="deljob">Yes, delete</button> <a href="/admin/?edit=<?= $edit['id'] ?>">Keep it</a>
 <?php else: ?><button class="plain" name="do" value="deljob">Delete job</button><?php endif ?></form><?php endif ?>
-<?php elseif ($onJobs): $jobs = q('SELECT j.*, (SELECT COUNT(*) FROM applications a WHERE a.job=j.id) n FROM jobs j ORDER BY open DESC, at DESC, id DESC')->fetchAll(); ?>
+<?php elseif ($tab === 'Jobs'): $jobs = q('SELECT j.*, (SELECT COUNT(*) FROM applications a WHERE a.job=j.id) n FROM jobs j ORDER BY open DESC, at DESC, id DESC')->fetchAll(); ?>
 <?= $tabs ?>
 <?php if (isset($_GET['saved'])): ?><p class="good" role="status">Saved. <a href="/careers/">See the careers page</a></p><?php elseif (isset($_GET['deleted'])): ?><p class="good" role="status">Deleted.</p><?php endif ?>
 <p><a class="btn" href="/admin/?edit=new">Add a job</a></p>
 <?php if (!$jobs): ?><p class="empty">No jobs yet.</p><?php else: ?><ul class="list"><?php foreach ($jobs as $j): ?><li><a href="/admin/?edit=<?= $j['id'] ?>"><b><?= h($j['title']) ?></b><span class="tag <?= $j['open'] ? 'short' : '' ?>"><?= $j['open'] ? 'Open' : 'Hidden' ?></span><span class="soft"><?= $j['n'] ?> application<?= (int) $j['n'] === 1 ? '' : 's' ?></span></a></li><?php endforeach ?></ul><?php endif ?>
-<?php elseif ($one): $wa = preg_replace('/\D/', '', $one['phone']); if (strlen($wa) === 10) $wa = "91$wa"; elseif (strlen($wa) === 11 && $wa[0] === '0') $wa = '91' . substr($wa, 1); ?>
+<?php elseif ($one): $wa = wa_number($one['phone']); ?>
 <p><a href="/admin/">All applications</a></p>
 <?php if (isset($_GET['saved'])): ?><p class="good" role="status">Saved.</p><?php endif ?>
 <h1><?= h($one['name']) ?></h1>
@@ -186,7 +225,7 @@ $tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' 
     $total = $s === '' ? array_sum($n) : ($n[$s] ?? 0);
     $rows = q('SELECT id,at,name,area,job_title,status,cv FROM applications' . ($s === '' ? '' : ' WHERE status=?') . ' ORDER BY at DESC, id DESC LIMIT 50 OFFSET ' . ($page - 1) * 50, $s === '' ? [] : [$s])->fetchAll(); ?>
 <?= $tabs ?>
-<?php if (alert_failed()): ?><p class="err">The last email alert could not be sent. Please check this page for new applications.</p><?php endif ?>
+<?php if (alert_failed()): ?><p class="err">The last email could not be sent. Please check here and under Owners yourself.</p><?php endif ?>
 <?php if (isset($_GET['deleted'])): ?><p class="good" role="status">Deleted.</p><?php endif ?>
 <nav class="pills" aria-label="Show"><a href="/admin/"<?= $s === '' ? ' aria-current="page"' : '' ?>>All <?= array_sum($n) ?></a><?php foreach (STATUSES as $k => $t): ?><a href="/admin/?show=<?= $k ?>"<?= $s === $k ? ' aria-current="page"' : '' ?>><?= h($t) ?> <?= $n[$k] ?? 0 ?></a><?php endforeach ?></nav>
 <?php if (!$rows): ?><p class="empty">Nothing here yet. New applications from <a href="/careers/">the careers page</a> appear here.</p><?php else: ?>

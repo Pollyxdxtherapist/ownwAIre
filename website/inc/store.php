@@ -1,5 +1,5 @@
 <?php
-// Job applications: storage shared by /careers/ and /admin/.
+// Jobs, applications, the owners list and the team: storage shared by /careers/ and /admin/.
 // Everything is kept in careers-data/, next to the web folder and never inside it, so no web address reaches it.
 declare(strict_types=1);
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; }
@@ -32,14 +32,14 @@ function db(): PDO {
             area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
             CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 3) add_jobs($p);
+        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 4) upgrade($p);
         purge($p);
     }
     return $p;
 }
 
-// Adds the jobs list, once, with the first job in it. Jobs are then edited in /admin/.
-function add_jobs(PDO $p): void {
+// Brings older storage up to date, one step at a time. Each step runs once.
+function upgrade(PDO $p): void {
     $p->exec('BEGIN IMMEDIATE');
     if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 1) {
         $p->exec("CREATE TABLE jobs(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, title TEXT NOT NULL, place TEXT NOT NULL, terms TEXT NOT NULL, about TEXT NOT NULL, open INTEGER NOT NULL);
@@ -74,6 +74,15 @@ function add_jobs(PDO $p): void {
         $p->exec("UPDATE jobs SET place='Work from home' WHERE id=1 AND place=''; UPDATE jobs SET terms='3 months' WHERE id=1 AND terms=''");
         $p->exec('PRAGMA user_version=3');
     }
+    if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 4) {
+        $p->exec("CREATE TABLE owners(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, touched INTEGER NOT NULL, business TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, tail TEXT NOT NULL,
+                email TEXT NOT NULL, city TEXT NOT NULL, system TEXT NOT NULL, source TEXT NOT NULL, stage TEXT NOT NULL, next TEXT NOT NULL);
+            CREATE TABLE owner_log(id INTEGER PRIMARY KEY AUTOINCREMENT, owner INTEGER NOT NULL, at INTEGER NOT NULL, who INTEGER NOT NULL, who_name TEXT NOT NULL, text TEXT NOT NULL);
+            CREATE INDEX owner_log_owner ON owner_log(owner);
+            CREATE TABLE team(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, name TEXT NOT NULL, login TEXT NOT NULL UNIQUE, email TEXT NOT NULL,
+                hash TEXT NOT NULL, ver TEXT NOT NULL, setup TEXT NOT NULL, expires INTEGER NOT NULL)");
+        $p->exec('PRAGMA user_version=4');
+    }
     $p->exec('COMMIT');
 }
 
@@ -83,7 +92,7 @@ function q(string $sql, array $args = []): PDOStatement {
     return $s;
 }
 
-// Once a day: remove applications past the promised time, and old visitor marks
+// Once a day: remove applications and uninterested owners past the promised time, and old visitor marks
 function purge(PDO $p): void {
     $last = (int) $p->query("SELECT v FROM meta WHERE k='purged'")->fetchColumn();
     if (time() - $last < 86400) return;
@@ -94,6 +103,9 @@ function purge(PDO $p): void {
         if ($a['cv'] !== '') @unlink(data_dir() . '/cv/' . $a['cv']);
         $p->prepare('DELETE FROM applications WHERE id=?')->execute([$a['id']]);
     }
+    $s = $p->prepare("DELETE FROM owners WHERE stage='no' AND touched<?");
+    $s->execute([strtotime('-' . KEEP_MONTHS . ' months')]);
+    if ($s->rowCount()) $p->exec('DELETE FROM owner_log WHERE owner NOT IN (SELECT id FROM owners)');
     $p->prepare('DELETE FROM hits WHERE at<?')->execute([time() - 86400]);
 }
 
@@ -146,17 +158,26 @@ function cv_type(string $path, string $name): string {
     return $ok ? $ext : '';
 }
 
-// Tells the owner about a new application. Addresses are in careers-data/mail.json: {"to": "...", "from": "..."}; without it, no alerts.
-// Only the name and the job are emailed; everything else stays in the portal. A failed alert never loses an application.
-function alert_owner(int $id, string $name, string $job): void {
+// Email addresses are in careers-data/mail.json: {"to": "...", "from": "..."}; without it, no emails.
+function mail_settings(): ?array {
     $f = data_dir() . '/mail.json';
     $m = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
-    if (!is_array($m) || !isset($m['to'], $m['from'])) return;
+    return is_array($m) && isset($m['to'], $m['from']) ? $m : null;
+}
+function send_mail(string $to, string $subject, string $body): bool {
+    $m = mail_settings();
+    if (!$m) return false;
+    $head = ['From' => "ownwAIre <{$m['from']}>", 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64', 'Auto-Submitted' => 'auto-generated'];
+    $ok = @mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n", 9), chunk_split(base64_encode($body)), $head, '-f' . $m['from']);
+    if ($to === $m['to']) file_put_contents(data_dir() . '/alert.json', json_encode(['ok' => $ok, 'at' => date('c')]), LOCK_EX);
+    return $ok;
+}
+// Tells the owner about a new application.
+// Only the name and the job are emailed; everything else stays in the portal. A failed alert never loses an application.
+function alert_owner(int $id, string $name, string $job): void {
+    if (!mail_settings()) return;
     $name = trim((string) preg_replace('/\p{C}+/u', ' ', $name));
-    $body = "$name has applied to work at ownwAIre.\r\nJob: $job\r\n\r\nRead it: https://ownwaire.com/admin/?id=$id\r\n";
-    $head = ['From' => "ownwAIre careers <{$m['from']}>", 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64', 'Auto-Submitted' => 'auto-generated'];
-    $ok = @mail($m['to'], mb_encode_mimeheader("New application: $name", 'UTF-8', 'B', "\r\n", 9), chunk_split(base64_encode($body)), $head, '-f' . $m['from']);
-    file_put_contents(data_dir() . '/alert.json', json_encode(['ok' => $ok, 'at' => date('c')]), LOCK_EX);
+    send_mail(mail_settings()['to'], "New application: $name", "$name has applied to work at ownwAIre.\r\nJob: $job\r\n\r\nRead it: https://ownwaire.com/admin/?id=$id\r\n");
 }
 // Whether the last alert could not be sent
 function alert_failed(): bool {
