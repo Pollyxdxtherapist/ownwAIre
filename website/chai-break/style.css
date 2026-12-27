@@ -1,0 +1,46 @@
+:root{color-scheme:light dark;--mint:#90ebb2;--indigo:#3b40d0;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--soft:light-dark(#4b4b45,#c4c4b9);--line:light-dark(#d9d9cd,#3a3a35);--act:light-dark(#3b40d0,#90ebb2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,32px);font-weight:800;line-height:1.15}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}.dark :focus-visible,header :focus-visible,footer :focus-visible{outline-color:var(--mint)}
+.in{max-width:1200px;margin-inline:auto}
+header,footer,.dark{background:#000;color:#fff;padding-inline:max(5vw,16px)}
+header{padding-block:10px}header .in{display:flex;align-items:center;gap:12px 28px}
+.brand{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap;padding:10px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--mint);color:#000;font-weight:700;font-size:17px;text-decoration:none;border-radius:8px;padding:9px 18px 6px;line-height:1.3}
+.dark{padding-block:clamp(28px,4vw,52px) clamp(40px,5vw,72px)}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px 4px;border:1px solid #ffffff59;border-radius:8px;text-decoration:none;font-size:17px;font-weight:500}
+.langs a:hover{border-color:#fff}.langs a[aria-current]{background:#fff;color:#000;font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px 64px;align-items:center;margin-top:clamp(28px,4vw,48px)}
+.top p{font-size:clamp(20px,2.2vw,25px);font-weight:600;line-height:1.35;margin-top:16px;color:var(--mint)}
+.top p+p{font-size:19px;font-weight:400;color:#fff;margin-top:8px;max-width:62ch}
+.cup{width:100%;max-width:260px;height:auto;display:block}
+main{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,88px)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.list li{border-top:1px solid var(--line);padding:22px 0 26px}
+.list a{font-size:23px;font-weight:700;line-height:1.25;text-decoration:none;display:block;padding-bottom:6px}.list a:hover{text-decoration:underline}
+.list p{color:var(--soft)}
+.back{display:inline-block;font-weight:500;padding:10px 0;margin-top:20px}
+.dark h1{max-width:22ch}.art .dark{padding-bottom:0;margin-bottom:0}
+.short{position:relative;background:var(--mint);color:#000;font-size:clamp(20px,2vw,23px);font-weight:600;line-height:1.45;border-radius:0 22px 22px 22px;padding:24px 28px 20px;margin-top:32px;max-width:44em}
+.art .dark::after{content:"";display:block;height:clamp(32px,4vw,48px)}
+.body{max-width:44em}
+.body h2{margin-bottom:8px}
+.pts li{border-top:1px solid var(--line);padding:14px 0 12px;font-size:19px}.pts li:first-child{border-top:0}
+.note{border-left:6px solid var(--indigo);padding:4px 0 2px 18px;margin-top:24px;font-weight:600;font-size:19px}
+.meta{color:var(--soft);font-size:16px;margin-top:28px}.meta a{color:var(--act);font-weight:600;overflow-wrap:anywhere}
+.more{margin-top:clamp(44px,5vw,64px)}.more h2{margin-bottom:18px}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;background:var(--indigo);color:#fff;border-radius:12px;padding:clamp(24px,4vw,44px);margin-top:clamp(40px,5vw,64px)}
+.end .btn{margin-top:18px}.end :focus-visible{outline-color:#fff}
+footer{padding-block:24px}footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}footer a{font-weight:500;padding:10px 0}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cup{max-width:150px;grid-row:1}.list,.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.brand{font-size:20px}.btn{font-size:16px;padding-inline:12px}.short{padding:20px 20px 16px}}
+/* Indian scripts need more height and no tightening */
+:lang(hi),:lang(gu),:lang(mr),:lang(bn),:lang(ta),:lang(te),:lang(kn){letter-spacing:0}
+html:not(:lang(en)) h1{line-height:1.28;font-size:clamp(30px,4.4vw,50px)}html:not(:lang(en)) h2{line-height:1.35}h1,h2,.list a{overflow-wrap:anywhere}
+@media(max-width:480px){html:lang(ta) h1{font-size:26px}html:lang(ta) h2{font-size:22px}html:lang(ta) header .btn{font-size:14px;white-space:nowrap}html:lang(ta) .list>li>a{font-size:20px}}
+html:not(:lang(en)) .list>li>a{line-height:1.4}html:not(:lang(en)) body{line-height:1.65}
