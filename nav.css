@@ -2,6 +2,7 @@
 header{position:sticky;top:0;z-index:5}
 header .in{max-width:1200px;margin-inline:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:12px 28px}
 header .btn{flex:none}
+header .brand b{color:#90ebb2;font-weight:inherit}
 header nav{display:flex;gap:4px 26px}
 header nav a{color:#fff;text-decoration:none;font-weight:500;font-size:18px;padding:10px 0;white-space:nowrap}
 header nav a:hover{text-decoration:underline;text-underline-offset:6px}
