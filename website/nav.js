@@ -1,11 +1,9 @@
-// Brings the current language into view in the language bar
+// Closes the list of other languages
 (() => {
-  const a = document.querySelector('.langbar [aria-current]');
-  if (!a) return;
-  const show = () => { a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60; };
-  show();
-  // The names change width when their letters arrive
-  if (document.fonts) document.fonts.ready.then(show);
+  const m = document.querySelector('.more');
+  if (!m) return;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.more')) m.open = false; });
 })();
 // Opens and closes the menu on small screens
 (() => {

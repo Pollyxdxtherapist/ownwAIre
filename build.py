@@ -67,8 +67,7 @@ def font_rule(code):
 
 
 def langbar(code, url):
-    links = "".join(f'<a href="{url(c)}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == code else ""}>{v["lang"]}</a>' for c, v in UI.items())
-    return f'<nav class="langbar" aria-label="{UI[code]["pick"]}"><div>{links}</div></nav>'
+    return f'<nav class="langbar" aria-label="{UI[code]["pick"]}"><div class="in">{chai.lang_links(code, url)}</div></nav>'
 
 
 def diagram(t, k, kd):

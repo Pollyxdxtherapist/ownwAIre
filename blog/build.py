@@ -156,8 +156,8 @@ def page(code, slug, title, desc, ld, body, cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{menu}&text={quote(names)}&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css?v=3">
-<script src="/nav.js?v=3" defer></script>
+<link rel="stylesheet" href="/nav.css?v=4">
+<script src="/nav.js?v=4" defer></script>
 <style>body{{font-family:{stack},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
@@ -170,9 +170,19 @@ def page(code, slug, title, desc, ld, body, cls=""):
 """
 
 
+def lang_links(code, url):
+    """Four languages: English and the next two, then the page's own or the next. The others open under a button."""
+    first = list(UI)[:4]
+    if code not in first:
+        first[3] = code
+    rest = [c for c in UI if c not in first]
+    a = lambda c: f'<a href="{url(c)}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == code else ""}>{UI[c]["lang"]}</a>'
+    return ("".join(map(a, first)) + f'<details class="more"><summary aria-label="+{len(rest)}, {esc(UI[code]["pick"])}">+{len(rest)}'
+            '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></summary><div>' + "".join(map(a, rest)) + "</div></details>")
+
+
 def langs(code, slug=""):
-    links = "".join(f'<a href="{path(c, slug)}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == code else ""}>{v["lang"]}</a>' for c, v in UI.items())
-    return f'<nav class="langs" aria-label="{esc(UI[code]["pick"])}">{links}</nav>'
+    return f'<nav class="langs" aria-label="{esc(UI[code]["pick"])}">{lang_links(code, lambda c: path(c, slug))}</nav>'
 
 
 def cards(code, arts):
