@@ -32,7 +32,7 @@ function db(): PDO {
             area TEXT NOT NULL, link TEXT NOT NULL, about TEXT NOT NULL, cv TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '');
             CREATE TABLE IF NOT EXISTS hits(kind TEXT NOT NULL, who TEXT NOT NULL, at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 1) add_jobs($p);
+        if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 2) add_jobs($p);
         purge($p);
     }
     return $p;
@@ -47,6 +47,28 @@ function add_jobs(PDO $p): void {
             ALTER TABLE applications ADD COLUMN job_title TEXT NOT NULL DEFAULT ''");
         $p->prepare('INSERT INTO jobs(at,title,place,terms,about,open) VALUES(?,?,?,?,?,1)')->execute([time(), 'Sales intern', '', '', 'Help us reach business owners, show them ownwAIre and book demo calls.']);
         $p->exec('PRAGMA user_version=1');
+    }
+    // Full description for the first job, unless the owner has already changed it
+    if ((int) $p->query('PRAGMA user_version')->fetchColumn() < 2) {
+        $p->prepare('UPDATE jobs SET about=? WHERE id=1 AND about=?')->execute([<<<'JD'
+            Help business owners in India discover ownwAIre, AI software that works with the ERP they already have.
+
+            What you will do
+            - Find owner-run businesses that want more from their ERP
+            - Call and message owners, and book demos
+            - Join demos and note what owners ask for
+            - Keep our contact list up to date
+
+            What you need
+            - You enjoy talking to people
+            - You keep going after a "no"
+            - You speak English and at least one Indian language
+
+            What you will learn
+            - How to sell AI software, from first call to demo
+            - How owners run their businesses
+            JD, 'Help us reach business owners, show them ownwAIre and book demo calls.']);
+        $p->exec('PRAGMA user_version=2');
     }
     $p->exec('COMMIT');
 }
@@ -89,6 +111,21 @@ function clean(mixed $x, bool $lines = false): string {
 }
 // What someone applied for. Applications from before the jobs list have a kind of work instead.
 function applied_for(array $a): string { return $a['job_title'] !== '' ? $a['job_title'] : (AREAS[$a['area']] ?? ''); }
+
+// A job description as HTML: lines starting with - are bullets, and a line just above bullets is a heading
+function jd(string $text): string {
+    $out = '';
+    $list = false;
+    $lines = array_values(array_filter(array_map('trim', explode("\n", $text)), fn($l) => $l !== ''));
+    foreach ($lines as $i => $l) {
+        $bullet = fn(string $x): bool => preg_match('/^[-•*]\s/u', $x) === 1;
+        if ($bullet($l) !== $list) { $out .= $list ? '</ul>' : '<ul>'; $list = !$list; }
+        if ($list) $out .= '<li>' . h(trim((string) preg_replace('/^[-•*]\s+/u', '', $l))) . '</li>';
+        elseif ($bullet($lines[$i + 1] ?? '')) $out .= '<h3>' . h(rtrim($l, ':')) . '</h3>';
+        else $out .= '<p>' . h($l) . '</p>';
+    }
+    return $out . ($list ? '</ul>' : '');
+}
 
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
