@@ -72,7 +72,7 @@ if ($act === 'set' && $canSet) {
         $go('?jobs=1&deleted=1');
     }
     $draft = ['id' => $id, 'title' => mb_substr(clean($_POST['title'] ?? ''), 0, 100), 'place' => mb_substr(clean($_POST['place'] ?? ''), 0, 100), 'terms' => mb_substr(clean($_POST['terms'] ?? ''), 0, 150), 'about' => mb_substr(clean($_POST['about'] ?? '', true), 0, 5000), 'open' => ($_POST['open'] ?? '') === '1' ? 1 : 0];
-    if ($draft['title'] === '' || $draft['about'] === '') $msg = 'Please fill in the job title and what they will do.';
+    if ($draft['title'] === '' || $draft['about'] === '') $msg = 'Please fill in the job title and description.';
     else {
         $args = [$draft['title'], $draft['place'], $draft['terms'], $draft['about'], $draft['open']];
         if ($id) q('UPDATE jobs SET title=?,place=?,terms=?,about=?,open=? WHERE id=?', [...$args, $id]);
@@ -126,7 +126,7 @@ $tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' 
 <title><?= $in && $onJobs ? 'Jobs' : 'Applications' ?> | ownwAIre</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/admin/admin.css?v=2">
+<link rel="stylesheet" href="/admin/admin.css?v=3">
 </head>
 <body>
 <header><a class="brand" href="/admin/">ownw<b>AI</b>re</a><?php if ($in): ?><form method="post" action="/admin/"><?= $csrf ?><button class="plain" name="do" value="signout">Sign out</button></form><?php endif ?></header>
@@ -153,7 +153,7 @@ $tabs = '<nav class="tabs" aria-label="Main"><a href="/admin/"' . ($onJobs ? '' 
 <label for="title">Job title</label><input id="title" name="title" maxlength="100" required value="<?= h($edit['title']) ?>">
 <label for="place">Where <small>(optional, such as Surat or Work from home)</small></label><input id="place" name="place" maxlength="100" value="<?= h($edit['place']) ?>">
 <label for="terms">Length and pay <small>(optional, such as 3 months, ₹10,000 a month)</small></label><input id="terms" name="terms" maxlength="150" value="<?= h($edit['terms']) ?>">
-<label for="about">What they will do</label><textarea id="about" name="about" maxlength="5000" required><?= h($edit['about']) ?></textarea>
+<label for="about">Job description <small>(start a line with - for a bullet point)</small></label><textarea id="about" name="about" maxlength="5000" required><?= h($edit['about']) ?></textarea>
 <fieldset><legend>Show on the careers page?</legend><label><input type="radio" name="open" value="1"<?= $edit['open'] ? ' checked' : '' ?>>Yes, it is open</label><label><input type="radio" name="open" value="0"<?= $edit['open'] ? '' : ' checked' ?>>No, hide it</label></fieldset>
 <button name="do" value="job">Save job</button></form>
 <?php if ($edit['id']): ?><form method="post" action="/admin/" class="del"><?= $csrf ?><input type="hidden" name="id" value="<?= $edit['id'] ?>">

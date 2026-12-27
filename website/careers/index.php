@@ -106,6 +106,8 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 .jobs b{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}.jobs small{grid-column:1;font-size:18px;color:#4b4b45;overflow-wrap:anywhere}.jobs i{grid-column:2;grid-row:1/span 2;font-style:normal;font-weight:700;background:#90ebb2;border-radius:8px;padding:12px 18px 9px}.jobs b:has(+i){grid-row:1/span 2}.jobs a:hover b{text-decoration:underline;text-underline-offset:5px}
 .jobs a:focus-visible{outline-color:#90ebb2}.none{font-size:22px;font-weight:600}
 .role p{font-size:20px;line-height:1.5;max-width:40ch;margin-top:18px;overflow-wrap:anywhere}
+.role h3{font-size:24px;font-weight:800;line-height:1.2;margin-top:30px}.role ul{list-style:disc;margin-top:10px;padding-left:22px;max-width:40ch}.role li{font-size:20px;line-height:1.45;margin-top:8px;overflow-wrap:anywhere}.role li::marker{color:#90ebb2}
+.card{scroll-margin-top:84px}
 .apply{background:var(--indigo);color:#fff;padding:clamp(44px,6vw,80px) max(5vw,16px);scroll-margin-top:60px}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:start}
 .apply h2{font-size:clamp(32px,4.4vw,54px);max-width:12ch;line-height:1.08}
@@ -138,12 +140,12 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 </div></div>
 <?php else: ?>
 <div class="dark hero"><div class="in"><a class="back" href="/careers/">All jobs</a><h1><?= h($job['title']) ?></h1><?php if ($meta($job) !== ''): ?><p><?= $meta($job) ?></p><?php endif ?></div></div>
-<div class="apply" id="apply"><div class="in two">
-<div class="role"><h2>What you will do</h2><p><?= nl2br(h($job['about'])) ?></p></div>
+<div class="apply"><div class="in two">
+<div class="role"><h2>About the job</h2><?= jd($job['about']) ?></div>
 <?php if ($sent): ?>
-<div class="card ok" role="status"><h2>Thank you. We have it.</h2><p>We will call or email you if there is a fit.</p></div>
+<div class="card ok" id="apply" role="status"><h2>Thank you. We have it.</h2><p>We will call or email you if there is a fit.</p></div>
 <?php else: ?>
-<form class="card" method="post" action="/careers/?job=<?= $job['id'] ?>#apply" enctype="multipart/form-data" novalidate>
+<form class="card" id="apply" method="post" action="/careers/?job=<?= $job['id'] ?>#apply" enctype="multipart/form-data" novalidate>
 <?php if ($e): ?><p class="err f" role="alert"><?= isset($e['form']) ? h($e['form']) : 'Please check the parts marked below.' . (!empty($has) && !isset($e['cv']) ? ' You will need to choose your CV again.' : '') ?></p><?php endif ?>
 <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required value="<?= h($v['name']) ?>"<?= $att('name') ?>><?= $err('name') ?></div>
 <div class="f"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required value="<?= h($v['phone']) ?>"<?= $att('phone') ?>><?= $err('phone') ?></div>
