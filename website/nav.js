@@ -1,3 +1,8 @@
+// Brings the current language into view in the language bar
+(() => {
+  const a = document.querySelector('.langbar [aria-current]');
+  if (a) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60;
+})();
 // Opens and closes the menu on small screens
 (() => {
   const b = document.querySelector('.menu'), n = document.querySelector('header nav');

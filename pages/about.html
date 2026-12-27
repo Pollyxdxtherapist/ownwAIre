@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{atitle}}</title>
+<meta name="description" content="{{adesc}}">
+<link rel="canonical" href="{{URL}}">
+{{ALT}}
+<link rel="icon" type="image/png" href="/icon.png">
+<meta property="og:title" content="{{aog}}">
+<meta property="og:description" content="{{aogd}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ownwaire.com/icon.png">
+{{FONTS}}
+<link rel="stylesheet" href="/chai-break/style.css">
+<link rel="stylesheet" href="/nav.css?v=3">
+<style>
+.hero{padding-block:clamp(48px,7vw,96px)}.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:14ch}
+.hero p{font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:42ch;margin-top:20px}
+.why{background:var(--indigo);color:#fff;padding:clamp(44px,6vw,80px) max(5vw,16px)}
+.why p{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.3;max-width:30em;text-wrap:pretty}.why b{color:#90ebb2;font-weight:800}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.vals h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:6px}.vals p{font-size:19px;color:var(--soft);max-width:38ch}
+.plain{background:#90ebb2;color:#000;border-radius:0 22px 22px 22px;padding:clamp(24px,3.4vw,40px);margin-top:clamp(48px,6vw,76px)}
+.plain p{font-size:19px;margin-top:8px;max-width:54ch}
+.talk{margin-top:clamp(48px,6vw,76px)}.talk ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin:8px 0 18px}.talk ul a{display:inline-block;padding:10px 0;color:var(--act);font-weight:600}
+@media(max-width:700px){.vals{grid-template-columns:minmax(0,1fr);gap:30px}}
+{{FONTRULE}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"{{aog}}","url":"{{URL}}","inLanguage":"{{LANG}}","mainEntity":{"@type":"Organization","@id":"https://ownwaire.com/#organization","name":"ownwAIre","url":"https://ownwaire.com/","logo":"https://ownwaire.com/icon.png"}}</script>
+</head>
+<body>
+{{LANGBAR}}
+<header><div class="in">
+  <a class="brand" href="{{HOME}}" aria-label="ownwAIre">ownw<b>AI</b>re</a>
+  <nav id="menu" aria-label="{{menu}}"><a href="{{HOME}}#how">{{how}}</a><a href="{{HOME}}#questions">{{qs}}</a><a href="{{CHAI}}">{{name}}</a><a href="{{ABOUT}}" aria-current="page">{{about}}</a></nav>
+  <a class="btn" href="{{HOME}}#call">{{callb}}</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div></header>
+<div class="dark hero"><div class="in"><h1>{{ah}}</h1><p>{{ap1}}</p></div></div>
+<div class="why"><div class="in"><p>{{why}}</p></div></div>
+<main><div class="in">
+<div class="vals">
+<div><h2>{{vh1}}</h2><p>{{vp1}}</p></div>
+<div><h2>{{vh2}}</h2><p>{{vp2}}</p></div>
+<div><h2>{{vh3}}</h2><p>{{vp3}}</p></div>
+<div><h2>{{vh4}}</h2><p>{{vp4}}</p></div>
+</div>
+<div class="plain"><h2>{{nw}}</h2><p>{{nwp}}</p></div>
+<div class="talk"><h2>{{talk}}</h2><ul><li><a href="tel:+917980371510">+91 79803 71510</a></li><li><a href="https://wa.me/917980371510">WhatsApp</a></li><li><a href="mailto:hello@ownwaire.com">hello@ownwaire.com</a></li><li><a href="https://www.linkedin.com/company/ownwaire/">LinkedIn</a></li><li><a href="https://www.instagram.com/ownwaire/">Instagram</a></li><li><a href="https://www.reddit.com/r/ownwAIre/">{{reddit}}</a></li></ul><a class="btn" href="{{HOME}}#call">{{callb}}</a></div>
+</div></main>
+<footer><div class="in"><a class="brand" href="{{HOME}}">ownwAIre</a><a href="{{HOME}}#how">{{how}}</a><a href="{{HOME}}#questions">{{qs}}</a><a href="{{CHAI}}">{{name}}</a><a href="{{ABOUT}}">{{about}}</a><a href="/privacy.html" hreflang="en">{{privl}}</a></div></footer>
+<script src="/nav.js?v=2" defer></script>
+</body>
+</html>

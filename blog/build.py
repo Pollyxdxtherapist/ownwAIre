@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Chai Break pages: blog/content/*.txt -> website/chai-break/, and refreshes website/sitemap.xml.
 
-Run: python3 blog/build.py
+Run: python3 build.py (from the top folder; it also builds the home and About pages)
 Each language file holds the same articles in the same order:
   # slug   T: question   A: short answer   H: list heading   - list item   N: closing note
   C: call to action, as "call | text" (call back form) or "ask | text" (WhatsApp)   S: source name | link
@@ -13,7 +13,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "website" / "chai-break"
 SITE = "https://ownwaire.com"
-PUBLISHED = CHECKED = "2026-12-27"
+PUBLISHED = CHECKED = UPDATED = "2026-12-27"  # UPDATED: home and About pages
 WHATSAPP = "https://wa.me/917980371510"
 
 # name in its own language, font, blog name, tagline, intro, all answers, more answers, source, checked on, date,
@@ -111,6 +111,14 @@ def load(code):
     return arts
 
 
+def home(code):
+    return "/" if code == "en" else f"/{code}/"
+
+
+def about(code):
+    return home(code) + "about.html"
+
+
 def path(code, slug=""):
     return "/chai-break/" + ("" if code == "en" else code + "/") + (slug + "/" if slug else "")
 
@@ -147,15 +155,15 @@ def page(code, slug, title, desc, ld, body, cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{menu}&text={quote(names)}&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css?v=2">
-<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/nav.css?v=3">
+<script src="/nav.js?v=2" defer></script>
 <style>body{{font-family:{stack},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body{cls}>
-<header><div class="in"><a class="brand" href="/" lang="en" aria-label="ownwAIre">ownw<b>AI</b>re</a><nav id="menu" aria-label="{esc(u['menu'])}"><a href="/#how">{esc(u['how'])}</a><a href="/#questions">{esc(u['qs'])}</a><a href="{path(code)}" aria-current="{'true' if slug else 'page'}">{esc(u['name'])}</a><a href="/about.html">{esc(u['about'])}</a></nav><a class="btn" href="/#call">{esc(u['callb'])}</a><button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(u['menu'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></div></header>
+<header><div class="in"><a class="brand" href="{home(code)}" aria-label="ownwAIre">ownw<b>AI</b>re</a><nav id="menu" aria-label="{esc(u['menu'])}"><a href="{home(code)}#how">{esc(u['how'])}</a><a href="{home(code)}#questions">{esc(u['qs'])}</a><a href="{path(code)}" aria-current="{'true' if slug else 'page'}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a></nav><a class="btn" href="{home(code)}#call">{esc(u['callb'])}</a><button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(u['menu'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></div></header>
 {body}
-<footer><div class="in"><a class="brand" href="/" lang="en">ownwAIre</a><a href="{path(code)}">{esc(u['name'])}</a><a href="/about.html">{esc(u['about'])}</a><a href="{WHATSAPP}" lang="en">WhatsApp</a><a href="mailto:hello@ownwaire.com" lang="en">hello@ownwaire.com</a><a href="https://www.reddit.com/r/ownwAIre/" lang="en">Reddit community</a><a href="/privacy.html" lang="en">Privacy policy</a></div></footer>
+<footer><div class="in"><a class="brand" href="{home(code)}">ownwAIre</a><a href="{path(code)}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a><a href="{WHATSAPP}" lang="en">WhatsApp</a><a href="mailto:hello@ownwaire.com" lang="en">hello@ownwaire.com</a><a href="https://www.reddit.com/r/ownwAIre/" lang="en">Reddit community</a><a href="/privacy.html" lang="en">Privacy policy</a></div></footer>
 </body>
 </html>
 """
@@ -170,10 +178,11 @@ def cards(code, arts):
     return '<ul class="list">' + "".join(f'<li><a href="{path(code, a["slug"])}">{esc(a["T"])}</a><p>{esc(a["A"])}</p></li>' for a in arts) + "</ul>"
 
 
-def end(u, *only):
+def end(code, *only):
     """Closing box. The start page offers both steps; an answer page offers the one its own call to action did not."""
+    u = UI[code]
     ask = f"""<div><h2>{esc(u['ask'])}</h2><a class="btn" href="{WHATSAPP}">{esc(u['askb'])}</a></div>"""
-    call = f"""<div><h2>{esc(u['call'])}</h2><a class="btn" href="/#call">{esc(u['callb'])}</a></div>"""
+    call = f"""<div><h2>{esc(u['call'])}</h2><a class="btn" href="{home(code)}#call">{esc(u['callb'])}</a></div>"""
     return '<div class="end">' + (ask + call if not only else ask if only[0] else call) + "</div>"
 
 
@@ -201,7 +210,7 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Blog", "name": u["name"], "description": u["intro"], "url": SITE + path(c), "inLanguage": c, "publisher": org,
               "blogPost": [{"@type": "BlogPosting", "headline": a["T"], "url": SITE + path(c, a["slug"])} for a in arts]}
         body = f"""<div class="dark"><div class="in">{langs(c)}<div class="top"><div><h1>{esc(u['name'])}</h1><p>{esc(u['tag'])}</p><p>{esc(u['intro'])}</p></div>{CUP}</div></div></div>
-<main><div class="in">{cards(c, arts)}{end(u)}</div></main>"""
+<main><div class="in">{cards(c, arts)}{end(c)}</div></main>"""
         write(c, "", page(c, "", f"{u['name']} | ownwAIre", f"{u['tag']} {u['intro']}", ld, body))
         for i, a in enumerate(arts):
             ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["T"], "description": a["A"], "inLanguage": c, "url": SITE + path(c, a["slug"]), "mainEntityOfPage": SITE + path(c, a["slug"]),
@@ -209,17 +218,20 @@ def main():
             ld["citation"] = [x[1] for x in a["S"]]
             src = "".join(f'<li><a href="{esc(x[1])}" lang="en">{esc(x[0])}</a></li>' for x in a["S"])
             kind, text = a["C"]
-            href, label = ("/#call", u["callb"]) if kind == "call" else (WHATSAPP + "?text=" + quote(a["T"] + "\n" + SITE + path(c, a["slug"]) + "\n\n"), u["askb"])
+            href, label = (home(c) + "#call", u["callb"]) if kind == "call" else (WHATSAPP + "?text=" + quote(a["T"] + "\n" + SITE + path(c, a["slug"]) + "\n\n"), u["askb"])
             cta = f'<aside class="cta"><p>{esc(text)}</p><a class="btn" href="{esc(href)}">{esc(label)}</a></aside>'
             more = [arts[(i + k) % len(arts)] for k in (1, 2)]
             body = f"""<div class="dark"><div class="in">{langs(c, a['slug'])}<a class="back" href="{path(c)}">← {esc(u['all'])}</a><h1>{esc(a['T'])}</h1><p class="short">{esc(a['A'])}</p></div></div>
 <main><div class="in"><article class="body"><h2>{esc(a['H'])}</h2><ul class="pts">{''.join(f'<li>{esc(x)}</li>' for x in a['items'])}</ul><p class="note">{esc(a['N'])}</p>{cta}
 <div class="src"><h2>{esc(u['source'])}</h2><ul>{src}</ul></div>
 <p class="meta">{esc(u['checked'])} {esc(u['date'])}. {esc(u['ai'])} <a href="mailto:hello@ownwaire.com">{esc(u['tell'])}</a></p></article>
-<section class="more"><h2>{esc(u['more'])}</h2>{cards(c, more)}</section>{end(u, kind == "call")}</div></main>"""
+<section class="more"><h2>{esc(u['more'])}</h2>{cards(c, more)}</section>{end(c, kind == "call")}</div></main>"""
             write(c, a["slug"], page(c, a["slug"], f"{a['T']} | {u['name']}", a["A"], ld, body, ' class="art"'))
 
-    rows = [f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-27</lastmod></url>" for p in ("/", "/about.html", "/privacy.html")]
+    rows = [f"  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-27</lastmod></url>"]
+    for f in (home, about):
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{f(k)}"/>' for k in UI)
+        rows += [f"  <url><loc>{SITE}{f(c)}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>" for c in UI]
     for slug in [""] + order:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{path(k, slug)}"/>' for k in UI)
         rows += [f"  <url><loc>{SITE}{path(c, slug)}</loc><lastmod>{CHECKED}</lastmod>{alts}</url>" for c in UI]
@@ -227,4 +239,5 @@ def main():
     print(len(UI), "languages,", len(order), "answers,", sum(1 for _ in OUT.rglob("index.html")), "pages")
 
 
-main()
+if __name__ == "__main__":
+    main()
