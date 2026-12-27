@@ -1,7 +1,11 @@
 // Brings the current language into view in the language bar
 (() => {
   const a = document.querySelector('.langbar [aria-current]');
-  if (a) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60;
+  if (!a) return;
+  const show = () => { a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60; };
+  show();
+  // The names change width when their letters arrive
+  if (document.fonts) document.fonts.ready.then(show);
 })();
 // Opens and closes the menu on small screens
 (() => {
