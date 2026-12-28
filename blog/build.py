@@ -31,6 +31,9 @@ UI = {
     "kn": ["ಕನ್ನಡ", "Kannada", "ಟೀ ಬ್ರೇಕ್", "ಟೀ ತಣ್ಣಗಾಗುವ ಮೊದಲೇ ಉತ್ತರ.", "ವ್ಯವಹಾರದ ಮಾಲೀಕರು ಹುಡುಕುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಚಿಕ್ಕ, ಉಪಯುಕ್ತ ಉತ್ತರಗಳು.", "ಎಲ್ಲಾ ಉತ್ತರಗಳು", "ಇನ್ನಷ್ಟು ಉತ್ತರಗಳು", "ಮೂಲಗಳು ಮತ್ತು ಹೆಚ್ಚಿನ ಓದು", "ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ:", "27 ಡಿಸೆಂಬರ್ 2026", "AI ಸಹಾಯದಿಂದ ಬರೆಯಲಾಗಿದೆ. ತಪ್ಪು ಕಂಡಿತೇ?", "ನಮಗೆ ತಿಳಿಸಿ", "ಮುಂದೆ ಯಾವ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸೋಣ?", "WhatsAppನಲ್ಲಿ ಕೇಳಿ", "ನಿಮ್ಮ ಸಾಫ್ಟ್‌ವೇರ್ ಮುಂದೆ ಏನು ಮಾಡಬೇಕು?", "ಕಾಲ್ ಬ್ಯಾಕ್ ಕೇಳಿ", "ಭಾಷೆ", "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", "ಪ್ರಶ್ನೆಗಳು", "ನಮ್ಮ ಬಗ್ಗೆ", "ಮೆನು"],
 }
 UI = {k: dict(zip(KEYS, v, strict=True)) for k, v in UI.items()}
+# Careers in the menu. The page itself is in English only
+for k, v in {"en": "Careers", "hi": "करियर", "bn": "কেরিয়ার", "mr": "करिअर", "te": "ఉద్యోగాలు", "ta": "வேலைவாய்ப்பு", "gu": "કરિયર", "kn": "ಉದ್ಯೋಗಗಳು"}.items():
+    UI[k]["careers"] = v
 
 CSS = """:root{color-scheme:light dark;--mint:#90ebb2;--indigo:#3b40d0;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--soft:light-dark(#4b4b45,#c4c4b9);--line:light-dark(#d9d9cd,#3a3a35);--act:light-dark(#3b40d0,#90ebb2)}
 *{box-sizing:border-box;min-width:0}
@@ -156,13 +159,13 @@ def page(code, slug, title, desc, ld, body, cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{menu}&text={quote(names)}&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css?v=4">
+<link rel="stylesheet" href="/nav.css?v=5">
 <script src="/nav.js?v=4" defer></script>
 <style>body{{font-family:{stack},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body{cls}>
-<header><div class="in"><a class="brand" href="{home(code)}" aria-label="ownwAIre">ownw<b>AI</b>re</a><nav id="menu" aria-label="{esc(u['menu'])}"><a href="{home(code)}#how">{esc(u['how'])}</a><a href="{home(code)}#questions">{esc(u['qs'])}</a><a href="{path(code)}" aria-current="{'true' if slug else 'page'}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a></nav><a class="btn" href="{home(code)}#call">{esc(u['callb'])}</a><button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(u['menu'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></div></header>
+<header><div class="in"><a class="brand" href="{home(code)}" aria-label="ownwAIre">ownw<b>AI</b>re</a><nav id="menu" aria-label="{esc(u['menu'])}"><a href="{home(code)}#how">{esc(u['how'])}</a><a href="{home(code)}#questions">{esc(u['qs'])}</a><a href="{path(code)}" aria-current="{'true' if slug else 'page'}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a><a href="/careers/" hreflang="en">{esc(u['careers'])}</a></nav><a class="btn" href="{home(code)}#call">{esc(u['callb'])}</a><button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="{esc(u['menu'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button></div></header>
 {body}
 <footer><div class="in"><a class="brand" href="{home(code)}">ownwAIre</a><a href="{path(code)}">{esc(u['name'])}</a><a href="{about(code)}">{esc(u['about'])}</a><a href="{WHATSAPP}" lang="en">WhatsApp</a><a href="mailto:hello@ownwaire.com" lang="en">hello@ownwaire.com</a><a href="https://www.reddit.com/r/ownwAIre/" lang="en">Reddit community</a><a href="/careers/" lang="en">Careers</a><a href="/privacy.html" lang="en">Privacy policy</a></div></footer>
 </body>

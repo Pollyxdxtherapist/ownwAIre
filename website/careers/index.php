@@ -97,7 +97,7 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/chai-break/style.css">
-<link rel="stylesheet" href="/nav.css?v=4">
+<link rel="stylesheet" href="/nav.css?v=5">
 <style>
 .hero{padding-block:clamp(48px,7vw,96px)}.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:14ch}
 .hero p{font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:42ch;margin-top:20px}
@@ -128,7 +128,7 @@ $url = 'https://ownwaire.com/careers/' . ($job ? "?job={$job['id']}" : '');
 <body>
 <header><div class="in">
   <a class="brand" href="/" aria-label="ownwAIre">ownw<b>AI</b>re</a>
-  <nav id="menu" aria-label="Menu"><a href="/#how">How it works</a><a href="/#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a></nav>
+  <nav id="menu" aria-label="Menu"><a href="/#how">How it works</a><a href="/#questions">Questions</a><a href="/chai-break/">Chai Break</a><a href="/about.html">About</a><a href="/careers/" aria-current="<?= $job ? 'true' : 'page' ?>">Careers</a></nav>
   <a class="btn" href="#apply"><?= $job ? 'Apply' : 'See jobs' ?></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>
