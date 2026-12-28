@@ -127,7 +127,7 @@
 --mint:#90ebb2;--indigo:#3b40d0;--yellow:#fbf062;--stone:#d9d9cd;--purple:#9171e0;
 --bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--soft:light-dark(#4b4b45,#c4c4b9);
 --line:light-dark(#d9d9cd,#3a3a35);--card:light-dark(#fff,#1b1b1a);--zone:light-dark(#f3f3ee,#171716);--pale:light-dark(#d9d9cd,#262623);
---act:light-dark(#000,#90ebb2);--onact:light-dark(#fff,#000);--late:light-dark(#b3123f,#ff9db8)}
+--act:light-dark(#000,#90ebb2);--onact:light-dark(#fff,#000);--late:light-dark(#b3123f,#ff9db8);--tile:light-dark(#ecebe4,#1d1d1b);--box:light-dark(#000,#33332f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
@@ -173,30 +173,30 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 .book3{position:relative;padding-bottom:24px;max-width:980px;margin:48px auto 0}
 .slip{position:absolute;inset:0 0 24px;border-radius:6px;box-shadow:0 6px 18px #00000026}
 .slip.a{background:var(--purple);transform:rotate(-1.2deg) translate(-5px,2px)}
-.slip.b{background:var(--mint);transform:rotate(1deg) translate(6px,5px)}
-#sample{overflow:clip;background:var(--zone)}
+.slip.b{background:var(--stone);transform:rotate(1deg) translate(6px,5px)}
+#sample{overflow:clip}
 
 /* on top of your system, or on its own */
-.duo{background:var(--indigo);color:#fff}
+.duo{background:var(--zone)}
 .duo .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo .in>div{display:flex;flex-direction:column;align-items:center;gap:36px;padding-inline:16px}
-.duo .in>div+div{border-left:2px solid #ffffff40}
+.duo .in>div+div{border-left:2px solid var(--line)}
 .duo h2{font-size:clamp(28px,3vw,38px);text-align:center}
 .pile{width:min(100%,340px);text-align:center;color:#000;font-weight:700;font-size:clamp(21px,2vw,25px);line-height:1.2}
-.pile b{position:relative;display:block;width:88%;margin:0 auto -4px;padding:20px 12px 13px;background:var(--mint);border-radius:18px 18px 4px 18px;font-size:clamp(32px,3.2vw,40px);line-height:1.1;font-weight:800;box-shadow:0 10px 24px #00000059}
-.pile li{background:#fff;border-radius:4px;padding:16px 12px 11px;margin-bottom:3px;box-shadow:0 3px 10px #00000040;transform:rotate(-1deg)}
+.pile b{position:relative;display:block;width:88%;margin:0 auto -4px;padding:20px 12px 13px;background:var(--mint);border-radius:18px 18px 4px 18px;font-size:clamp(32px,3.2vw,40px);line-height:1.1;font-weight:800;box-shadow:0 8px 20px #0000002e}
+.pile li{background:#fff;border-radius:4px;padding:16px 12px 11px;margin-bottom:3px;box-shadow:0 3px 10px #00000024;transform:rotate(-1deg)}
 .pile li:nth-child(2){transform:rotate(1deg) translateX(2%)}.pile li:nth-child(3){transform:rotate(-.6deg)}
-@media(max-width:680px){.duo .in{grid-template-columns:minmax(0,1fr)}.duo .in>div{gap:26px}.duo .in>div+div{border-left:0;border-top:2px solid #ffffff40;margin-top:44px;padding-top:44px}}
+@media(max-width:680px){.duo .in{grid-template-columns:minmax(0,1fr)}.duo .in>div{gap:26px}.duo .in>div+div{border-left:0;border-top:2px solid var(--line);margin-top:44px;padding-top:44px}}
 
 /* Nemi, the AI inside: one drawing for wide screens, one for phones */
-.nemi{background:var(--yellow);color:#000}
+.nemi{background:var(--zone)}
 .nemi figure{margin-top:clamp(32px,4vw,52px)}.nemi svg{display:block;width:100%;height:auto;overflow:visible}.nemi .t{display:none;max-width:420px}
 @media(max-width:1000px){.nemi .w{display:none}.nemi .t{display:block}}
 
 /* four benefits */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
-.tile{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;color:#000}
+.tile{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--tile)}
 .tile h3{font-size:clamp(33px,3.9vw,52px);line-height:1.03;font-weight:800;letter-spacing:-.02em;text-wrap:balance;padding:clamp(28px,3.4vw,46px) clamp(22px,3.2vw,44px) 0}
 .tile p{font-size:clamp(19px,1.7vw,22px);line-height:1.4;font-weight:500;padding:14px clamp(22px,3.2vw,44px) 0;max-width:36ch;text-wrap:balance}
 .tile svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:20px}
@@ -257,17 +257,18 @@ header .btn{min-height:44px;font-size:17px;padding-inline:18px}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
-.steps>li{padding:18px 20px 22px 0;border-top:6px solid var(--indigo)}
+.steps>li{padding:18px 20px 22px 0;border-top:6px solid var(--ink)}
 .steps b{display:block;font-size:clamp(34px,4vw,50px);line-height:1.1;font-weight:800;margin:2px 0 6px;white-space:nowrap}
 .steps p{font-size:21px}
 .steps>li.hi{background:var(--mint);color-scheme:light;color:var(--ink);padding-left:18px;margin-right:18px;border-radius:0 0 8px 8px}
-@media(max-width:940px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-top:0;border-left:6px solid var(--indigo);padding:4px 0 24px 18px}.steps>li.hi{margin:0 0 20px;padding:14px 18px;border-radius:0 8px 8px 0}}
+@media(max-width:940px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-top:0;border-left:6px solid var(--ink);padding:4px 0 24px 18px}.steps>li.hi{margin:0 0 20px;padding:14px 18px;border-radius:0 8px 8px 0}}
 
 /* call back */
 #done .btn{display:flex;margin-top:10px}
 @media(max-width:480px){header .in{gap:12px}header .btn{font-size:16px;padding-inline:12px}.brand{font-size:20px}}
 
 .tel{margin-top:28px;font-size:20px}.tel a{font-weight:700;color:var(--mint);display:inline-block;padding-block:6px}
+form .btn{background:var(--mint);color:#000}
 /* questions */
 .chai{margin-top:40px;font-weight:700;font-size:21px}.chai a{display:inline-block;padding:8px 0;color:var(--act);text-underline-offset:5px}
 .qs{margin-top:32px;border-top:1px solid var(--line)}.qs details{border-bottom:1px solid var(--line)}
@@ -315,10 +316,10 @@ footer{background:#000;color:#fff;padding:36px max(5vw,16px)}footer .in{display:
 
 <section class="band"><div class="in"><h2 class="vh">{{four}}</h2>
   <div class="four">
-    <div class="tile" style="background:#9171e0"><h3>{{b1h}}</h3><p>{{b1p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><rect width="480" height="240" fill="#9171e0"/><rect x="80" y="36" width="282" height="152" rx="6" fill="#fff"/><rect x="270" y="24" width="86" height="176" rx="6" fill="#90ebb2"/><rect x="104" y="58" width="60" height="10" rx="5" fill="#000"/><rect x="192" y="58" width="56" height="10" rx="5" fill="#000"/><rect x="290" y="58" width="44" height="10" rx="5" fill="#000"/><rect x="104" y="92" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="92" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="92" width="44" height="10" rx="5" fill="#3b40d0"/><rect x="104" y="126" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="126" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="126" width="44" height="10" rx="5" fill="#3b40d0"/><rect x="104" y="160" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="160" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="160" width="44" height="10" rx="5" fill="#3b40d0"/><circle cx="372" cy="184" r="36" fill="#000"/><path d="M358 180h20a11 11 0 0 1 0 22h-12M366 168l-12 12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 -1)"/></svg></div>
-    <div class="tile" style="background:#d9d9cd"><h3>{{b2h}}</h3><p>{{b2p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><rect width="480" height="240" fill="#d9d9cd"/><path fill="#3b40d0" d="M254 34h144a18 18 0 0 1 18 18v36a4 4 0 0 1-4 4h-158a18 18 0 0 1-18-18v-22a18 18 0 0 1 18-18z"/><rect x="262" y="58" width="128" height="10" rx="5" fill="#fff"/><path fill="#fff" d="M82 108h214a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18h-228a4 4 0 0 1-4-4v-78a18 18 0 0 1 18-18z"/><rect x="88" y="134" width="190" height="12" rx="6" fill="#9171e0"/><rect x="88" y="154" width="130" height="12" rx="6" fill="#9171e0"/><rect x="88" y="174" width="76" height="12" rx="6" fill="#9171e0"/></svg></div>
-    <div class="tile" style="background:#90ebb2"><h3>{{b3h}}</h3><p>{{b3p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><rect width="480" height="240" fill="#90ebb2"/><g transform="rotate(-5 240 120)"><rect x="150" y="26" width="140" height="190" rx="4" fill="#fff"/><rect x="172" y="50" width="64" height="10" rx="5" fill="#000"/><rect x="172" y="82" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="82" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="172" y="104" width="44" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="104" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="172" y="126" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="126" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="226" y="162" width="44" height="14" rx="7" fill="#000"/></g><rect x="262" y="58" width="96" height="172" rx="14" fill="#000"/><rect x="270" y="70" width="80" height="128" rx="4" fill="#fff"/><rect x="282" y="86" width="34" height="7" rx="3.5" fill="#000"/><rect x="282" y="108" width="30" height="7" rx="3.5" fill="#d9d9cd"/><rect x="324" y="108" width="14" height="7" rx="3.5" fill="#d9d9cd"/><rect x="282" y="122" width="30" height="7" rx="3.5" fill="#d9d9cd"/><rect x="324" y="122" width="14" height="7" rx="3.5" fill="#d9d9cd"/><rect x="282" y="136" width="30" height="7" rx="3.5" fill="#d9d9cd"/><rect x="324" y="136" width="14" height="7" rx="3.5" fill="#d9d9cd"/><rect x="312" y="160" width="26" height="9" rx="4.5" fill="#000"/><circle cx="310" cy="213" r="9" fill="#fff"/></svg></div>
-    <div class="tile" style="background:#fbf062"><h3>{{b4h}}</h3><p>{{b4p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><rect width="480" height="240" fill="#fbf062"/><path fill="#fff" d="M106 46h228a18 18 0 0 1 18 18v88a4 4 0 0 1-4 4h-242a18 18 0 0 1-18-18v-74a18 18 0 0 1 18-18z"/><rect x="114" y="76" width="206" height="12" rx="6" fill="#d9d9cd"/><rect x="114" y="100" width="206" height="12" rx="6" fill="#d9d9cd"/><rect x="114" y="124" width="120" height="12" rx="6" fill="#d9d9cd"/><circle cx="352" cy="158" r="44" fill="#3b40d0"/><path d="M332 159l14 14 27-29" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="tile"><h3>{{b1h}}</h3><p>{{b1p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><rect x="80" y="36" width="282" height="152" rx="6" fill="#fff"/><rect x="270" y="24" width="86" height="176" rx="6" fill="#90ebb2"/><rect x="104" y="58" width="60" height="10" rx="5" fill="#000"/><rect x="192" y="58" width="56" height="10" rx="5" fill="#000"/><rect x="290" y="58" width="44" height="10" rx="5" fill="#000"/><rect x="104" y="92" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="92" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="92" width="44" height="10" rx="5" fill="#3b40d0"/><rect x="104" y="126" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="126" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="126" width="44" height="10" rx="5" fill="#3b40d0"/><rect x="104" y="160" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="192" y="160" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="290" y="160" width="44" height="10" rx="5" fill="#3b40d0"/><circle cx="372" cy="184" r="36" fill="#3b40d0"/><path d="M358 180h20a11 11 0 0 1 0 22h-12M366 168l-12 12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 -1)"/></svg></div>
+    <div class="tile"><h3>{{b2h}}</h3><p>{{b2p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><path fill="#3b40d0" d="M254 34h144a18 18 0 0 1 18 18v36a4 4 0 0 1-4 4h-158a18 18 0 0 1-18-18v-22a18 18 0 0 1 18-18z"/><rect x="262" y="58" width="128" height="10" rx="5" fill="#fff"/><path fill="#fff" d="M82 108h214a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18h-228a4 4 0 0 1-4-4v-78a18 18 0 0 1 18-18z"/><rect x="88" y="134" width="190" height="12" rx="6" fill="#9171e0"/><rect x="88" y="154" width="130" height="12" rx="6" fill="#9171e0"/><rect x="88" y="174" width="76" height="12" rx="6" fill="#9171e0"/></svg></div>
+    <div class="tile"><h3>{{b3h}}</h3><p>{{b3p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><g transform="rotate(-5 240 120)"><rect x="150" y="26" width="140" height="190" rx="4" fill="#fff"/><rect x="172" y="50" width="64" height="10" rx="5" fill="#000"/><rect x="172" y="82" width="56" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="82" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="172" y="104" width="44" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="104" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="172" y="126" width="60" height="10" rx="5" fill="#d9d9cd"/><rect x="250" y="126" width="20" height="10" rx="5" fill="#d9d9cd"/><rect x="226" y="162" width="44" height="14" rx="7" fill="#000"/></g><rect x="262" y="58" width="96" height="172" rx="14" fill="var(--box)"/><rect x="270" y="70" width="80" height="128" rx="4" fill="#fff"/><rect x="282" y="86" width="34" height="7" rx="3.5" fill="#000"/><rect x="282" y="108" width="30" height="7" rx="3.5" fill="#90ebb2"/><rect x="324" y="108" width="14" height="7" rx="3.5" fill="#90ebb2"/><rect x="282" y="122" width="30" height="7" rx="3.5" fill="#90ebb2"/><rect x="324" y="122" width="14" height="7" rx="3.5" fill="#90ebb2"/><rect x="282" y="136" width="30" height="7" rx="3.5" fill="#90ebb2"/><rect x="324" y="136" width="14" height="7" rx="3.5" fill="#90ebb2"/><rect x="312" y="160" width="26" height="9" rx="4.5" fill="#000"/><circle cx="310" cy="213" r="9" fill="#fff"/></svg></div>
+    <div class="tile"><h3>{{b4h}}</h3><p>{{b4p}}</p><svg viewBox="0 0 480 240" aria-hidden="true"><path fill="#fbf062" d="M106 46h228a18 18 0 0 1 18 18v88a4 4 0 0 1-4 4h-242a18 18 0 0 1-18-18v-74a18 18 0 0 1 18-18z"/><rect x="114" y="76" width="206" height="12" rx="6" fill="#000" fill-opacity=".25"/><rect x="114" y="100" width="206" height="12" rx="6" fill="#000" fill-opacity=".25"/><rect x="114" y="124" width="120" height="12" rx="6" fill="#000" fill-opacity=".25"/><circle cx="352" cy="158" r="44" fill="#3b40d0"/><path d="M332 159l14 14 27-29" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   </div>
 </div></section>
 

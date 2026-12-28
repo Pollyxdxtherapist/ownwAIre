@@ -91,9 +91,9 @@ def diagram(t, k, kd):
     rect = lambda x, y, w, h, f, rx=6: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{f}"/>'
     photo = lambda x, y: f'<g transform="rotate(-6 {x+22} {y+28})">' + rect(x, y, 44, 56, ST, 3) + "".join(rect(x + 8, y + 10 + i * 11, w, 5, K, 2.5) for i, w in enumerate([18, 28, 24, 28])) + "</g>"
     ln = lambda d, m: f'<path d="{d}" marker-end="url(#{m})"/>'
-    mk = lambda i: f'<defs><marker id="{i}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="{K}"/></marker></defs>'
+    mk = lambda i: f'<defs><marker id="{i}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="currentColor"/></marker></defs>'
     tilt = lambda e, a, x, y: f'<g transform="rotate({a} {x} {y})">{e}</g>'
-    G = lambda b: f'<g fill="none" stroke="{K}" stroke-width="3" stroke-linecap="round">{b}</g>'
+    G = lambda b: f'<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">{b}</g>'
     erps = list(zip(["Tally", "SAP", "Zoho"], [-1, 1, -.6]))
     C = [54, 194, 334]
     o = [mk("na")]
@@ -101,33 +101,33 @@ def diagram(t, k, kd):
                + "".join(ln(f"M530 {194+(c-194)*.25:.0f}C576 {194+(c-194)*.25:.0f} 550 {c} 594 {c}", "na") for c in C)
                + ln("M820 194C860 194 846 252 884 252", "na") + ln("M820 334C860 334 846 276 884 276", "na") + ln("M1016 264H1056", "na") + ln("M430 398V316", "na")))
     for i, c in enumerate(C):
-        o.append(bub(0, c - 44, 250, 88, W, "r"))
-        o.append(photo(20, c - 28) + tx(84, c, L("a2"), 22, K) if i == 1 else tx(20, c, L(f"a{i+1}"), 22, K))
-        o.append(rect(600, c - 44, 220, 88, I, 6) + tx(620, c, L(f"r{i+1}"), 22, W))
-    o.append(bub(332, 82, 198, 224, K, "r") + tx(431, 180, ["Nemi"], 64, M, 800, "middle", 1) + tx(431, 232 + 9 * (len(L("work")) - 1), L("work"), 19.9 if k < 1 else 20, W, 500, "middle"))
+        o.append(bub(0, c - 44, 250, 88, I, "r"))
+        o.append(photo(20, c - 28) + tx(84, c, L("a2"), 22, W) if i == 1 else tx(20, c, L(f"a{i+1}"), 22, W))
+        o.append(rect(600, c - 44, 220, 88, W, 6) + tx(620, c, L(f"r{i+1}"), 22, K))
+    o.append(bub(332, 82, 198, 224, "var(--box)", "r") + tx(431, 180, ["Nemi"], 64, M, 800, "middle", 1) + tx(431, 232 + 9 * (len(L("work")) - 1), L("work"), 19.9 if k < 1 else 20, W, 500, "middle"))
     for i, (n, a) in enumerate(erps):
         o.append(tilt(rect(340, 404 + i * 43, 182, 40, W, 4) + tx(431, 424 + i * 43, [n], 20, K, 700, "middle", 1), a, 431, 424 + i * 43))
-    o.append(tx(446, 356, L("reads"), 18, K, 500))
+    o.append(tx(446, 356, L("reads"), 18, "currentColor", 500))
     o.append(bub(890, 216, 126, 96, W, "l") + tx(953, 264, L("yes"), 24, K, 800, "middle"))
     o.append(rect(1062, 206, 138, 116, M, 6) + tx(1131, 246 - 8 * (len(L("undo")) - 1), L("done"), 38, K, 800, "middle", kd) + tx(1131, 290, L("undo"), 17, K, 500, "middle"))
     wide = f'<svg class="w" viewBox="0 0 1200 536" aria-hidden="true">{"".join(o)}</svg>'
 
-    H, yA, yN, yR, yY, yD = 72, [0, 80, 160], 286, [450, 538, 612], 732, 850
+    H, yA, yN, yR, yY, yD = 72, [0, 80, 160], 286, [450, 534, 618], 732, 850
     o = [mk("nb")]
     o.append(G(ln(f"M110 {yA[2]+H}V{yN-8}", "nb") + ln(f"M110 {yN+120}V{yR[0]-8}", "nb") + ln(f"M250 {yN+60}H226", "nb") + ln(f"M110 {yR[2]+H}V{yY-8}", "nb") + ln(f"M110 {yY+72}V{yD-8}", "nb")))
     for i, y in enumerate(yA):
         x = [0, 30, 60][i]
-        o.append(bub(x, y, 280, H, W, "r"))
+        o.append(bub(x, y, 280, H, I, "r"))
         if i == 1:
-            o.append(photo(x + 18, y + 8) + tx(x + 80, y + H / 2, one("a2") if k == 1 else L("a2"), 20, K))
+            o.append(photo(x + 18, y + 8) + tx(x + 80, y + H / 2, one("a2") if k == 1 else L("a2"), 20, W))
         else:
-            o.append(tx(x + 18, y + H / 2, (one("a1") if i == 0 else ["“Add transport name", "to orders.”"]) if k == 1 else L(f"a{i+1}"), 20, K))
-    o.append(bub(0, yN, 218, 120, K, "r") + tx(109, yN + 50, ["Nemi"], 50, M, 800, "middle", 1) + tx(109, yN + 92, one("work"), 19, W, 500, "middle", .82 if len(t["work"]) > 16 else None))
+            o.append(tx(x + 18, y + H / 2, (one("a1") if i == 0 else ["“Add transport name", "to orders.”"]) if k == 1 else L(f"a{i+1}"), 20, W))
+    o.append(bub(0, yN, 218, 120, "var(--box)", "r") + tx(109, yN + 50, ["Nemi"], 50, M, 800, "middle", 1) + tx(109, yN + 92, one("work"), 19, W, 500, "middle", .82 if len(t["work"]) > 16 else None))
     for i, (n, a) in enumerate(erps):
         o.append(tilt(rect(256, yN + 3 + i * 39, 104, 36, W, 4) + tx(308, yN + 21 + i * 39, [n], 19, K, 700, "middle", 1), a, 308, yN + 21 + i * 39))
-    o.append(tx(360, yN + 138, one("reads"), 16, K, 500, "end"))
+    o.append(tx(360, yN + 138, one("reads"), 16, "currentColor", 500, "end"))
     for i, y in enumerate(yR):
-        o.append(rect(0, y, 360, H, I, 6) + tx(18, y + H / 2, one(f"r{i+1}"), 20, W))
+        o.append(rect(0, y, 360, H, W, 6) + tx(18, y + H / 2, one(f"r{i+1}"), 20, K))
     o.append(bub(0, yY, 218, 72, W, "l") + tx(109, yY + 36, one("yes"), 26, K, 800, "middle"))
     o.append(rect(0, yD, 360, 84, M, 6) + tx(18, yD + 42, L("done"), 36, K, 800) + tx(342, yD + 42, one("undo"), 18, K, 500, "end"))
     return wide + f'\n  <svg class="t" viewBox="0 0 360 936" aria-hidden="true">{"".join(o)}</svg>'
