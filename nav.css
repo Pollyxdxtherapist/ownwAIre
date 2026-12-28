@@ -40,4 +40,7 @@ nav .more{position:relative;margin:0;padding:0;border:0;max-width:none}
 /* Long labels: a two-line button and smaller menu letters where the row is tight */
 @media(max-width:480px){html:lang(ta) header .in .btn{font-size:14px;line-height:1.25;white-space:normal;max-width:132px;text-align:center}}
 @media(max-width:350px){header .in{gap:6px}header .in .btn{font-size:14px;padding-inline:9px}}
-@media(min-width:941px) and (max-width:1180px){html:lang(ta) header .in{gap:16px}html:lang(ta) header nav{gap:4px 15px}html:lang(ta) header .in nav a{font-size:15px}html:lang(ta) header .in .btn{font-size:15px;line-height:1.25;white-space:normal;max-width:150px;text-align:center}}
+/* Tamil and Kannada words are long: smaller letters, and no "How it works" on small laptops */
+@media(min-width:941px){header nav a{flex:none}html:lang(ta) header .in{gap:20px}html:lang(ta) header nav{gap:4px 18px}html:lang(ta) header .in nav a{font-size:16px}html:lang(ta) header .in .btn{font-size:15px;line-height:1.25;white-space:normal;max-width:150px;text-align:center}}
+@media(min-width:941px) and (max-width:1100px){html:lang(ta) header nav a:first-child{display:none}}
+@media(min-width:941px) and (max-width:1000px){html:lang(kn) header nav a:first-child{display:none}}
