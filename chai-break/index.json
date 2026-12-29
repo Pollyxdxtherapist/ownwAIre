@@ -1,0 +1,288 @@
+{
+ "name": "Chai Break by ownwAIre",
+ "about": "Clear, detailed guides to the questions business owners search for: money, rules, people, software and growth.",
+ "articles": [
+  {
+   "question": "Why does my business make a profit but have no cash?",
+   "answer": "Profit is counted when you sell. Cash comes when the customer pays. In between, your money sits in stock and unpaid bills. Count how many days it is stuck, and shorten that before you borrow.",
+   "topic": "Money",
+   "url": "https://ownwaire.com/chai-break/profit-but-no-cash/",
+   "markdown": "https://ownwaire.com/chai-break/profit-but-no-cash/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Is a shorter cash gap always better?",
+    "Can the gap be less than zero?",
+    "How often should I check it?"
+   ],
+   "sources": [
+    "https://business.vic.gov.au/business-information/finance/cash-flow/use-working-capital-cycle-to-increase-your-cash",
+    "https://kotak.bank.in/en/stories-in-focus/business/working-capital/working-capital-cycle.html",
+    "https://openstax.org/books/principles-finance-2e/pages/19-1-what-is-working-capital"
+   ]
+  },
+  {
+   "question": "A buyer has not paid for 45 days. What can I do?",
+   "answer": "If you are a registered micro or small manufacturer or service business, the buyer must pay within 45 days at most, or 15 days if nothing was agreed in writing. After that you can claim interest at three times the RBI Bank Rate, and file a case online.",
+   "topic": "Money",
+   "url": "https://ownwaire.com/chai-break/buyer-not-paying-msme-45-days/",
+   "markdown": "https://ownwaire.com/chai-break/buyer-not-paying-msme-45-days/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Can the buyer make me sign away the interest?",
+    "Does the 45-day rule apply if the buyer is also a small business?",
+    "Do I need a lawyer to file?"
+   ],
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355993",
+    "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=966",
+    "https://taxguru.in/finance/business/msme-45-day-payment-rule-suppliers-guide-recovering-overdue-dues.html",
+    "https://taxguru.in/income-tax/msme-payment-controls-2026-amendment-section-37-2-msefc-guide.html",
+    "https://odr.msme.gov.in/"
+   ]
+  },
+  {
+   "question": "How do I get a business loan without property as security?",
+   "answer": "Banks may not ask micro and small businesses for collateral on loans up to ₹20 lakh. Above that, ask your bank for a loan under the CGTMSE guarantee, which can cover up to ₹10 crore. The bank still checks whether you can repay, so your bank statements, GST returns and tax returns matter most.",
+   "topic": "Money",
+   "url": "https://ownwaire.com/chai-break/business-loan-without-collateral/",
+   "markdown": "https://ownwaire.com/chai-break/business-loan-without-collateral/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Can a trader get a loan under CGTMSE?",
+    "Do women owners get better terms?",
+    "Should I pay an agent to get the loan?"
+   ],
+   "sources": [
+    "https://www.sidbi.in/blog/collateral-free-msme-loans-cgtmse",
+    "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=966",
+    "https://www.taxmann.com/post/blog/rbi-bans-collateral-for-mse-loans-up-to-20-lakh",
+    "https://www.bajajfinserv.in/mudra-loan"
+   ]
+  },
+  {
+   "question": "How do I get my business found on Google and ChatGPT?",
+   "answer": "Complete your free Google Business Profile, ask happy customers for reviews, and put clear answers to real customer questions on your own website. Make sure your site does not block Google or ChatGPT. There is no fee or trick that buys a place in the answers.",
+   "topic": "Growth",
+   "url": "https://ownwaire.com/chai-break/get-found-on-google-and-chatgpt/",
+   "markdown": "https://ownwaire.com/chai-break/get-found-on-google-and-chatgpt/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "How do I know if ChatGPT sends me visitors?",
+    "Do I need to post every day?",
+    "Can I use AI to write the pages?"
+   ],
+   "sources": [
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://support.google.com/business/answer/7091?hl=en",
+    "https://developers.google.com/search/docs/essentials/spam-policies",
+    "https://developers.openai.com/api/docs/bots",
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+   ]
+  },
+  {
+   "question": "How do I set the right price for my product?",
+   "answer": "Add up every cost of one unit, including its share of rent and salaries. That is your floor. Then set the price from the margin you need, not by adding a percentage to cost. Before any discount, check how much more you must sell to make up for it.",
+   "topic": "Money",
+   "url": "https://ownwaire.com/chai-break/how-to-price-a-product/",
+   "markdown": "https://ownwaire.com/chai-break/how-to-price-a-product/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Should I show GST in the price?",
+    "Is it wrong to sell below full cost?",
+    "How do I price a service?"
+   ],
+   "sources": [
+    "https://businesswales.gov.wales/starting-up/finance/costing-your-product-or-service",
+    "https://extension.msstate.edu/publications/product-pricing-and-breakeven-concept",
+    "https://www.score.org/resource/pricing-manufacturers-score-702"
+   ]
+  },
+  {
+   "question": "How do I start exporting from India?",
+   "answer": "Get an Import Export Code for ₹500, file a letter on the GST portal so you can export without paying tax first, and register your bank for customs. Then start with one product, one country and a small order paid in advance.",
+   "topic": "Growth",
+   "url": "https://ownwaire.com/chai-break/how-to-start-exporting/",
+   "markdown": "https://ownwaire.com/chai-break/how-to-start-exporting/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Can a small business or a sole owner export?",
+    "Do I need an IEC to export services?",
+    "How much money do I need to begin?"
+   ],
+   "sources": [
+    "https://www.dgft.gov.in/CP/",
+    "https://www.trade.gov.in/",
+    "https://www.taxmann.com/post/blog/rbi-restores-export-proceeds-realisation-period-to-9-months",
+    "https://taxguru.in/rbi/fema-export-import-regulations-2026-key-effective-1-october-2026.html",
+    "https://main.ecgc.in/english/wp-content/themes/pcwebecgc/images/pcECGPagePDF/SalesLiterature/SEP.pdf",
+    "https://www.skydo.com/blog/iec-renewal"
+   ]
+  },
+  {
+   "question": "How much stock should I keep?",
+   "answer": "Keep enough to last until the next delivery, plus a small buffer for a bad week. Reorder when stock falls to that level. Do this carefully for the few items that bring most of your sales, and keep it simple for the rest.",
+   "topic": "Money",
+   "url": "https://ownwaire.com/chai-break/how-much-stock-to-keep/",
+   "markdown": "https://ownwaire.com/chai-break/how-much-stock-to-keep/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "How much buffer is too much?",
+    "Should I order a little every week or a lot at once?",
+    "Should I keep zero stock and order only when a customer orders?"
+   ],
+   "sources": [
+    "https://www.business.qld.gov.au/running-business/marketing-sales/sales/stock-control",
+    "https://www.netsuite.com/portal/resource/articles/inventory-management/safety-stock.shtml",
+    "https://www.inflowinventory.com/blog/reorder-point-formula-safety-stock/"
+   ]
+  },
+  {
+   "question": "What do the new labour codes change for a small business?",
+   "answer": "Four labour codes replaced 29 older laws on 21 November 2025. For most small businesses the first jobs are an appointment letter for every worker, salaries paid by the 7th, a check of every salary slip (allowances above half of the pay now count as wages), and final wages within two working days when someone leaves.",
+   "topic": "People",
+   "url": "https://ownwaire.com/chai-break/new-labour-codes-small-business/",
+   "markdown": "https://ownwaire.com/chai-break/new-labour-codes-small-business/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Do the codes apply to a shop with five people?",
+    "Can I keep someone on trial without a letter?",
+    "Can I hold final wages until the person returns company property?"
+   ],
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/technical/alerts-hub/documents/2026/05/final-rules-published-by-central-government-under-new-labour-codes.pdf",
+    "https://taxguru.in/corporate-law/final-wages-working-days-full-final-settlement-code-wages.html",
+    "https://employmentlaw.lkslaw.com/rules"
+   ]
+  },
+  {
+   "question": "Do I need to make GST e-invoices?",
+   "answer": "Yes, for sales to other businesses and exports, if the turnover on your PAN has crossed ₹5 crore in any year since 2017–18. From 1 January 2027 you also need one for some bills you make yourself, when you pay GST for an unregistered supplier or a foreign service. Some types of business are exempt.",
+   "topic": "Tax and rules",
+   "url": "https://ownwaire.com/chai-break/who-needs-gst-e-invoice/",
+   "markdown": "https://ownwaire.com/chai-break/who-needs-gst-e-invoice/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Is an e-invoice the same as an e-way bill?",
+    "Does an e-invoice file my GST return?",
+    "My turnover is below ₹5 crore. Can I start anyway?"
+   ],
+   "sources": [
+    "https://einvoice.gst.gov.in/faqs",
+    "https://taxguru.in/goods-and-service-tax/gst-invoicing-rcm-invoices-1-january-2027-28-faqs.html",
+    "https://sschandak.com/insights/gst-e-invoicing-threshold-30-day-rule-2026/",
+    "https://www.gstn.org.in/assets/mainDashboard/Pdf/GST%20e-invoice%20System%20-%20FAQs.pdf"
+   ]
+  },
+  {
+   "question": "How do I get more from my ERP without replacing it?",
+   "answer": "Keep the ERP. Find the one job your team still does outside it, check whether the ERP can already do it, and fix only that. Then take the next job. Most businesses need better use of the system they have, not a new one.",
+   "topic": "Software and AI",
+   "url": "https://ownwaire.com/chai-break/get-more-from-your-erp/",
+   "markdown": "https://ownwaire.com/chai-break/get-more-from-your-erp/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "How do I know which features we are not using?",
+    "Do I need a consultant?",
+    "Can AI work on top of an old ERP?"
+   ],
+   "sources": [
+    "https://www.bdo.com/insights/digital/improving-erp-performance-without-starting-over",
+    "https://www.techtarget.com/searcherp/feature/Why-ERP-initiatives-struggle-to-deliver-business-value",
+    "https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/",
+    "https://www.sap.com/resources/erp-implementation-best-practices"
+   ]
+  },
+  {
+   "question": "How do I start using AI in my business?",
+   "answer": "Start with one small job that you repeat often, and have a person check the result. Use it every day for two weeks and count the time you save. Do not start with a big project.",
+   "topic": "Software and AI",
+   "url": "https://ownwaire.com/chai-break/how-to-start-using-ai/",
+   "markdown": "https://ownwaire.com/chai-break/how-to-start-using-ai/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Which AI tool should I choose?",
+    "Will AI replace my staff?",
+    "Can I use it in Hindi or Gujarati?"
+   ],
+   "sources": [
+    "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/empowering-smes-in-the-age-of-ai_7f58652c/bf5a9816-en.pdf",
+    "https://business.gov.au/online-and-digital/artificial-intelligence",
+    "https://www.sba.gov/business-guide/manage-your-business/ai-small-business"
+   ]
+  },
+  {
+   "question": "Is Udyam registration free, and what do I need?",
+   "answer": "Yes, it is free, and you do not upload any documents. You need an Aadhaar number, the business PAN and, if GST applies to you, your GST number. Use only the official website, udyamregistration.gov.in.",
+   "topic": "Tax and rules",
+   "url": "https://ownwaire.com/chai-break/udyam-registration/",
+   "markdown": "https://ownwaire.com/chai-break/udyam-registration/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "I have no GST number. Can I register?",
+    "Can I register if I work from home?",
+    "Is Udyam the same as a company registration?"
+   ],
+   "sources": [
+    "https://udyamregistration.gov.in/",
+    "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=966",
+    "https://taxguru.in/finance/business/msme-udyam-registration-benefits-subsidies-delayed-payment-recovery.html"
+   ]
+  },
+  {
+   "question": "Is it safe to put company data in ChatGPT?",
+   "answer": "Do not put customer, salary or bank details in a personal account. Personal accounts may use your chats to train the AI unless you switch that off. For company work, use a business plan, read its data terms, and give your team a one-page rule.",
+   "topic": "Software and AI",
+   "url": "https://ownwaire.com/chai-break/is-it-safe-to-share-business-data-with-ai/",
+   "markdown": "https://ownwaire.com/chai-break/is-it-safe-to-share-business-data-with-ai/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "We already pasted private data. What now?",
+    "Are Claude and Gemini safer than ChatGPT?",
+    "Should I ban AI at work?"
+   ],
+   "sources": [
+    "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+    "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business",
+    "https://openai.com/index/how-chatgpt-protects-privacy/",
+    "https://legismith.com/dpdp-rules-2025-timeline/"
+   ]
+  },
+  {
+   "question": "My staff will not use the software. What should I do?",
+   "answer": "Often the software gives them more work and nothing in return. Sit with one person, find what slows them down, and fix that. Move one job at a time, make the new way quicker, and then close the old way.",
+   "topic": "People",
+   "url": "https://ownwaire.com/chai-break/staff-not-using-software/",
+   "markdown": "https://ownwaire.com/chai-break/staff-not-using-software/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "What if one senior person refuses?",
+    "Should I reward people for using it?",
+    "When is the software itself the problem?"
+   ],
+   "sources": [
+    "https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation",
+    "https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf",
+    "https://www.techtarget.com/searcherp/feature/Why-ERP-initiatives-struggle-to-deliver-business-value"
+   ]
+  },
+  {
+   "question": "What should I ask before paying for an ERP change?",
+   "answer": "Ask for a fixed price, a date, a demo with your own example, and a way to go back if it does not work. Get all four in writing. First, check whether a setting can already do the job.",
+   "topic": "Software and AI",
+   "url": "https://ownwaire.com/chai-break/before-you-pay-for-an-erp-change/",
+   "markdown": "https://ownwaire.com/chai-break/before-you-pay-for-an-erp-change/index.md",
+   "updated": "2026-12-29",
+   "also_answers": [
+    "Is a fixed price better than paying by the hour?",
+    "Should I choose the cheapest quotation?",
+    "How many changes are too many?"
+   ],
+   "sources": [
+    "https://tallysolutions.com/erp-software/erp-customization-vs-configuration-guide/",
+    "https://www.netsuite.com/portal/resource/articles/erp/erp-vendor-selection-criteria.shtml",
+    "https://www.sap.com/resources/erp-implementation-best-practices"
+   ]
+  }
+ ]
+}

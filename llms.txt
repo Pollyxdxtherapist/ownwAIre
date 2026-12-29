@@ -17,11 +17,31 @@ Contact: hello@ownwaire.com, or +91 79803 71510 by phone or WhatsApp.
 - [Home](https://ownwaire.com/): what Nemi does, a sample to try, and a call back form
 - [How it works](https://ownwaire.com/#how): from first call to daily use
 - [Questions owners ask](https://ownwaire.com/#questions): Tally, data export, staff use, AI mistakes and payment
-- [Chai Break](https://ownwaire.com/chai-break/): short answers for business owners, in English, Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu and Kannada
+- [Chai Break](https://ownwaire.com/chai-break/): detailed guides for business owners in India about money, tax and rules, people, software and growth, with sources. Full articles in English; seven of them have short answers in Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu and Kannada
 - [About](https://ownwaire.com/about.html): the company behind Nemi, and what it promises
 - Home and About are also in Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu and Kannada, for example [Hindi home](https://ownwaire.com/hi/) and [Tamil home](https://ownwaire.com/ta/)
 - [Careers](https://ownwaire.com/careers/): open jobs at ownwAIre, and how to apply
 - [Privacy policy](https://ownwaire.com/privacy.html): what the website collects and why
+
+## Chai Break articles
+
+Each link is the article as Markdown, with its sources. The web page is the same address without index.md. All questions and short answers in one file: [index.json](https://ownwaire.com/chai-break/index.json)
+
+- [Why does my business make a profit but have no cash?](https://ownwaire.com/chai-break/profit-but-no-cash/index.md): Your books show a profit but the bank account is empty. See where the money goes, work out your own cash gap in days and rupees, and fix it in the right order.
+- [A buyer has not paid for 45 days. What can I do?](https://ownwaire.com/chai-break/buyer-not-paying-msme-45-days/index.md): The MSME 45-day payment rule in plain words: who it protects, how much interest you can claim, what to write, and how to file a case online.
+- [How do I get a business loan without property as security?](https://ownwaire.com/chai-break/business-loan-without-collateral/index.md): Collateral-free business loans in India in 2026: the ₹20 lakh RBI rule, the ₹10 crore CGTMSE guarantee, Mudra limits, real costs and how to prepare your file.
+- [How do I get my business found on Google and ChatGPT?](https://ownwaire.com/chai-break/get-found-on-google-and-chatgpt/index.md): What Google and OpenAI themselves say about being shown in search and AI answers, what to ignore, and a four-week plan any owner can follow.
+- [How do I set the right price for my product?](https://ownwaire.com/chai-break/how-to-price-a-product/index.md): A simple way to price a product: count the full cost, know margin from markup, find your floor price, and see what a discount really costs you.
+- [How do I start exporting from India?](https://ownwaire.com/chai-break/how-to-start-exporting/index.md): A first export in eight steps: IEC, GST papers, bank code, finding real buyers, safe payment terms, and the 2026 rule on bringing the money home.
+- [How much stock should I keep?](https://ownwaire.com/chai-break/how-much-stock-to-keep/index.md): Stop running out and stop over-buying. A simple reorder rule, a worked example, a calculator, and what to do with stock that does not move.
+- [What do the new labour codes change for a small business?](https://ownwaire.com/chai-break/new-labour-codes-small-business/index.md): The four labour codes in plain words for owners: appointment letters, the 50% wage rule, gratuity after one year, final pay in two days, overtime, and what to do first.
+- [Do I need to make GST e-invoices?](https://ownwaire.com/chai-break/who-needs-gst-e-invoice/index.md): Who needs GST e-invoices, how to check your turnover, what changes on 1 January 2027, the 30-day and 24-hour limits, and mistakes that cost your buyer their GST credit.
+- [How do I get more from my ERP without replacing it?](https://ownwaire.com/chai-break/get-more-from-your-erp/index.md): Your ERP does more than your team uses. A practical 30-day plan to find the gaps, switch on what you already pay for, and add only what is missing.
+- [How do I start using AI in my business?](https://ownwaire.com/chai-break/how-to-start-using-ai/index.md): A practical first month with AI for a small business: which job to pick, how to ask, how to check the answer, what it costs, and when to stop.
+- [Is Udyam registration free, and what do I need?](https://ownwaire.com/chai-break/udyam-registration/index.md): Udyam (MSME) registration step by step: free on one official website, what to keep ready, the current size limits, real benefits, and how to avoid fake sites.
+- [Is it safe to put company data in ChatGPT?](https://ownwaire.com/chai-break/is-it-safe-to-share-business-data-with-ai/index.md): What happens to the text you paste into an AI tool, which account to use, a traffic-light list for your team, and a one-page rule you can copy today.
+- [My staff will not use the software. What should I do?](https://ownwaire.com/chai-break/staff-not-using-software/index.md): Why good people avoid new software, how to find the real reason in one hour, and a step-by-step way to move one job at a time.
+- [What should I ask before paying for an ERP change?](https://ownwaire.com/chai-break/before-you-pay-for-an-erp-change/index.md): Nine questions, a one-line way to write what you need, and the payment terms that protect you before you pay for any change to your ERP.
 
 ## Profiles
 
