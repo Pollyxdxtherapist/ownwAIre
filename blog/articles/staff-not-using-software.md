@@ -7,7 +7,7 @@ updated: 2026-12-29
 short: Often the software gives them more work and nothing in return. Sit with one person, find what slows them down, and fix that. Move one job at a time, make the new way quicker, and then close the old way.
 also: employees team training adoption erp
 cta: call | Want software your staff can use just by asking? See it in your own free demo.
-related: get-more-from-your-erp, how-to-start-using-ai, new-labour-codes-small-business
+related: get-more-from-your-erp, accountant-leaving-handover, new-labour-codes-small-business
 source: Prosci: Improving ERP user adoption | https://www.prosci.com/blog/erp-user-adoption-with-change-management-improving-erp-system-implementation
 source: Microsoft: Adoption guide (PDF) | https://adoption.microsoft.com/files/assets/M365AdoptionGuide.pdf
 source: TechTarget: Why ERP projects struggle to deliver business value | https://www.techtarget.com/searcherp/feature/Why-ERP-initiatives-struggle-to-deliver-business-value

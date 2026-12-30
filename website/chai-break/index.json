@@ -137,6 +137,30 @@
    ]
   },
   {
+   "question": "My accountant is leaving. How do I keep what they know?",
+   "answer": "Start on the day they tell you. First move the OTP phone numbers, emails and digital signatures to people who are staying. Then let the new person do the work while the old one watches, and write down the exceptions. Pay the final wages on time, and close every login on the last day.",
+   "topic": "People",
+   "url": "https://ownwaire.com/chai-break/accountant-leaving-handover/",
+   "markdown": "https://ownwaire.com/chai-break/accountant-leaving-handover/index.md",
+   "updated": "2026-12-30",
+   "also_answers": [
+    "How long should a handover take?",
+    "Can I hold back salary until the handover is finished?",
+    "What if they refuse to share a password?",
+    "Should I hire a person or use an outside firm?"
+   ],
+   "sources": [
+    "https://tutorial.gst.gov.in/userguide/registration/Non-Core_Fields.htm",
+    "https://tutorial.gst.gov.in/userguide/taxpayersdashboard/Engage_and_Disengage_GST_Practitioner_manual.htm",
+    "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/my-profile-overview/my-profile-UM",
+    "https://indiankanoon.org/doc/1272480/",
+    "https://help.tallysolutions.com/manage-users-in-tallyprime/",
+    "https://taxguru.in/corporate-law/final-wages-working-days-full-final-settlement-code-wages.html",
+    "https://treelife.in/finance/switching-accountants-mid-year/",
+    "https://www2.gov.bc.ca/gov/content/careers-myhr/managers-supervisors/succession-management-bc-public-service/knowledge-transfer/knowledge-transfer-lifecycle"
+   ]
+  },
+  {
    "question": "What do the new labour codes change for a small business?",
    "answer": "Four labour codes replaced 29 older laws on 21 November 2025. For most small businesses the first jobs are an appointment letter for every worker, salaries paid by the 7th, a check of every salary slip (allowances above half of the pay now count as wages), and final wages within two working days when someone leaves.",
    "topic": "People",
